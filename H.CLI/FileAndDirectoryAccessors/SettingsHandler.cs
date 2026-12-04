@@ -125,7 +125,7 @@ namespace H.CLI.FileAndDirectoryAccessors
 
             if (userSettings.ContainsKey(Properties.Resources.Settings_UseClimateParameterInsteadOfManagementFactor))
             {
-                farm.Defaults.UseClimateParameterInsteadOfManagementFactor = bool.Parse(userSettings[Properties.Resources.Settings_UseClimateParameterInsteadOfManagementFactor]);
+                userDefaults.UseClimateParameterInsteadOfManagementFactor = bool.Parse(userSettings[Properties.Resources.Settings_UseClimateParameterInsteadOfManagementFactor]);
             }
 
             if (userSettings.ContainsKey(Properties.Resources.Settings_EnableCarbonModelling))
