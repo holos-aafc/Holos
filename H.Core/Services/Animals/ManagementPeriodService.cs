@@ -79,19 +79,16 @@ namespace H.Core.Services.Animals
                 managementPeriod.Name = _animalComponentHelper.GetUniqueManagementPeriodName(group);
                 managementPeriod.StartWeight = lastManagementPeriod.EndWeight;
 
-                // Add one day so items in timeline are back-to-back
+                // The new period starts the day after the last one ends, so items in the timeline are back-to-back, and is
+                // as long as the last one
                 var numberOfDays = lastManagementPeriod.NumberOfDays;
                 var startDate = lastManagementPeriod.End.AddDays(1);
-                var endDate = startDate.AddDays(numberOfDays);
 
-                // Set end date first so validation checks performed in ManagementPeriod.End will pass
-                managementPeriod.End = endDate;
-
-                // Set end date second so validation checks performed in ManagementPeriod.Start will pass
+                // The copy still has the last period's dates, and a start date after the end date is not accepted, so the
+                // end date is moved first
+                managementPeriod.End = startDate.AddDays(numberOfDays - 1);
                 managementPeriod.Start = startDate;
 
-                managementPeriod.NumberOfDays = numberOfDays;
-                managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
                 managementPeriod.EndWeight = managementPeriod.StartWeight + managementPeriod.NumberOfDays * managementPeriod.PeriodDailyGain;
 
                 group.ManagementPeriods.Add(managementPeriod);
@@ -108,9 +105,7 @@ namespace H.Core.Services.Animals
                 managementPeriod.AnimalGroupGuid = group.Guid;
                 managementPeriod.Name = _animalComponentHelper.GetUniqueManagementPeriodName(group);
                 managementPeriod.Start = new DateTime(DateTime.Now.Year, 1, 1);
-                managementPeriod.End = managementPeriod.Start.AddDays(30);
-                managementPeriod.NumberOfDays = 31; // Inclusive of all calendar days
-                managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
+                managementPeriod.NumberOfDays = 31; // January 1 to January 31
 
                 var firstDefaultDietForAnimalType = farm.Diets.FirstOrDefault(x => x.IsDefaultDiet && x.AnimalType.GetCategory() == managementPeriod.AnimalType.GetCategory());
 

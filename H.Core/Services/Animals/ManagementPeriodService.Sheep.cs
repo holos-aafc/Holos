@@ -23,8 +23,6 @@ namespace H.Core.Services.Animals
             managementPeriod.ProductionStage = ProductionStages.Gestating;
             managementPeriod.Start = new DateTime(DateTime.Now.Year - 1, 1, 1);
             managementPeriod.NumberOfDays = 147;
-            managementPeriod.End = managementPeriod.Start.AddDays(managementPeriod.NumberOfDays);
-            managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
             managementPeriod.PeriodDailyGain = 0;
 
             _initializationService.InitializeMilkProduction(managementPeriod, farm.DefaultSoilData);
@@ -34,8 +32,6 @@ namespace H.Core.Services.Animals
             managementPeriod.ProductionStage = ProductionStages.Lactating;
             managementPeriod.Name = H.Core.Properties.Resources.LabelLactationDiet;
             managementPeriod.NumberOfDays = 218;
-            managementPeriod.End = managementPeriod.Start.AddDays(managementPeriod.NumberOfDays);
-            managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
         }
 
         public void LambsAndEwesLambsManagementPeriod(Farm farm, AnimalGroup animalGroup,

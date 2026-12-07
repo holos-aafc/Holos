@@ -56,8 +56,6 @@ namespace H.Core.Services.Animals
 
             managementPeriod.Start = new DateTime(DateTime.Now.Year - 1, 10, 1);
             managementPeriod.NumberOfDays = 109;
-            managementPeriod.End = managementPeriod.Start.AddDays(managementPeriod.NumberOfDays);
-            managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
 
             // Set start and end weight after setting the start and end dates
             _initializationService.InitializeStartAndEndWeightsForCattle(managementPeriod);
@@ -83,8 +81,6 @@ namespace H.Core.Services.Animals
 
             managementPeriod.Start = new DateTime(DateTime.Now.Year - 1, 10, 1);
             managementPeriod.NumberOfDays = 109;
-            managementPeriod.End = managementPeriod.Start.AddDays(managementPeriod.NumberOfDays);
-            managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
 
             // Set start and end weight after setting the start and end dates
             _initializationService.InitializeStartAndEndWeightsForCattle(managementPeriod);
@@ -111,9 +107,7 @@ namespace H.Core.Services.Animals
                 managementPeriod.Name = H.Core.Properties.Resources.LabelWinterFeeding;
 
                 managementPeriod.Start = new DateTime(DateTime.Now.Year - 1, 1, 1);
-                managementPeriod.NumberOfDays = 119;
-                managementPeriod.End = managementPeriod.Start.AddDays(managementPeriod.NumberOfDays);
-                managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
+                managementPeriod.End = new DateTime(DateTime.Now.Year - 1, 4, 30);
 
                 // Set start and end weight after setting the start and end dates
                 _initializationService.InitializeStartAndEndWeightsForCattle(managementPeriod);
@@ -127,9 +121,7 @@ namespace H.Core.Services.Animals
                 managementPeriod = AddManagementPeriodToAnimalGroup(farm, animalGroup, bindingManagementPeriod, animalGroupOnPropertyChanged);
                 managementPeriod.Name = H.Core.Properties.Resources.LabelSummerGrazing;
                 managementPeriod.Start = new DateTime(DateTime.Now.Year - 1, 5, 1);
-                managementPeriod.NumberOfDays = 183;
-                managementPeriod.End = managementPeriod.Start.AddDays(managementPeriod.NumberOfDays);
-                managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
+                managementPeriod.End = new DateTime(DateTime.Now.Year - 1, 10, 31);
                 managementPeriod.SelectedDiet = GetDefaultDietForGroup(farm, managementPeriod.AnimalType, DietType.HighEnergyAndProtein);
 
                 this.SetPastureIfPossible(farm, managementPeriod, managementPeriod.AnimalType, ManureStateType.DeepBedding, HousingType.ConfinedNoBarn);
@@ -138,9 +130,7 @@ namespace H.Core.Services.Animals
                 managementPeriod = AddManagementPeriodToAnimalGroup(farm, animalGroup, bindingManagementPeriod, animalGroupOnPropertyChanged);
                 managementPeriod.Name = H.Core.Properties.Resources.LabelExtendedFallGrazing;
                 managementPeriod.Start = new DateTime(DateTime.Now.Year - 1, 11, 1);
-                managementPeriod.NumberOfDays = 60;
-                managementPeriod.End = managementPeriod.Start.AddDays(managementPeriod.NumberOfDays);
-                managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
+                managementPeriod.End = new DateTime(DateTime.Now.Year - 1, 12, 31);
                 managementPeriod.SelectedDiet = GetDefaultDietForGroup(farm, managementPeriod.AnimalType, DietType.MediumEnergyAndProtein);
 
                 this.SetPastureIfPossible(farm, managementPeriod, managementPeriod.AnimalType, ManureStateType.DeepBedding, HousingType.ConfinedNoBarn);
@@ -156,8 +146,6 @@ namespace H.Core.Services.Animals
 
             managementPeriod.Start = new DateTime(DateTime.Now.Year - 1, 1, 1);
             managementPeriod.NumberOfDays = 365;
-            managementPeriod.End = managementPeriod.Start.AddDays(managementPeriod.NumberOfDays);
-            managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
 
             // Set start and end weight after setting the start and end dates
             _initializationService.InitializeStartAndEndWeightsForCattle(managementPeriod);
@@ -173,9 +161,7 @@ namespace H.Core.Services.Animals
                 var managementPeriod = AddManagementPeriodToAnimalGroup(farm, animalGroup, bindingManagementPeriod, animalGroupOnPropertyChanged);
                 managementPeriod.NumberOfAnimals = 102;
                 managementPeriod.Start = new DateTime(DateTime.Now.Year - 1, 3, 1);
-                managementPeriod.NumberOfDays = 60;
-                managementPeriod.End = managementPeriod.Start.AddDays(managementPeriod.NumberOfDays);
-                managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
+                managementPeriod.End = new DateTime(DateTime.Now.Year - 1, 4, 30);
 
                 managementPeriod.SelectedDiet = GetDefaultDietForGroup(farm, managementPeriod.AnimalType, DietType.MediumEnergyAndProtein);
 
@@ -193,9 +179,7 @@ namespace H.Core.Services.Animals
                 managementPeriod = AddManagementPeriodToAnimalGroup(farm, animalGroup, bindingManagementPeriod, animalGroupOnPropertyChanged);
                 managementPeriod.NumberOfAnimals = 102;
                 managementPeriod.Start = new DateTime(DateTime.Now.Year - 1, 5, 1);
-                managementPeriod.NumberOfDays = 152;
-                managementPeriod.End = managementPeriod.Start.AddDays(managementPeriod.NumberOfDays);
-                managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
+                managementPeriod.End = new DateTime(DateTime.Now.Year - 1, 9, 30);
 
                 managementPeriod.SelectedDiet = GetDefaultDietForGroup(farm, managementPeriod.AnimalType, DietType.HighEnergyAndProtein);
                 managementPeriod.PeriodDailyGain = 1;
@@ -223,9 +207,7 @@ namespace H.Core.Services.Animals
 
                 managementPeriod.Name = H.Core.Properties.Resources.LabelWinterFeedingDry;
                 managementPeriod.Start = new DateTime(DateTime.Now.Year - 1, 1, 1);
-                managementPeriod.NumberOfDays = 59;
-                managementPeriod.End = managementPeriod.Start.AddDays(managementPeriod.NumberOfDays);
-                managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
+                managementPeriod.End = new DateTime(DateTime.Now.Year - 1, 3, 1).AddDays(-1);
 
                 // Set start and end weight after setting the start and end dates
                 _initializationService.InitializeStartAndEndWeightsForCattle(managementPeriod);
@@ -246,9 +228,7 @@ namespace H.Core.Services.Animals
 
                 managementPeriod.Name = H.Core.Properties.Resources.LabelWinterFeedingLactating;
                 managementPeriod.Start = new DateTime(DateTime.Now.Year - 1, 3, 1);
-                managementPeriod.NumberOfDays = 61;
-                managementPeriod.End = managementPeriod.Start.AddDays(managementPeriod.NumberOfDays);
-                managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
+                managementPeriod.End = new DateTime(DateTime.Now.Year - 1, 4, 30);
 
                 // Set start and end weight after setting the start and end dates
                 _initializationService.InitializeStartAndEndWeightsForCattle(managementPeriod);
@@ -265,9 +245,7 @@ namespace H.Core.Services.Animals
                 managementPeriod.NumberOfAnimals = 120;
                 managementPeriod.Name = H.Core.Properties.Resources.LabelSummerGrazing;
                 managementPeriod.Start = new DateTime(DateTime.Now.Year - 1, 5, 1);
-                managementPeriod.NumberOfDays = 183;
-                managementPeriod.End = managementPeriod.Start.AddDays(managementPeriod.NumberOfDays);
-                managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
+                managementPeriod.End = new DateTime(DateTime.Now.Year - 1, 10, 31);
 
                 _initializationService.InitializeMilkProduction(managementPeriod, farm.DefaultSoilData);
 
@@ -283,9 +261,7 @@ namespace H.Core.Services.Animals
                 managementPeriod.NumberOfAnimals = 120;
                 managementPeriod.Name = H.Core.Properties.Resources.LabelExtendedFallGrazing;
                 managementPeriod.Start = new DateTime(DateTime.Now.Year - 1, 11, 1);
-                managementPeriod.NumberOfDays = 60;
-                managementPeriod.End = managementPeriod.Start.AddDays(managementPeriod.NumberOfDays);
-                managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
+                managementPeriod.End = new DateTime(DateTime.Now.Year - 1, 12, 31);
 
                 managementPeriod.MilkProduction = 0;
 
@@ -324,11 +300,9 @@ namespace H.Core.Services.Animals
 
         private ManagementPeriod FinisherManagementPeriodConfiguration(Farm farm, ManagementPeriod managementPeriod)
         {
-            // First period
-            managementPeriod.Start = new DateTime(DateTime.Now.Year, 1, 19);
+            // First period, starting the day after the default backgrounding period ends
+            managementPeriod.Start = new DateTime(DateTime.Now.Year, 1, 18);
             managementPeriod.NumberOfDays = 169;
-            managementPeriod.End = managementPeriod.Start.AddDays(managementPeriod.NumberOfDays);
-            managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
 
             // Set start and end weight after setting the start and end dates
             _initializationService.InitializeStartAndEndWeightsForCattle(managementPeriod);

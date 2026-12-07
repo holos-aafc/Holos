@@ -22,7 +22,6 @@ namespace H.Core.Services.Animals
             managementPeriod.ProductionStage = ProductionStages.Weaning;
             managementPeriod.Start = new DateTime(DateTime.Now.Year - 1, 1, 1);
             managementPeriod.NumberOfDays = 3 * 30; // Milk fed for 3 months
-            managementPeriod.End = managementPeriod.Start.AddDays(managementPeriod.NumberOfDays);
 
             // Set start and end weight after setting the start and end dates
             _initializationService.InitializeStartAndEndWeightsForCattle(managementPeriod);
@@ -44,8 +43,6 @@ namespace H.Core.Services.Animals
             managementPeriod.Name = H.Core.Properties.Resources.LabelDryPeriodName;
             managementPeriod.Start = new DateTime(DateTime.Now.Year - 1, 11, 5);
             managementPeriod.NumberOfDays = 60;
-            managementPeriod.End = managementPeriod.Start.AddDays(managementPeriod.NumberOfDays);
-            managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
             managementPeriod.ManureDetails.StateType = ManureStateType.SolidStorage;
             managementPeriod.GainCoefficient = 0.8;
 
@@ -63,8 +60,6 @@ namespace H.Core.Services.Animals
             managementPeriod.Name = H.Core.Properties.Resources.LabelEarlyLactationPeriodName;
             managementPeriod.Start = new DateTime(DateTime.Now.Year - 1, 1, 1);
             managementPeriod.NumberOfDays = 150;
-            managementPeriod.End = managementPeriod.Start.AddDays(managementPeriod.NumberOfDays);
-            managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
             managementPeriod.ManureDetails.StateType = ManureStateType.SolidStorage;
 
             _initializationService.InitializeMilkProduction(managementPeriod, farm.DefaultSoilData);
@@ -78,14 +73,10 @@ namespace H.Core.Services.Animals
             managementPeriod = AddManagementPeriodToAnimalGroup(farm, animalGroup, bindingManagementPeriod, animalGroupOnPropertyChanged);
             managementPeriod.Name = H.Core.Properties.Resources.LabelMidLactationPeriodName;
             managementPeriod.NumberOfDays = 60;
-            managementPeriod.End = managementPeriod.Start.AddDays(managementPeriod.NumberOfDays);
-            managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
 
             managementPeriod = AddManagementPeriodToAnimalGroup(farm, animalGroup, bindingManagementPeriod, animalGroupOnPropertyChanged);
             managementPeriod.Name = H.Core.Properties.Resources.LabelLateLactationPeriodName;
             managementPeriod.NumberOfDays = 95;
-            managementPeriod.End = managementPeriod.Start.AddDays(managementPeriod.NumberOfDays);
-            managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
         }
     }
 }

@@ -27,8 +27,6 @@ namespace H.Core.Test.Services
             var managementPeriod = new ManagementPeriod() { };
 
             managementPeriod.Start = new DateTime(2020, 1, 1);
-            managementPeriod.End = managementPeriod.Start.AddDays(numberOfDays);
-            managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
             managementPeriod.NumberOfDays = numberOfDays;
             managementPeriod.StartWeight = 100;
             managementPeriod.PeriodDailyGain = 1;
