@@ -95,8 +95,7 @@ namespace H.Core.Test.Services
         {
             var managementPeriod = new ManagementPeriod();
             managementPeriod.Start = new DateTime(2019, 1, 1);
-            managementPeriod.End = managementPeriod.Start.AddDays(89);
-            managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
+            managementPeriod.NumberOfDays = 89;
             managementPeriod.SelectedDiet = new Diet();
 
             var cowGroup = new AnimalGroup()

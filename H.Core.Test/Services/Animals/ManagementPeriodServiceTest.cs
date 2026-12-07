@@ -288,7 +288,7 @@ namespace H.Core.Test.Services.Animals
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(0).Name.Equals("Winter feeding"));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(0).SelectedDiet.DietType.Equals(DietType.MediumEnergyAndProtein));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(0).NumberOfAnimals.Equals(4));
-            Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(0).NumberOfDays.Equals(119));
+            Assert.AreEqual(new DateTime(DateTime.Now.Year - 1, 4, 30), _farm.GetAllManagementPeriods().ElementAt(0).End);
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(0).HousingDetails.HousingType
                 .Equals(HousingType.ConfinedNoBarn));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(0).ManureDetails.StateType
@@ -299,7 +299,7 @@ namespace H.Core.Test.Services.Animals
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(1).Name.Equals("Summer grazing"));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(1).SelectedDiet.DietType.Equals(DietType.HighEnergyAndProtein));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(1).NumberOfAnimals.Equals(20));
-            Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(1).NumberOfDays.Equals(183));
+            Assert.AreEqual(new DateTime(DateTime.Now.Year - 1, 10, 31), _farm.GetAllManagementPeriods().ElementAt(1).End);
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(1).HousingDetails.HousingType
                 .Equals(HousingType.Pasture));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(1).ManureDetails.StateType
@@ -310,7 +310,7 @@ namespace H.Core.Test.Services.Animals
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(2).Name.Equals("Extended fall grazing"));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(2).SelectedDiet.DietType.Equals(DietType.MediumEnergyAndProtein));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(2).NumberOfAnimals.Equals(20));
-            Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(2).NumberOfDays.Equals(60));
+            Assert.AreEqual(new DateTime(DateTime.Now.Year - 1, 12, 31), _farm.GetAllManagementPeriods().ElementAt(2).End);
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(2).HousingDetails.HousingType
                 .Equals(HousingType.Pasture));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(2).ManureDetails.StateType
@@ -364,7 +364,7 @@ namespace H.Core.Test.Services.Animals
 
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(0).Name.Equals("1"));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(0).NumberOfAnimals.Equals(102));
-            Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(0).NumberOfDays.Equals(60));
+            Assert.AreEqual(new DateTime(DateTime.Now.Year - 1, 4, 30), _farm.GetAllManagementPeriods().ElementAt(0).End);
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(0).HousingDetails.HousingType
                 .Equals(HousingType.ConfinedNoBarn));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(0).ManureDetails.StateType
@@ -374,7 +374,7 @@ namespace H.Core.Test.Services.Animals
 
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(1).Name.Equals("2"));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(1).NumberOfAnimals.Equals(102));
-            Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(1).NumberOfDays.Equals(152));
+            Assert.AreEqual(new DateTime(DateTime.Now.Year - 1, 9, 30), _farm.GetAllManagementPeriods().ElementAt(1).End);
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(1).HousingDetails.HousingType
                 .Equals(HousingType.ConfinedNoBarn));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(1).ManureDetails.StateType
@@ -402,7 +402,7 @@ namespace H.Core.Test.Services.Animals
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(0).Name.Equals("Winter feeding - dry"));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(0).SelectedDiet.DietType.Equals(DietType.MediumEnergyAndProtein));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(0).NumberOfAnimals.Equals(120));
-            Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(0).NumberOfDays.Equals(59));
+            Assert.AreEqual(new DateTime(DateTime.Now.Year - 1, 3, 1).AddDays(-1), _farm.GetAllManagementPeriods().ElementAt(0).End);
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(0).HousingDetails.HousingType
                 .Equals(HousingType.ConfinedNoBarn));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(0).HousingDetails.BeddingMaterialType
@@ -415,7 +415,7 @@ namespace H.Core.Test.Services.Animals
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(1).Name.Equals("Winter feeding - lactating"));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(1).SelectedDiet.DietType.Equals(DietType.MediumEnergyAndProtein));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(1).NumberOfAnimals.Equals(120));
-            Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(1).NumberOfDays.Equals(61));
+            Assert.AreEqual(new DateTime(DateTime.Now.Year - 1, 4, 30), _farm.GetAllManagementPeriods().ElementAt(1).End);
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(1).HousingDetails.HousingType
                 .Equals(HousingType.ConfinedNoBarn));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(1).HousingDetails.BeddingMaterialType
@@ -428,7 +428,7 @@ namespace H.Core.Test.Services.Animals
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(2).Name.Equals("Summer grazing"));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(2).SelectedDiet.DietType.Equals(DietType.HighEnergyAndProtein));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(2).NumberOfAnimals.Equals(120));
-            Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(2).NumberOfDays.Equals(183));
+            Assert.AreEqual(new DateTime(DateTime.Now.Year - 1, 10, 31), _farm.GetAllManagementPeriods().ElementAt(2).End);
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(2).HousingDetails.HousingType
                 .Equals(HousingType.Pasture));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(2).HousingDetails.BeddingMaterialType
@@ -441,7 +441,7 @@ namespace H.Core.Test.Services.Animals
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(3).Name.Equals("Extended fall grazing"));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(3).SelectedDiet.DietType.Equals(DietType.MediumEnergyAndProtein));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(3).NumberOfAnimals.Equals(120));
-            Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(3).NumberOfDays.Equals(60));
+            Assert.AreEqual(new DateTime(DateTime.Now.Year - 1, 12, 31), _farm.GetAllManagementPeriods().ElementAt(3).End);
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(3).HousingDetails.HousingType
                 .Equals(HousingType.Pasture));
             Assert.IsTrue(_farm.GetAllManagementPeriods().ElementAt(2).HousingDetails.BeddingMaterialType
