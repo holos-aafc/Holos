@@ -157,7 +157,7 @@ namespace H.TemplateT
             managementPeriod.StartWeight = 100;
             managementPeriod.EndWeight = 200;
             managementPeriod.Start = new DateTime(2024, 1, 1);
-            managementPeriod.Duration = TimeSpan.FromDays(30);
+            managementPeriod.NumberOfDays = 30;
 
             // Choose a diet for the animals - all management periods must have diet defined
             var availableDiets = _dietProvider.GetDiets().Where(x => x.AnimalType == AnimalType.BeefFinisher);
