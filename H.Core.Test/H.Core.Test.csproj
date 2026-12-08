@@ -227,6 +227,7 @@
     <Compile Include="Services\Animals\ScaleUpServiceTest.cs" />
     <Compile Include="Services\Animals\AnimalInitializationServiceTest.cs" />
     <Compile Include="Services\Animals\ManagementPeriodServiceTest.cs" />
+    <Compile Include="Services\Animals\GrowingAnimalsLosingWeightTest.cs" />
     <Compile Include="Services\BeefCattleResultsServiceTest.cs" />
     <Compile Include="Services\DairyCattleResultsServiceTest.cs" />
     <Compile Include="Services\FarmResultsServiceTest.cs" />
