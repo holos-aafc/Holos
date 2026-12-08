@@ -416,13 +416,14 @@ namespace H.Core.Services.Animals
         /// <param name="gainCoefficient">Gain coefficient</param>
         /// <param name="averageDailyGain">Average daily gain (kg head^-1 day^-1)</param>
         /// <param name="finalWeight">The final weight of the animal</param>
-        /// <returns>Net energy for gain (MJ head^-1 day^-1)</returns>
+        /// <returns>Net energy for gain (MJ head^-1 day^-1); 0 when the animals do not gain weight</returns>
         public double CalculateNetEnergyForGain(double weight,
             double gainCoefficient,
             double averageDailyGain,
             double finalWeight)
         {
-            if (Math.Abs(averageDailyGain) < Double.Epsilon ||
+            // The equation is for growing animals: a negative gain raised to the power 1.097 is not a number
+            if (averageDailyGain < Double.Epsilon ||
                 Math.Abs(weight) < Double.Epsilon ||
                 Math.Abs(gainCoefficient) < Double.Epsilon)
             {
@@ -1572,10 +1573,11 @@ namespace H.Core.Services.Animals
         /// </summary>
         /// <param name="emptyBodyWeight">Empty body weight (kg head^-1)</param>
         /// <param name="emptyBodyGain">Empty body gain (kg head^-1 day^-1)</param>
-        /// <returns>Retained energy (Mcal head^-1 day^-1)</returns>
+        /// <returns>Retained energy (Mcal head^-1 day^-1); 0 when the animals do not gain weight</returns>
         public double CalculateRetainedEnergy(double emptyBodyWeight, double emptyBodyGain)
         {
-            if (Math.Abs(emptyBodyGain) < double.Epsilon ||
+            // The equation is for growing animals: a negative gain raised to the power 1.097 is not a number
+            if (emptyBodyGain < double.Epsilon ||
                 Math.Abs(emptyBodyWeight) < double.Epsilon)
             {
                 return 0;
@@ -1589,10 +1591,11 @@ namespace H.Core.Services.Animals
         /// </summary>
         /// <param name="averageDailyGain">Average daily gain (kg head^-1 day^-1)</param>
         /// <param name="retainedEnergy">Retained energy (Mcal head^-1 day^-1)</param>
-        /// <returns>Protein retained for gain (kg head^-1 day^-1)</returns>
+        /// <returns>Protein retained for gain (kg head^-1 day^-1); 0 when the animals do not gain weight</returns>
         public double CalculateProteinRetainedForGain(double averageDailyGain, double retainedEnergy)
         {
-            if (Math.Abs(averageDailyGain) < double.Epsilon)
+            // Animals that lose weight are treated as not gaining, as for retained energy
+            if (averageDailyGain < double.Epsilon)
             {
                 return 0;
             }
