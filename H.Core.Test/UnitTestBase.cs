@@ -127,7 +127,7 @@ namespace H.Core.Test
             managementPeriod.Start = new DateTime(DateTime.Now.Year, 1, 1);
             managementPeriod.StartWeight = 100;
             managementPeriod.EndWeight = 200;
-            managementPeriod.Duration = TimeSpan.FromDays(30);
+            managementPeriod.NumberOfDays = 30;
             managementPeriod.HousingDetails = new HousingDetails();
             managementPeriod.HousingDetails.HousingType = HousingType.Pasture;
             managementPeriod.SelectedDiet = new Diet();
@@ -192,8 +192,7 @@ namespace H.Core.Test
             managementPeriod.SelectedDiet.CrudeProtein = 50;
 
             var timespan = TimeSpan.FromDays(30 * 2);
-            managementPeriod.Duration = timespan;
-            managementPeriod.End = managementPeriod.Start.Add(timespan);
+            managementPeriod.NumberOfDays = (int)timespan.TotalDays;
 
             managementPeriod.ManureDetails.StateType = ManureStateType.DeepBedding;
             managementPeriod.ManureDetails.FractionOfNitrogenInManure = 0.5;

@@ -1372,7 +1372,9 @@ Adding a winter/cover/undersown crop to any specific crop will enable this tab f
 -	A management period is a time duration for an animal group where operation and management details specific to that group can be entered and managed.
 -	Each **animal group** can have **one or more** management periods.
 -	To view an animal group's management period(s),** please select the group under "Step 1"**.
--	You can adjust the **name, start date** and the **number of days** for each management period.
+-	You can adjust the **name, start date** and **end date** for each management period. A period includes both its start date and its end date, so January 1 to January 31 is 31 days. The **number of days** is worked out from the two dates.
+-	The start date can't be after the end date, and the end date can't be before the start date. To move a period to later dates, change its end date first.
+-	The next management period starts the day after this one ends, so changing a period's end date moves the next period's start date.
 -	Please click the "**Add Management Period**" button below "**Step 2**" to add a new management period to your selected animal group.
 -	To **remove a management period**, click the **X** button beside the period you would like to remove.
 -	The details for a management period can be split into four categories: **General, Diet, Housing and Manure**.
