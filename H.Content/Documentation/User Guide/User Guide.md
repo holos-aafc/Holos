@@ -1437,6 +1437,8 @@ Each animal group has the following sections that can be further edited and conf
 
 -	The general section contains simple information for the animal group, such as the **number of animals** and the average daily rate of **gain coefficients**.
 -	You can also enter the **start** and **end** weights for your animal group.
+-	The end weight is the start weight plus the **daily gain** times the number of days. Changing the start weight, the daily gain or the dates moves the end weight; changing the end weight changes the daily gain. The next management period starts at this period's end weight.
+-	For beef and dairy cattle, a period whose end weight is below its start weight is treated as having no weight gain.
 -	Some animal groups will have additional data fields specific to that group.
 
 <br>

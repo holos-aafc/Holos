@@ -1301,6 +1301,8 @@ Chaque groupe d'animaux comporte les sections suivantes, qui peuvent être modif
 
 - La section General contient des données de base sur le groupe d'animaux, par exemple le **nombre d'animaux** et le taux quotidien moyen des **coefficients de gain**.
 - Vous pouvez également y entrer les poids de **départ** et de **fin** de votre groupe d'animaux.
+- Le poids de fin est égal au poids de départ plus le **gain quotidien** multiplié par le nombre de jours. Modifier le poids de départ, le gain quotidien ou les dates modifie le poids de fin; modifier le poids de fin modifie le gain quotidien. La période de gestion suivante commence au poids de fin de cette période.
+- Pour les bovins de boucherie et les bovins laitiers, une période dont le poids de fin est inférieur au poids de départ est traitée comme une période sans gain de poids.
 - Pour certains groupes d'animaux, il y aura des champs additionnels propres au groupe.
 
 <br>
