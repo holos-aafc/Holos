@@ -63,8 +63,6 @@ namespace H.Core.Test.Services
             var managementPeriod = new ManagementPeriod() {Start = DateTime.Now};
 
             managementPeriod.NumberOfDays = 365 * 12;
-            managementPeriod.End = managementPeriod.Start.AddDays(managementPeriod.NumberOfDays);
-            managementPeriod.Duration = managementPeriod.End.Subtract(managementPeriod.Start);
 
             var group = new AnimalGroup();
             group.ManagementPeriods.Add(managementPeriod);

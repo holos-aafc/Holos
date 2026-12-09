@@ -85,7 +85,6 @@ namespace H.CLI.Converters
                 AnimalType = animalGroup.GroupType,
                 Start = inputRow.ManagementPeriodStartDate,
                 NumberOfDays = inputRow.ManagementPeriodDays,
-                Duration = TimeSpan.FromDays(inputRow.ManagementPeriodDays),
                 NumberOfAnimals = inputRow.NumberOfAnimals,
                 NumberOfYoungAnimals = inputRow.NumberOfYoungAnimals,
                 StartWeight = inputRow.StartWeight,
@@ -104,8 +103,6 @@ namespace H.CLI.Converters
                 MilkProteinContentAsPercentage = inputRow.MilkProteinContentAsPercentage,
                 ProductionStage = inputRow.ProductionStage,
             };
-
-            managementPeriod.End = managementPeriod.Start.AddDays(managementPeriod.Duration.TotalDays);
 
             return managementPeriod;
         }

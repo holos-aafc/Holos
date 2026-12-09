@@ -1240,7 +1240,10 @@ L’ajout d’une culture d’hiver/de couverture/en sous-semis à n’importe q
 - Une période de gestion est une période associée à un groupe d’animaux et pour laquelle des détails sur l’exploitation et la gestion du groupe peuvent être entrés et gérés.
 - Chaque **groupe d'animaux** peut être associé **à une ou à plusieurs** périodes de gestion.
 - Pour visualiser les périodes de gestion associées à un groupe d'animaux, sélectionnez le groupe voulu sous la mention Step 1 (étape 1).
-- Vous pouvez ajuster le **nom** , la **date de début** et le **nombre de jours** pour chaque période de gestion.
+- Vous pouvez ajuster le **nom**, la **date de début** et la **date de fin** de chaque période de gestion. Une période comprend sa date de début et sa date de fin : du 1er janvier au 31 janvier, elle compte donc 31 jours. Le **nombre de jours** est calculé à partir de ces deux dates.
+- La date de début ne peut pas être postérieure à la date de fin, ni la date de fin antérieure à la date de début. Pour déplacer une période à des dates plus tardives, modifiez d'abord sa date de fin.
+- La période de gestion suivante commence le lendemain de la fin de celle-ci : modifier la date de fin d'une période déplace donc la date de début de la période suivante.
+- Une période ne peut pas commencer avant la fin de la période précédente, car les animaux seraient comptés deux fois pendant les jours communs aux deux périodes. Pour faire commencer une période plus tôt, modifiez d'abord la date de fin de la période précédente.
 - Cliquez sur le bouton **Add Management Period (ajouter une période de gestion)**, sous la mention **Add Management Period (ajouter une période de gestion)**, pour ajouter une nouvelle période de gestion au groupe d'animaux sélectionné.
 - Pour **supprimer une période de gestion** , cliquez sur le bouton **X** à côté de la période voulue.
 - On peut classer les détails d'une période de gestion en quatre catégories : **General (général), Diet (ration), Housing (bâtiments d'élevage)** et **Manure (fumier)**.
@@ -1299,6 +1302,8 @@ Chaque groupe d'animaux comporte les sections suivantes, qui peuvent être modif
 
 - La section General contient des données de base sur le groupe d'animaux, par exemple le **nombre d'animaux** et le taux quotidien moyen des **coefficients de gain**.
 - Vous pouvez également y entrer les poids de **départ** et de **fin** de votre groupe d'animaux.
+- Le poids de fin est égal au poids de départ plus le **gain quotidien** multiplié par le nombre de jours. Modifier le poids de départ, le gain quotidien ou les dates modifie le poids de fin; modifier le poids de fin modifie le gain quotidien. La période de gestion suivante commence au poids de fin de cette période.
+- Pour les bovins de boucherie et les bovins laitiers, une période dont le poids de fin est inférieur au poids de départ est traitée comme une période sans gain de poids.
 - Pour certains groupes d'animaux, il y aura des champs additionnels propres au groupe.
 
 <br>

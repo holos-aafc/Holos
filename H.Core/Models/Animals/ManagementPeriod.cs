@@ -7,6 +7,7 @@ using H.Core.Providers.Feed;
 using H.Infrastructure;
 using System;
 using System.ComponentModel;
+using System.Runtime.Serialization;
 
 #endregion
 
@@ -25,7 +26,8 @@ namespace H.Core.Models.Animals
         private DateTime _start;
         private DateTime _end;
 
-        private TimeSpan _duration;
+        private bool _isDeserializing;
+        private int _deserializedNumberOfDays;
 
         private DietAdditiveType _dietAdditive;
         private ManureDetails _manureDetails;
@@ -36,8 +38,7 @@ namespace H.Core.Models.Animals
 
         private int _numberOfAnimals;
         private int _numberOfYoungAnimals;
-        private int _numberOfDays;
-        
+
         private string _groupName;
 
         private double _energyRequiredForMilk;
@@ -308,54 +309,85 @@ namespace H.Core.Models.Animals
         }
 
         /// <summary>
-        /// The start date of this <see cref="ManagementPeriod"/>.
+        /// The first day of this <see cref="ManagementPeriod"/>. The period includes this day.
         /// </summary>
         public DateTime Start
         {
             get { return _start; }
             set
             {
-                // Don't allow the start date to start after the end date
-                if (value > this.End && this.End.Equals(default(DateTime)) == false)
+                // A saved farm's dates are taken as saved. They are read one at a time in the file's order, so checking
+                // each against the other would compare it with a date not yet read: the constructor's start date (January
+                // 1 of this year) would refuse a saved end date from an earlier year
+                if (_isDeserializing == false && this.IsValidStart(value) == false)
                 {
                     return;
                 }
 
-                SetProperty(ref _start, value);
+                if (SetProperty(ref _start, value))
+                {
+                    this.OnDatesChanged();
+                }
             }
         }
 
         /// <summary>
-        /// The end date of this <see cref="ManagementPeriod"/>.
+        /// The last day of this <see cref="ManagementPeriod"/>. The period includes this day.
         /// </summary>
         public DateTime End
         {
             get { return _end; }
             set
             {
-                // Don't allow the end date to begin before the start date
-                if (value < this.Start && this.Start.Equals(default(DateTime)) == false)
+                if (_isDeserializing == false && this.IsValidEnd(value) == false)
                 {
                     return;
                 }
 
-                SetProperty(ref _end, value);
+                if (SetProperty(ref _end, value))
+                {
+                    this.OnDatesChanged();
+                }
             }
         }
 
+        /// <summary>
+        /// The length of this <see cref="ManagementPeriod"/>: <see cref="NumberOfDays"/> whole days. It is worked out from
+        /// the dates and can't be set. It is still written when a farm is saved, for versions of Holos that read it.
+        /// </summary>
         public TimeSpan Duration
         {
-            get { return _duration; }
-            set { SetProperty(ref _duration, value); }
+            get { return TimeSpan.FromDays(this.NumberOfDays); }
         }
 
         /// <summary>
-        /// The total number of days for this <see cref="ManagementPeriod"/>.
+        /// The number of days in this <see cref="ManagementPeriod"/>, counting both <see cref="Start"/> and <see cref="End"/>:
+        /// January 1 to January 31 is 31 days. It is worked out from the dates, and setting it moves <see cref="End"/>.
+        /// Zero until an end date has been set.
         /// </summary>
         public int NumberOfDays
         {
-            get { return _numberOfDays; }
-            set { SetProperty(ref _numberOfDays, value); }
+            get
+            {
+                if (this.End.Equals(default(DateTime)) || this.End < this.Start)
+                {
+                    return 0;
+                }
+
+                return (int)(this.End.Date - this.Start.Date).TotalDays + 1;
+            }
+            set
+            {
+                if (_isDeserializing)
+                {
+                    // A saved farm's dates win over its saved day count; the count is only kept in case no end date was saved
+                    _deserializedNumberOfDays = value;
+
+                    return;
+                }
+
+                this.End = this.Start.AddDays(value - 1);
+            }
         }
 
         /// <summary>
@@ -457,9 +489,58 @@ namespace H.Core.Models.Animals
             return $"{nameof(this.Start)}: {this.Start}, {nameof(this.End)}: {this.End}";
         }
 
+        /// <summary>
+        /// Whether <paramref name="start"/> can be this period's start date: it cannot be after the end date. A start date
+        /// that fails this is not accepted by <see cref="Start"/>.
+        /// </summary>
+        public bool IsValidStart(DateTime start)
+        {
+            return this.End.Equals(default(DateTime)) || start <= this.End;
+        }
+
+        /// <summary>
+        /// Whether <paramref name="end"/> can be this period's end date: it cannot be before the start date. An end date
+        /// that fails this is not accepted by <see cref="End"/>.
+        /// </summary>
+        public bool IsValidEnd(DateTime end)
+        {
+            return this.Start.Equals(default(DateTime)) || end >= this.Start;
+        }
+
         #endregion
 
         #region Private Methods
+
+        /// <summary>
+        /// The day count and duration are worked out from the dates, so anything bound to or listening for them is told
+        /// when a date changes. This is called after the date's own change is raised, so a listener for the day count
+        /// can rely on listeners for the date having already seen the new date.
+        /// </summary>
+        private void OnDatesChanged()
+        {
+            this.RaisePropertyChanged(nameof(this.NumberOfDays));
+            this.RaisePropertyChanged(nameof(this.Duration));
+        }
+
+        [OnDeserializing]
+        private void OnDeserializing(StreamingContext context)
+        {
+            _isDeserializing = true;
+            _deserializedNumberOfDays = 0;
+        }
+
+        [OnDeserialized]
+        private void OnDeserialized(StreamingContext context)
+        {
+            _isDeserializing = false;
+
+            // The saved day count is only used when the saved end date can't be: there is none, or it is before the start
+            var endDateIsUsable = this.End.Equals(default(DateTime)) == false && this.End >= this.Start;
+            if (endDateIsUsable == false && _deserializedNumberOfDays > 0)
+            {
+                this.NumberOfDays = _deserializedNumberOfDays;
+            }
+        }
 
         #endregion
 

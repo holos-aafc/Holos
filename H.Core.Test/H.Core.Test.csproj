@@ -94,6 +94,8 @@
     <Compile Include="GeographicDataProviderTest.cs" />
     <Compile Include="Integration\FieldComponentIntegrationTest.cs" />
     <Compile Include="Models\Animals\Beef\CowCalfComponentTest.cs" />
+    <Compile Include="Models\Animals\ManagementPeriodDatesTest.cs" />
+    <Compile Include="Models\Animals\ManagementPeriodLoadingTest.cs" />
     <Compile Include="Models\DefaultsSerializationTest.cs" />
     <Compile Include="Models\StorageTankBaseTest.cs" />
     <Compile Include="Models\Animals\Swine\FarrowToFinishViewModelTest.cs" />
@@ -225,6 +227,7 @@
     <Compile Include="Services\Animals\ScaleUpServiceTest.cs" />
     <Compile Include="Services\Animals\AnimalInitializationServiceTest.cs" />
     <Compile Include="Services\Animals\ManagementPeriodServiceTest.cs" />
+    <Compile Include="Services\Animals\GrowingAnimalsLosingWeightTest.cs" />
     <Compile Include="Services\BeefCattleResultsServiceTest.cs" />
     <Compile Include="Services\DairyCattleResultsServiceTest.cs" />
     <Compile Include="Services\FarmResultsServiceTest.cs" />

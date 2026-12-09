@@ -297,7 +297,16 @@ namespace H.Core.Models.Animals
                 var nextManagementPeriod = this.ManagementPeriods.ElementAtOrDefault(index + 1);
                 if (nextManagementPeriod != null)
                 {
-                    nextManagementPeriod.Start = currentManagementPeriod.End.AddDays(1);
+                    var newStart = currentManagementPeriod.End.AddDays(1);
+                    if (newStart > nextManagementPeriod.End && nextManagementPeriod.End.Equals(default(DateTime)) == false)
+                    {
+                        // The new start is past the next period's end, so the next period moves along whole, keeping its
+                        // length: left where it is, it would overlap this one and its animals would be counted twice on
+                        // those days. The end date moves first because a start date after the end date is not accepted.
+                        nextManagementPeriod.End = newStart.AddDays(nextManagementPeriod.NumberOfDays - 1);
+                    }
+
+                    nextManagementPeriod.Start = newStart;
                     index++;
                 }
                 else

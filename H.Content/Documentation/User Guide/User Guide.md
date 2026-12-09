@@ -1372,7 +1372,10 @@ Adding a winter/cover/undersown crop to any specific crop will enable this tab f
 -	A management period is a time duration for an animal group where operation and management details specific to that group can be entered and managed.
 -	Each **animal group** can have **one or more** management periods.
 -	To view an animal group's management period(s),** please select the group under "Step 1"**.
--	You can adjust the **name, start date** and the **number of days** for each management period.
+-	You can adjust the **name, start date** and **end date** for each management period. A period includes both its start date and its end date, so January 1 to January 31 is 31 days. The **number of days** is worked out from the two dates.
+-	The start date can't be after the end date, and the end date can't be before the start date. To move a period to later dates, change its end date first.
+-	The next management period starts the day after this one ends, so changing a period's end date moves the next period's start date.
+-	A period can't start before the previous one ends, since the animals would be counted twice on the days the two periods share. To start a period earlier, change the previous period's end date first.
 -	Please click the "**Add Management Period**" button below "**Step 2**" to add a new management period to your selected animal group.
 -	To **remove a management period**, click the **X** button beside the period you would like to remove.
 -	The details for a management period can be split into four categories: **General, Diet, Housing and Manure**.
@@ -1435,6 +1438,8 @@ Each animal group has the following sections that can be further edited and conf
 
 -	The general section contains simple information for the animal group, such as the **number of animals** and the average daily rate of **gain coefficients**.
 -	You can also enter the **start** and **end** weights for your animal group.
+-	The end weight is the start weight plus the **daily gain** times the number of days. Changing the start weight, the daily gain or the dates moves the end weight; changing the end weight changes the daily gain. The next management period starts at this period's end weight.
+-	For beef and dairy cattle, a period whose end weight is below its start weight is treated as having no weight gain.
 -	Some animal groups will have additional data fields specific to that group.
 
 <br>
