@@ -45,6 +45,7 @@ namespace H.CLI.ComponentKeys
             base.Keys.Add(Properties.Resources.EmissionFactorVolatilization, null);
             base.Keys.Add(Properties.Resources.FractionLeaching, null);
             base.Keys.Add(Properties.Resources.EmissionFactorLeaching, null);
+            base.Keys.Add(Properties.Resources.DailyManureMethaneEmissionRate, null);
         }
 
         #endregion

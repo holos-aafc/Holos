@@ -4,6 +4,8 @@ using System.Reflection;
 using H.Core.Enumerations;
 using H.Core.Models.Animals.Beef;
 using H.Core.Models;
+using H.CLI.Interfaces;
+using H.Core.Providers.Animals;
 
 namespace H.CLI.TemporaryComponentStorage
 {
@@ -285,6 +287,20 @@ namespace H.CLI.TemporaryComponentStorage
                     }   
             }
         }
+
+        /// <summary>
+        /// A file without the daily manure methane rate column gets the default rate for the group's animal type, as the
+        /// interface sets it for a new management period.
+        /// </summary>
+        public override void FinalSettings(IComponentKeys componentKeys)
+        {
+            if (componentKeys.MissingHeaders.TryGetValue(Properties.Resources.DailyManureMethaneEmissionRate, out var isMissing) && isMissing &&
+                (this.GroupType.IsPoultryType() || this.GroupType.IsOtherAnimalType()))
+            {
+                this.DailyManureMethaneEmissionRate = new Table_38_Poultry_Other_Livestock_Default_CH4_Emission_Factors_Provider().GetDailyManureMethaneEmissionRate(this.GroupType);
+            }
+        }
+
         #endregion
 
         #region Private Methods
