@@ -94,6 +94,38 @@ namespace H.CLI.Test.FilesAndDirectoryAccessors
             Assert.IsTrue(farm.ClimateData.DailyClimateData.Count > 1000);
         }
 
+        /// <summary>
+        /// The setting has to reach the farm's defaults: it is read before the defaults built from the settings file
+        /// replace the farm's, and was lost with them.
+        /// </summary>
+        [TestMethod]
+        public void TestSetGlobalSettingsKeepsUseClimateParameterInsteadOfManagementFactor()
+        {
+            CLIUnitsOfMeasurementConstants.measurementSystem = MeasurementSystemType.Metric;
+            var farm = new Farm();
+            var applicationData = new ApplicationData();
+            var lethbridgeGeographicData = geographicDataProvider.GetGeographicalData(793006);
+            var climateData = new SlcClimateDataProvider().GetClimateData(793006, TimeFrame.ProjectionPeriod);
+
+            var globalSettingsHandler = new SettingsHandler(_climateProvider);
+            var reader = new ReadSettingsFile();
+            var pathToSettingsFile = Path.Combine("H.CLI.TestFiles", "TestUseClimateParameterSetting");
+            Directory.CreateDirectory(pathToSettingsFile);
+            new DirectoryHandler().GenerateGlobalSettingsFile(pathToSettingsFile, new Farm() { GeographicData = lethbridgeGeographicData, ClimateData = climateData });
+            reader.ReadGlobalSettings(Path.Combine(pathToSettingsFile, "farm.settings"));
+
+            reader.GlobalSettingsDictionary[Properties.Resources.Settings_SoilDataAcquisitionMethod] = SoilDataAcquisitionMethod.Custom.ToString();
+
+            // The monthly climate values written to the settings file, so the test does not download climate data
+            reader.GlobalSettingsDictionary[Properties.Resources.Settings_ClimateDataAcquisition] = Farm.ChosenClimateAcquisition.Custom.ToString();
+
+            reader.GlobalSettingsDictionary[Properties.Resources.Settings_UseClimateParameterInsteadOfManagementFactor] = "False";
+
+            globalSettingsHandler.ApplySettingsFromUserFile(ref applicationData, ref farm, reader.GlobalSettingsDictionary);
+
+            Assert.IsFalse(farm.Defaults.UseClimateParameterInsteadOfManagementFactor);
+        }
+
         [TestMethod]
         public void TestSetGlobalSettingsSetsDefaultsProperly()
         {
@@ -114,6 +146,9 @@ namespace H.CLI.Test.FilesAndDirectoryAccessors
             reader.ReadGlobalSettings(pathToSettingsFile + @"\farm.settings");
 
             reader.GlobalSettingsDictionary[Properties.Resources.Settings_SoilDataAcquisitionMethod]= SoilDataAcquisitionMethod.Custom.ToString();
+
+            // The monthly climate values written to the settings file, so the test does not download climate data
+            reader.GlobalSettingsDictionary[Properties.Resources.Settings_ClimateDataAcquisition] = Farm.ChosenClimateAcquisition.Custom.ToString();
 
             globalSettingsHandler.ApplySettingsFromUserFile(ref applicationData, ref farm, reader.GlobalSettingsDictionary);
 
