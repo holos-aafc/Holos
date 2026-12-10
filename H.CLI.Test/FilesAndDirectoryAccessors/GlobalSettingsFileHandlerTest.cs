@@ -115,6 +115,10 @@ namespace H.CLI.Test.FilesAndDirectoryAccessors
             reader.ReadGlobalSettings(Path.Combine(pathToSettingsFile, "farm.settings"));
 
             reader.GlobalSettingsDictionary[Properties.Resources.Settings_SoilDataAcquisitionMethod] = SoilDataAcquisitionMethod.Custom.ToString();
+
+            // The monthly climate values written to the settings file, so the test does not download climate data
+            reader.GlobalSettingsDictionary[Properties.Resources.Settings_ClimateDataAcquisition] = Farm.ChosenClimateAcquisition.Custom.ToString();
+
             reader.GlobalSettingsDictionary[Properties.Resources.Settings_UseClimateParameterInsteadOfManagementFactor] = "False";
 
             globalSettingsHandler.ApplySettingsFromUserFile(ref applicationData, ref farm, reader.GlobalSettingsDictionary);
@@ -142,6 +146,9 @@ namespace H.CLI.Test.FilesAndDirectoryAccessors
             reader.ReadGlobalSettings(pathToSettingsFile + @"\farm.settings");
 
             reader.GlobalSettingsDictionary[Properties.Resources.Settings_SoilDataAcquisitionMethod]= SoilDataAcquisitionMethod.Custom.ToString();
+
+            // The monthly climate values written to the settings file, so the test does not download climate data
+            reader.GlobalSettingsDictionary[Properties.Resources.Settings_ClimateDataAcquisition] = Farm.ChosenClimateAcquisition.Custom.ToString();
 
             globalSettingsHandler.ApplySettingsFromUserFile(ref applicationData, ref farm, reader.GlobalSettingsDictionary);
 
