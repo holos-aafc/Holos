@@ -59,7 +59,11 @@ namespace H.Core.Calculators.Carbon
                 intercept: intercept,
                 moistureContentAsPercentage: viewItem.MoistureContentOfCropPercentage);
 
-            if (viewItem.HarvestMethod == HarvestMethods.Swathing && farm.CropHasGrazingAnimals(viewItem))
+            // A grazed swathed crop leaves what the animals did not eat, unless the user entered the product returned to
+            // soil on the details screen
+            if (viewItem.HarvestMethod == HarvestMethods.Swathing &&
+                farm.CropHasGrazingAnimals(viewItem) &&
+                viewItem.DoNotRecalculatePercentageReturnedToSoil == false)
             {
                 viewItem.PercentageOfProductYieldReturnedToSoil = (100 - viewItem.GetAverageUtilizationFromGrazingAnimals());
             }
@@ -211,8 +215,11 @@ namespace H.Core.Calculators.Carbon
             var percentageOfStrawFraction = cropViewItem.PercentageOfStrawReturnedToSoil / 100.0;
             var freshWeightOfYield = cropViewItem.Yield;
 
+            // The product removed is what is not returned: in a grazed year what the animals ate, unless the user entered
+            // the product returned to soil on the details screen
             var percentageOfProductFraction = 0d;
-            if (cropViewItem.HasGrazingItemsForTheCurrentYear())
+            if (cropViewItem.HasGrazingItemsForTheCurrentYear() &&
+                cropViewItem.DoNotRecalculatePercentageReturnedToSoil == false)
             {
                 percentageOfProductFraction = 1.0 - (cropViewItem.GetAverageUtilizationFromGrazingAnimals() / 100.0);
             }

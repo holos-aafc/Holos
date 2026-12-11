@@ -133,6 +133,79 @@ namespace H.Core.Test.Calculators.Carbon
         }
 
         /// <summary>
+        /// A grazed swathed crop leaves on the field what the animals did not eat: 100 - utilization.
+        /// </summary>
+        [TestMethod]
+        public void AGrazedSwathedCropReturnsWhatTheAnimalsDidNotEat()
+        {
+            var farm = BuildFarmWithGrazedSwathedOats(out var viewItem);
+
+            _sut.AssignInputs(viewItem, farm, new List<AnimalComponentEmissionsResults>());
+
+            Assert.AreEqual(30, viewItem.PercentageOfProductYieldReturnedToSoil, 1e-9);
+        }
+
+        /// <summary>
+        /// A product returned to soil the user entered on the details screen is kept.
+        /// </summary>
+        [TestMethod]
+        public void AGrazedSwathedCropKeepsTheProductReturnedTheUserEntered()
+        {
+            var farm = BuildFarmWithGrazedSwathedOats(out var viewItem);
+            viewItem.PercentageOfProductYieldReturnedToSoil = 45;
+            viewItem.DoNotRecalculatePercentageReturnedToSoil = true;
+
+            _sut.AssignInputs(viewItem, farm, new List<AnimalComponentEmissionsResults>());
+
+            Assert.AreEqual(45, viewItem.PercentageOfProductYieldReturnedToSoil, 1e-9, "the value the user entered was replaced");
+        }
+
+        /// <summary>
+        /// The product returned to soil and the product removed share the whole product, so their total is the same
+        /// whether the product returned follows the grazing or the user entered it.
+        /// </summary>
+        [TestMethod]
+        public void AGrazedSwathedCropsReturnedAndRemovedProductAddUpWhenTheUserEntersTheProductReturned()
+        {
+            var farm = BuildFarmWithGrazedSwathedOats(out var followsTheGrazing);
+            _sut.AssignInputs(followsTheGrazing, farm, new List<AnimalComponentEmissionsResults>());
+
+            var farmWithEnteredValue = BuildFarmWithGrazedSwathedOats(out var enteredByTheUser);
+            enteredByTheUser.PercentageOfProductYieldReturnedToSoil = 45;
+            enteredByTheUser.DoNotRecalculatePercentageReturnedToSoil = true;
+            _sut.AssignInputs(enteredByTheUser, farmWithEnteredValue, new List<AnimalComponentEmissionsResults>());
+
+            Assert.AreEqual(
+                followsTheGrazing.AboveGroundResidueDryMatter + followsTheGrazing.AboveGroundResidueDryMatterExported,
+                enteredByTheUser.AboveGroundResidueDryMatter + enteredByTheUser.AboveGroundResidueDryMatterExported,
+                1e-6);
+            Assert.IsTrue(enteredByTheUser.AboveGroundResidueDryMatter > followsTheGrazing.AboveGroundResidueDryMatter, "45% returned should leave more than 30%");
+        }
+
+        private static Farm BuildFarmWithGrazedSwathedOats(out CropViewItem viewItem)
+        {
+            var farm = new Farm();
+            var field = new FieldSystemComponent { FieldArea = 10 };
+            viewItem = new CropViewItem
+            {
+                Year = 2025,
+                CropType = CropType.Oats,
+                HarvestMethod = HarvestMethods.Swathing,
+                FieldSystemComponentGuid = field.Guid,
+                Area = 10,
+                Yield = 4000,
+                MoistureContentOfCropPercentage = 20,
+                PercentageOfProductYieldReturnedToSoil = 100,
+                PercentageOfStrawReturnedToSoil = 0,
+            };
+            viewItem.GrazingViewItems.Add(new GrazingViewItem { Start = new DateTime(2025, 11, 1), Utilization = 70, MoistureContentAsPercentage = 20 });
+            field.CropViewItems.Add(viewItem);
+            farm.Components.Add(field);
+
+            return farm;
+        }
+
+        /// <summary>
         /// A field grazed in another year is not grazed in this one: the residue left uses the crop's own moisture.
         /// </summary>
         [TestMethod]
