@@ -160,6 +160,28 @@ namespace H.Core.Test.Calculators.Carbon
             Assert.AreEqual(45, viewItem.PercentageOfProductYieldReturnedToSoil, 1e-9, "the value the user entered was replaced");
         }
 
+        /// <summary>
+        /// The product returned to soil and the product removed share the whole product, so their total is the same
+        /// whether the product returned follows the grazing or the user entered it.
+        /// </summary>
+        [TestMethod]
+        public void AGrazedSwathedCropsReturnedAndRemovedProductAddUpWhenTheUserEntersTheProductReturned()
+        {
+            var farm = BuildFarmWithGrazedSwathedOats(out var followsTheGrazing);
+            _sut.AssignInputs(followsTheGrazing, farm, new List<AnimalComponentEmissionsResults>());
+
+            var farmWithEnteredValue = BuildFarmWithGrazedSwathedOats(out var enteredByTheUser);
+            enteredByTheUser.PercentageOfProductYieldReturnedToSoil = 45;
+            enteredByTheUser.DoNotRecalculatePercentageReturnedToSoil = true;
+            _sut.AssignInputs(enteredByTheUser, farmWithEnteredValue, new List<AnimalComponentEmissionsResults>());
+
+            Assert.AreEqual(
+                followsTheGrazing.AboveGroundResidueDryMatter + followsTheGrazing.AboveGroundResidueDryMatterExported,
+                enteredByTheUser.AboveGroundResidueDryMatter + enteredByTheUser.AboveGroundResidueDryMatterExported,
+                1e-6);
+            Assert.IsTrue(enteredByTheUser.AboveGroundResidueDryMatter > followsTheGrazing.AboveGroundResidueDryMatter, "45% returned should leave more than 30%");
+        }
+
         private static Farm BuildFarmWithGrazedSwathedOats(out CropViewItem viewItem)
         {
             var farm = new Farm();
@@ -173,7 +195,7 @@ namespace H.Core.Test.Calculators.Carbon
                 Area = 10,
                 Yield = 4000,
                 MoistureContentOfCropPercentage = 20,
-                PercentageOfProductYieldReturnedToSoil = 30,
+                PercentageOfProductYieldReturnedToSoil = 100,
                 PercentageOfStrawReturnedToSoil = 0,
             };
             viewItem.GrazingViewItems.Add(new GrazingViewItem { Start = new DateTime(2025, 11, 1), Utilization = 70, MoistureContentAsPercentage = 20 });
