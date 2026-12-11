@@ -79,6 +79,7 @@ namespace H.CLI.Converters
             row.Add(managementPeriod.ManureDetails.EmissionFactorVolatilization.ToString(CultureInfo.InvariantCulture));
             row.Add(managementPeriod.ManureDetails.LeachingFraction.ToString(CultureInfo.InvariantCulture));
             row.Add(managementPeriod.ManureDetails.EmissionFactorLeaching.ToString(CultureInfo.InvariantCulture));
+            row.Add(managementPeriod.ManureDetails.DailyManureMethaneEmissionRate.ToString(CultureInfo.InvariantCulture));
         }
 
         public override AnimalKeyBase GetHeaders()
