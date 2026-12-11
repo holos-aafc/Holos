@@ -59,7 +59,11 @@ namespace H.Core.Calculators.Carbon
                 intercept: intercept,
                 moistureContentAsPercentage: viewItem.MoistureContentOfCropPercentage);
 
-            if (viewItem.HarvestMethod == HarvestMethods.Swathing && farm.CropHasGrazingAnimals(viewItem))
+            // A grazed swathed crop leaves what the animals did not eat, unless the user entered the product returned to
+            // soil on the details screen
+            if (viewItem.HarvestMethod == HarvestMethods.Swathing &&
+                farm.CropHasGrazingAnimals(viewItem) &&
+                viewItem.DoNotRecalculatePercentageReturnedToSoil == false)
             {
                 viewItem.PercentageOfProductYieldReturnedToSoil = (100 - viewItem.GetAverageUtilizationFromGrazingAnimals());
             }
