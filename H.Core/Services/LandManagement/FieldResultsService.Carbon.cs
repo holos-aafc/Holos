@@ -203,27 +203,13 @@ namespace H.Core.Services.LandManagement
                     // Eq. 2.1.2-20). The carbon calculator derived this privately and never wrote it back, so the value
                     // shown on the details screen stayed at the crop-type default and disagreed with the calculation.
                     // A non-positive utilization means the grazing items are uninitialized, so the default is kept.
-                    var utilization = GetAverageUtilizationForTheYear(cropViewItem);
+                    var utilization = cropViewItem.GetAverageUtilizationFromGrazingAnimals();
                     if (utilization > 0)
                     {
                         cropViewItem.PercentageOfProductYieldReturnedToSoil = 100 - utilization;
                     }
                 }
             }
-        }
-
-        /// <summary>
-        /// The average grazing utilization rate for the view item's own year. Scoped to the year to match
-        /// <see cref="CropViewItem.HasGrazingItemsForTheCurrentYear"/>, which decides whether the grazed branch applies -
-        /// <see cref="CropViewItem.GetAverageUtilizationFromGrazingAnimals"/> averages every grazing item regardless of year.
-        /// </summary>
-        private static double GetAverageUtilizationForTheYear(CropViewItem cropViewItem)
-        {
-            var grazingForTheYear = cropViewItem.GrazingViewItems
-                .Where(grazing => grazing.Start.Year == cropViewItem.Year)
-                .ToList();
-
-            return grazingForTheYear.Any() ? grazingForTheYear.Average(grazing => grazing.Utilization) : 0;
         }
 
         /// <summary>

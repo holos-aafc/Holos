@@ -840,13 +840,14 @@ namespace H.Core.Services.LandManagement
 
         /// <summary>
         /// A run-in item for the given year, copied from a field history row. The item records the row it was copied
-        /// from, which <see cref="AssignRunInPeriodYields"/> reads.
+        /// from, which <see cref="AssignRunInPeriodYields"/> reads, and that row's year, so it uses that year's grazing.
         /// </summary>
         private CropViewItem CreateRunInPeriodItem(CropViewItem fieldHistoryRow, int year, FieldSystemComponent fieldComponent)
         {
             var createdItem = this.MapDetailsScreenViewItemFromComponentScreenViewItem(fieldHistoryRow, year);
             UseEnteredMoisture(createdItem, fieldHistoryRow, fieldComponent);
             createdItem.Year = year;
+            createdItem.FieldHistoryYear = fieldHistoryRow.Year;
             createdItem.DetailViewItemToComponentSelectionViewItemMap = fieldHistoryRow.Guid;
             createdItem.FieldSystemComponentGuid = fieldComponent.Guid;
 

@@ -2190,6 +2190,44 @@ namespace H.Core.Test.Services
             Assert.AreEqual(0, ownYears.Count, "the yield assignment method option should keep every run-in year's own weather");
         }
 
+        /// <summary>
+        /// A run-in year repeats a grazed history year with that year's grazing: its yield is held at the grazing
+        /// moisture, not the crop's, as in the history year, so both give the same dry matter.
+        /// </summary>
+        [TestMethod]
+        public void ARunInCopyOfAGrazedYearUsesThatYearsGrazing()
+        {
+            var farm = new Farm() { Defaults = new Defaults() { DefaultRunInPeriod = 3 } };
+            var history = FieldHistory(2018, CropType.Oats, CropType.Oats);
+            foreach (var row in history)
+            {
+                row.MoistureContentOfCropPercentage = 20;
+            }
+
+            history[0].GrazingViewItems.Add(new GrazingViewItem() { Start = new DateTime(2018, 11, 1), End = new DateTime(2019, 2, 15), MoistureContentAsPercentage = 80, Utilization = 60 });
+            history[1].GrazingViewItems.Add(new GrazingViewItem() { Start = new DateTime(2018, 11, 1), End = new DateTime(2019, 2, 15), MoistureContentAsPercentage = 80, Utilization = 60 });
+
+            var items = _resultsService.GetRunInPeriodItems(farm, history, 2018, history, new FieldSystemComponent());
+
+            var copiesOfTheGrazedYear = items.Where(x => x.FieldHistoryYear == 2018).ToList();
+            var copiesOfTheUngrazedYear = items.Where(x => x.FieldHistoryYear == 2019).ToList();
+            Assert.IsTrue(copiesOfTheGrazedYear.Any() && copiesOfTheUngrazedYear.Any(), "the run-in repeats both history years");
+
+            foreach (var copy in copiesOfTheGrazedYear)
+            {
+                Assert.IsTrue(copy.HasGrazingItemsForTheCurrentYear(), $"run-in year {copy.Year} lost its history year's grazing");
+                Assert.AreEqual(history[0].GetMoistureContentOfYield(), copy.GetMoistureContentOfYield(), 1e-9);
+                Assert.AreEqual(80, copy.GetAverageMoistureContentOfGrazedForage(), 1e-9);
+                Assert.AreEqual(60, copy.GetAverageUtilizationFromGrazingAnimals(), 1e-9);
+            }
+
+            foreach (var copy in copiesOfTheUngrazedYear)
+            {
+                Assert.IsFalse(copy.HasGrazingItemsForTheCurrentYear(), $"run-in year {copy.Year} took grazing from another history year");
+                Assert.AreEqual(0.2, copy.GetMoistureContentOfYield(), 1e-9);
+            }
+        }
+
         private static List<CropViewItem> FieldHistory(int startYear, params CropType[] crops)
         {
             return crops.Select((crop, index) => new CropViewItem() { CropType = crop, Year = startYear + index }).ToList();
@@ -2299,6 +2337,7 @@ namespace H.Core.Test.Services
                 AnimalComponentGuid = cowCalfComponentGuid,
                 AnimalGroupGuid = animalGroupGuid,
                 ManagementPeriodGuid = managementPeriodGuid,
+                Start = managementPeriod.Start,
                 Utilization = 50,
             };
 
