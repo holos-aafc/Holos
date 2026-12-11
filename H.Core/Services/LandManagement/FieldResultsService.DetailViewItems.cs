@@ -722,7 +722,9 @@ namespace H.Core.Services.LandManagement
         }
 
         /// <summary>
-        /// Returns a collection of run in period items that are needed to calculate a starting state for the IPCC Tier 2 carbon model
+        /// Returns a collection of run in period items that are needed to calculate a starting state for the IPCC Tier 2 carbon model.
+        /// Every item is a new row copied from the field history, so it carries the history row's year in a perennial stand
+        /// and the calculation does not write its results onto the field's own crops.
         /// </summary>
         /// <param name="farm"></param>
         /// <param name="viewItemsForRotation">The crops that define a rotation</param>
@@ -738,11 +740,6 @@ namespace H.Core.Services.LandManagement
         {
             var moduloCounter = 0;
             var runInPeriodItems = new List<CropViewItem>();
-
-            if (viewItemsForRotation.Count() > viewItemsForField.Count())
-            {
-                return new List<CropViewItem>(viewItemsForRotation);
-            }
 
             // Add in additional years for the run-in period. The additional years should not be displayed to the user as they are just for internal calculations                
             var runInPeriod = farm.Defaults.DefaultRunInPeriod == 0 ? 1 : farm.Defaults.DefaultRunInPeriod;
@@ -770,6 +767,13 @@ namespace H.Core.Services.LandManagement
 
             var mainCropsInHistory = viewItemsForField.OrderBy(x => x.Year).Where(y => y.IsSecondaryCrop == false).ToList();
             var coverCropsInHistory = viewItemsForField.OrderBy(x => x.Year).Where(y => y.IsSecondaryCrop == true).ToList();
+            if (mainCropsInHistory.Any() == false)
+            {
+                return runInPeriodItems;
+            }
+
+            // A rotation longer than the field history is repeated from the history that exists
+            rotationSize = Math.Min(rotationSize, mainCropsInHistory.Count);
 
             // The field history years each run-in year repeats, and the years whose tillage the run-in takes.
             var sourceForYear = new List<Tuple<int, CropViewItem, CropViewItem>>();
@@ -836,13 +840,14 @@ namespace H.Core.Services.LandManagement
 
         /// <summary>
         /// A run-in item for the given year, copied from a field history row. The item records the row it was copied
-        /// from, which <see cref="AssignRunInPeriodYields"/> reads.
+        /// from, which <see cref="AssignRunInPeriodYields"/> reads, and that row's year, so it uses that year's grazing.
         /// </summary>
         private CropViewItem CreateRunInPeriodItem(CropViewItem fieldHistoryRow, int year, FieldSystemComponent fieldComponent)
         {
             var createdItem = this.MapDetailsScreenViewItemFromComponentScreenViewItem(fieldHistoryRow, year);
             UseEnteredMoisture(createdItem, fieldHistoryRow, fieldComponent);
             createdItem.Year = year;
+            createdItem.FieldHistoryYear = fieldHistoryRow.Year;
             createdItem.DetailViewItemToComponentSelectionViewItemMap = fieldHistoryRow.Guid;
             createdItem.FieldSystemComponentGuid = fieldComponent.Guid;
 

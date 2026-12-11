@@ -2127,6 +2127,48 @@ namespace H.Core.Test.Services
         }
 
         /// <summary>
+        /// A field can have more crop rows than details screen rows, for instance a crop entered for the year before the
+        /// field's start year. The run-in is still built from copies of the details screen rows: the field's own crop rows
+        /// carry no year in a perennial stand, so a perennial's root input built on them grows every run-in year without
+        /// limit, and the calculation would write its results onto the field's crops.
+        /// </summary>
+        [TestMethod]
+        public void GetRunInItemsCopiesTheHistoryWhenTheFieldHasMoreCropRowsThanDetailsRows()
+        {
+            var farm = new Farm() { Defaults = new Defaults() { DefaultRunInPeriod = 15 } };
+            var fieldCropRows = Enumerable.Range(2015, 11).Select(year => new CropViewItem() { CropType = CropType.RangelandNative, Year = year }).ToList();
+            var detailsRows = Enumerable.Range(2016, 10).Select(year => new CropViewItem() { CropType = CropType.RangelandNative, Year = year, YearInPerennialStand = year - 2015 }).ToList();
+
+            var items = _resultsService.GetRunInPeriodItems(farm, fieldCropRows, 2016, detailsRows, new FieldSystemComponent());
+
+            CollectionAssert.AreEqual(Enumerable.Range(2001, 15).ToList(), items.Select(x => x.Year).ToList());
+            Assert.IsFalse(items.Any(item => fieldCropRows.Any(row => ReferenceEquals(row, item))), "a field crop row was used as a run-in item");
+            CollectionAssert.AreEqual(
+                new[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5 },
+                items.Select(x => x.YearInPerennialStand).ToList(),
+                "each run-in year takes the year in the stand of the history year it repeats");
+        }
+
+        /// <summary>
+        /// The same holds when the run-in repeats the rotation: a rotation longer than the field history is repeated from
+        /// the history that exists.
+        /// </summary>
+        [TestMethod]
+        public void GetRunInItemsFromTheRotationCopiesTheHistoryWhenTheRotationIsLongerThanTheHistory()
+        {
+            var farm = new Farm() { Defaults = new Defaults() { DefaultRunInPeriod = 4, RunInPeriodYieldSource = RunInPeriodYieldSource.YieldAssignmentMethod } };
+            var fieldCropRows = FieldHistory(1984, CropType.Barley, CropType.Wheat, CropType.Canola);
+            var detailsRows = FieldHistory(1985, CropType.Wheat, CropType.Canola);
+
+            var items = _resultsService.GetRunInPeriodItems(farm, fieldCropRows, 1985, detailsRows, new FieldSystemComponent());
+
+            Assert.AreEqual(4, items.Count);
+            CollectionAssert.AreEquivalent(new[] { 1981, 1982, 1983, 1984 }, items.Select(x => x.Year).ToList());
+            Assert.IsFalse(items.Any(item => fieldCropRows.Any(row => ReferenceEquals(row, item))), "a field crop row was used as a run-in item");
+            Assert.IsTrue(items.All(x => x.CropType == CropType.Wheat || x.CropType == CropType.Canola), "the run-in repeats crops from the history");
+        }
+
+        /// <summary>
         /// Under the default each run-in year uses the weather of the history year it repeats; otherwise its own.
         /// </summary>
         [TestMethod]
@@ -2146,6 +2188,44 @@ namespace H.Core.Test.Services
             farm.Defaults.RunInPeriodYieldSource = RunInPeriodYieldSource.YieldAssignmentMethod;
             var ownYears = _resultsService.GetRunInPeriodWeatherYears(farm, _resultsService.GetRunInPeriodItems(farm, new List<CropViewItem>() { new CropViewItem() }, 1985, history, new FieldSystemComponent()), history);
             Assert.AreEqual(0, ownYears.Count, "the yield assignment method option should keep every run-in year's own weather");
+        }
+
+        /// <summary>
+        /// A run-in year repeats a grazed history year with that year's grazing: its yield is held at the grazing
+        /// moisture, not the crop's, as in the history year, so both give the same dry matter.
+        /// </summary>
+        [TestMethod]
+        public void ARunInCopyOfAGrazedYearUsesThatYearsGrazing()
+        {
+            var farm = new Farm() { Defaults = new Defaults() { DefaultRunInPeriod = 3 } };
+            var history = FieldHistory(2018, CropType.Oats, CropType.Oats);
+            foreach (var row in history)
+            {
+                row.MoistureContentOfCropPercentage = 20;
+            }
+
+            history[0].GrazingViewItems.Add(new GrazingViewItem() { Start = new DateTime(2018, 11, 1), End = new DateTime(2019, 2, 15), MoistureContentAsPercentage = 80, Utilization = 60 });
+            history[1].GrazingViewItems.Add(new GrazingViewItem() { Start = new DateTime(2018, 11, 1), End = new DateTime(2019, 2, 15), MoistureContentAsPercentage = 80, Utilization = 60 });
+
+            var items = _resultsService.GetRunInPeriodItems(farm, history, 2018, history, new FieldSystemComponent());
+
+            var copiesOfTheGrazedYear = items.Where(x => x.FieldHistoryYear == 2018).ToList();
+            var copiesOfTheUngrazedYear = items.Where(x => x.FieldHistoryYear == 2019).ToList();
+            Assert.IsTrue(copiesOfTheGrazedYear.Any() && copiesOfTheUngrazedYear.Any(), "the run-in repeats both history years");
+
+            foreach (var copy in copiesOfTheGrazedYear)
+            {
+                Assert.IsTrue(copy.HasGrazingItemsForTheCurrentYear(), $"run-in year {copy.Year} lost its history year's grazing");
+                Assert.AreEqual(history[0].GetMoistureContentOfYield(), copy.GetMoistureContentOfYield(), 1e-9);
+                Assert.AreEqual(80, copy.GetAverageMoistureContentOfGrazedForage(), 1e-9);
+                Assert.AreEqual(60, copy.GetAverageUtilizationFromGrazingAnimals(), 1e-9);
+            }
+
+            foreach (var copy in copiesOfTheUngrazedYear)
+            {
+                Assert.IsFalse(copy.HasGrazingItemsForTheCurrentYear(), $"run-in year {copy.Year} took grazing from another history year");
+                Assert.AreEqual(0.2, copy.GetMoistureContentOfYield(), 1e-9);
+            }
         }
 
         private static List<CropViewItem> FieldHistory(int startYear, params CropType[] crops)
@@ -2257,6 +2337,7 @@ namespace H.Core.Test.Services
                 AnimalComponentGuid = cowCalfComponentGuid,
                 AnimalGroupGuid = animalGroupGuid,
                 ManagementPeriodGuid = managementPeriodGuid,
+                Start = managementPeriod.Start,
                 Utilization = 50,
             };
 

@@ -71,7 +71,7 @@ namespace H.Core.Calculators.Carbon
                     (totalPlantCarbon - currentYearViewItem.TotalCarbonUptakeByAnimals - carbonExportedAsHay) / currentYearViewItem.Area;
 
                 // Equation 11.3.2-9
-                var moistureContent = currentYearViewItem.GrazingViewItems.Any() ? currentYearViewItem.GrazingViewItems.Average(x => x.MoistureContentAsPercentage) : 1;
+                var moistureContent = currentYearViewItem.HasGrazingItemsForTheCurrentYear() ? currentYearViewItem.GetAverageMoistureContentOfGrazedForage() : 1;
                 var totalYieldForArea = (totalPlantCarbon / farm.Defaults.CarbonConcentration) / (1 - (moistureContent / 100.0));
 
                 // Convert to per hectare. A grazed year's yield is normally an output, worked backwards from what the

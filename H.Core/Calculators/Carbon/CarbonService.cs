@@ -434,7 +434,7 @@ namespace H.Core.Calculators.Carbon
 
                 var resultsForManagementPeriod = _animalService.GetResultsForManagementPeriod(animalGroup, farm, animalComponent, managementPeriods.Single());
                 var totalCarbonUptake = resultsForManagementPeriod.TotalCarbonUptakeByAnimals();
-                var averageUtilizationRate = viewItem.GrazingViewItems.Any() ? viewItem.GrazingViewItems.Average(x => x.Utilization) : 0;
+                var averageUtilizationRate = viewItem.GetAverageUtilizationFromGrazingAnimals();
                 var utilizationRate = (averageUtilizationRate / 100.0);
                 if (utilizationRate <= 0)
                 {
@@ -448,7 +448,7 @@ namespace H.Core.Calculators.Carbon
             else
             {
                 var totalCarbonUptake = 0d;
-                var averageUtilizationRate = viewItem.GrazingViewItems.Any() ? viewItem.GrazingViewItems.Average(x => x.Utilization) : 0;
+                var averageUtilizationRate = viewItem.GetAverageUtilizationFromGrazingAnimals();
 
                 var lastPeriod = managementPeriods.OrderBy(x => x.Start).Last();
                 var resultsForLastManagementPeriod = _animalService.GetResultsForManagementPeriod(animalGroup, farm, animalComponent, lastPeriod);
