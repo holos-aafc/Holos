@@ -2257,6 +2257,7 @@ namespace H.Core.Test.Services
                 AnimalComponentGuid = cowCalfComponentGuid,
                 AnimalGroupGuid = animalGroupGuid,
                 ManagementPeriodGuid = managementPeriodGuid,
+                Start = managementPeriod.Start,
                 Utilization = 50,
             };
 

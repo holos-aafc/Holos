@@ -150,9 +150,9 @@ namespace H.Core.Calculators.Carbon
             var freshWeightOfYield = viewItem.Yield;
             var moistureContentOfCropAsPercentage = viewItem.MoistureContentOfCropPercentage;
 
-            if (viewItem.HasGrazingViewItems)
+            if (viewItem.HasGrazingItemsForTheCurrentYear())
             {
-                moistureContentOfCropAsPercentage = viewItem.GrazingViewItems.Average(x => x.MoistureContentAsPercentage);
+                moistureContentOfCropAsPercentage = viewItem.GetAverageMoistureContentOfGrazedForage();
             }
 
             var moistureContentFraction = moistureContentOfCropAsPercentage / 100.0;
@@ -212,9 +212,9 @@ namespace H.Core.Calculators.Carbon
             var freshWeightOfYield = cropViewItem.Yield;
 
             var percentageOfProductFraction = 0d;
-            if (cropViewItem.HasGrazingViewItems)
+            if (cropViewItem.HasGrazingItemsForTheCurrentYear())
             {
-                percentageOfProductFraction = 1.0 - ((cropViewItem.GrazingViewItems.Average(x => x.Utilization) / 100.0));
+                percentageOfProductFraction = 1.0 - (cropViewItem.GetAverageUtilizationFromGrazingAnimals() / 100.0);
             }
             else
             {

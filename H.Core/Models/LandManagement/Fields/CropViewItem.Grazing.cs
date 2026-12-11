@@ -1,4 +1,5 @@
-﻿using System.Collections.ObjectModel;
+﻿using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 
 namespace H.Core.Models.LandManagement.Fields
@@ -15,6 +16,11 @@ namespace H.Core.Models.LandManagement.Fields
 
         #region Properties
 
+        /// <summary>
+        /// Every grazing period on the field, whatever its year: <see cref="H.Core.Services.Initialization.Crops.CropInitializationService.InitializeGrazingViewItems"/>
+        /// fills it from all the management periods with animals on the field. For one year's grazing, use
+        /// <see cref="GetGrazingViewItemsForTheCurrentYear"/> or the averages built on it.
+        /// </summary>
         public ObservableCollection<GrazingViewItem> GrazingViewItems
         {
             get => _grazingViewItems;
@@ -46,16 +52,34 @@ namespace H.Core.Models.LandManagement.Fields
 
         #region Public Methods
 
+        /// <summary>
+        /// The grazing periods that start in this item's year. A details screen row holds a copy of every grazing period
+        /// on the field, whatever its year, so anything worked out for one year is taken from these.
+        /// </summary>
+        public List<GrazingViewItem> GetGrazingViewItemsForTheCurrentYear()
+        {
+            return this.GrazingViewItems.Where(x => x.Start.Year == this.Year).ToList();
+        }
+
+        /// <summary>
+        /// The average utilization rate (%) of the grazing periods that start in this item's year; 0 when none do.
+        /// </summary>
         public double GetAverageUtilizationFromGrazingAnimals()
         {
-            if (this.HasGrazingViewItems)
-            {
-                return this.GrazingViewItems.Average(x => x.Utilization);
-            }
-            else
-            {
-                return 0;
-            }
+            var grazingForTheYear = this.GetGrazingViewItemsForTheCurrentYear();
+
+            return grazingForTheYear.Any() ? grazingForTheYear.Average(x => x.Utilization) : 0;
+        }
+
+        /// <summary>
+        /// The average moisture content (%) of the forage in the grazing periods that start in this item's year; 0 when
+        /// none do.
+        /// </summary>
+        public double GetAverageMoistureContentOfGrazedForage()
+        {
+            var grazingForTheYear = this.GetGrazingViewItemsForTheCurrentYear();
+
+            return grazingForTheYear.Any() ? grazingForTheYear.Average(x => x.MoistureContentAsPercentage) : 0;
         }
 
         /// <summary>
@@ -68,15 +92,15 @@ namespace H.Core.Models.LandManagement.Fields
         }
 
         /// <summary>
-        /// The moisture content the yield is held at (fraction): in a grazed year, the average over the grazing periods,
-        /// otherwise <see cref="MoistureContentOfCrop"/>. Used wherever the yield is converted to dry matter (Eq. 2.1.1-1,
-        /// Eq. 2.1.2-1) so those equations work from the same dry matter.
+        /// The moisture content the yield is held at (fraction): in a grazed year, the average over that year's grazing
+        /// periods, otherwise <see cref="MoistureContentOfCrop"/>. Used wherever the yield is converted to dry matter
+        /// (Eq. 2.1.1-1, Eq. 2.1.2-1) so those equations work from the same dry matter.
         /// </summary>
         public double GetMoistureContentOfYield()
         {
             if (this.HasGrazingItemsForTheCurrentYear())
             {
-                return this.GrazingViewItems.Average(x => x.MoistureContentAsPercentage) / 100.0;
+                return this.GetAverageMoistureContentOfGrazedForage() / 100.0;
             }
 
             return this.MoistureContentOfCrop;
