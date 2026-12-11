@@ -12,6 +12,8 @@ namespace H.Core.Models.LandManagement.Fields
 
         private ObservableCollection<GrazingViewItem> _grazingViewItems;
 
+        private int _fieldHistoryYear;
+
         #endregion
 
         #region Properties
@@ -25,6 +27,16 @@ namespace H.Core.Models.LandManagement.Fields
         {
             get => _grazingViewItems;
             set => SetProperty(ref _grazingViewItems, value);
+        }
+
+        /// <summary>
+        /// For a run-in item, the year of the field history row it repeats; 0 for any other item. A run-in item keeps that
+        /// row's grazing periods, dated in that year, so its year's grazing is taken from that year.
+        /// </summary>
+        public int FieldHistoryYear
+        {
+            get => _fieldHistoryYear;
+            set => SetProperty(ref _fieldHistoryYear, value);
         }
 
         /// <summary>
@@ -53,12 +65,15 @@ namespace H.Core.Models.LandManagement.Fields
         #region Public Methods
 
         /// <summary>
-        /// The grazing periods that start in this item's year. A details screen row holds a copy of every grazing period
-        /// on the field, whatever its year, so anything worked out for one year is taken from these.
+        /// The grazing periods that start in this item's year, or for a run-in item in the year of the field history row
+        /// it repeats (<see cref="FieldHistoryYear"/>). A details screen row holds a copy of every grazing period on the
+        /// field, whatever its year, so anything worked out for one year is taken from these.
         /// </summary>
         public List<GrazingViewItem> GetGrazingViewItemsForTheCurrentYear()
         {
-            return this.GrazingViewItems.Where(x => x.Start.Year == this.Year).ToList();
+            var yearOfGrazing = this.FieldHistoryYear > 0 ? this.FieldHistoryYear : this.Year;
+
+            return this.GrazingViewItems.Where(x => x.Start.Year == yearOfGrazing).ToList();
         }
 
         /// <summary>
@@ -83,12 +98,12 @@ namespace H.Core.Models.LandManagement.Fields
         }
 
         /// <summary>
-        /// Returns true if any <see cref="GrazingViewItem"/> in the collection has a start date that falls within the same year as this <see cref="CropViewItem"/>.
+        /// True when any grazing period starts in this item's year, as <see cref="GetGrazingViewItemsForTheCurrentYear"/>
+        /// selects them.
         /// </summary>
-        /// <returns>True if at least one grazing item exists for the current year, false otherwise.</returns>
         public bool HasGrazingItemsForTheCurrentYear()
         {
-            return this.GrazingViewItems.Any(x => x.Start.Year == this.Year);
+            return this.GetGrazingViewItemsForTheCurrentYear().Any();
         }
 
         /// <summary>
