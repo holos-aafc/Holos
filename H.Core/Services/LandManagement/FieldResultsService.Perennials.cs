@@ -39,7 +39,7 @@ namespace H.Core.Services.LandManagement
 
                 if (farm.IsNonSwathingGrazingScenario(cropViewItem))
                 {
-                    var moistureContent = cropViewItem.GrazingViewItems.Any() ? cropViewItem.GrazingViewItems.Average(x => x.MoistureContentAsPercentage) : 1;
+                    var moistureContent = cropViewItem.HasGrazingItemsForTheCurrentYear() ? cropViewItem.GetAverageMoistureContentOfGrazedForage() : 1;
                     cropViewItem.MoistureContentOfCropPercentage = moistureContent;
                 }
 

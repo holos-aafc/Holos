@@ -27,13 +27,14 @@ namespace H.Core.Test.Calculators.Carbon
 
             var cropViewItem = new CropViewItem()
             {
+                Year = 2025,
                 Yield = 1000,
                 MoistureContentOfCropPercentage = 0,
                 PercentageOfStrawReturnedToSoil = 50,
                 PercentageOfProductYieldReturnedToSoil = 50,
             };
 
-            cropViewItem.GrazingViewItems.Add(new GrazingViewItem() {Utilization = 75});
+            cropViewItem.GrazingViewItems.Add(new GrazingViewItem() {Start = new DateTime(2025, 7, 1), Utilization = 75});
 
             var result = _sut.CalculateAboveGroundResidueDryMatterExported(harvestRatio: harvestRatio, cropViewItem: cropViewItem);
 
@@ -180,6 +181,71 @@ namespace H.Core.Test.Calculators.Carbon
             farm.Components.Add(field);
 
             return farm;
+        }
+
+        /// <summary>
+        /// A field grazed in another year is not grazed in this one: the residue left uses the crop's own moisture.
+        /// </summary>
+        [TestMethod]
+        public void AboveGroundResidueDryMatter_InAYearWithoutGrazing_IgnoresAnotherYearsGrazing()
+        {
+            var notGrazed = BuildSwathedOats();
+            var grazedTheYearBefore = BuildSwathedOats();
+            grazedTheYearBefore.GrazingViewItems.Add(new GrazingViewItem { Start = new DateTime(2024, 11, 1), MoistureContentAsPercentage = 80, Utilization = 70 });
+
+            Assert.AreEqual(
+                _sut.CalculateAboveGroundResidueDryMatter(harvestIndex: 0.5, viewItem: notGrazed),
+                _sut.CalculateAboveGroundResidueDryMatter(harvestIndex: 0.5, viewItem: grazedTheYearBefore),
+                1e-9);
+        }
+
+        /// <summary>
+        /// A field grazed in another year is not grazed in this one: the share of product removed follows the product
+        /// returned to soil, not another year's utilization.
+        /// </summary>
+        [TestMethod]
+        public void AboveGroundResidueDryMatterExported_InAYearWithoutGrazing_IgnoresAnotherYearsGrazing()
+        {
+            var notGrazed = BuildSwathedOats();
+            var grazedTheYearBefore = BuildSwathedOats();
+            grazedTheYearBefore.GrazingViewItems.Add(new GrazingViewItem { Start = new DateTime(2024, 11, 1), MoistureContentAsPercentage = 80, Utilization = 70 });
+
+            Assert.AreEqual(
+                _sut.CalculateAboveGroundResidueDryMatterExported(harvestRatio: 0.5, cropViewItem: notGrazed),
+                _sut.CalculateAboveGroundResidueDryMatterExported(harvestRatio: 0.5, cropViewItem: grazedTheYearBefore),
+                1e-9);
+        }
+
+        /// <summary>
+        /// In a grazed year the residue left uses the moisture of that year's grazing only.
+        /// </summary>
+        [TestMethod]
+        public void AboveGroundResidueDryMatter_InAGrazedYear_UsesThatYearsGrazingMoisture()
+        {
+            var grazedThisYearOnly = BuildSwathedOats();
+            grazedThisYearOnly.GrazingViewItems.Add(new GrazingViewItem { Start = new DateTime(2025, 11, 1), MoistureContentAsPercentage = 20 });
+            var grazedThisYearAndTheYearBefore = BuildSwathedOats();
+            grazedThisYearAndTheYearBefore.GrazingViewItems.Add(new GrazingViewItem { Start = new DateTime(2025, 11, 1), MoistureContentAsPercentage = 20 });
+            grazedThisYearAndTheYearBefore.GrazingViewItems.Add(new GrazingViewItem { Start = new DateTime(2024, 11, 1), MoistureContentAsPercentage = 80 });
+
+            Assert.AreEqual(
+                _sut.CalculateAboveGroundResidueDryMatter(harvestIndex: 0.5, viewItem: grazedThisYearOnly),
+                _sut.CalculateAboveGroundResidueDryMatter(harvestIndex: 0.5, viewItem: grazedThisYearAndTheYearBefore),
+                1e-9);
+        }
+
+        private static CropViewItem BuildSwathedOats()
+        {
+            return new CropViewItem
+            {
+                Year = 2025,
+                CropType = CropType.Oats,
+                HarvestMethod = HarvestMethods.Swathing,
+                Yield = 4000,
+                MoistureContentOfCropPercentage = 20,
+                PercentageOfProductYieldReturnedToSoil = 30,
+                PercentageOfStrawReturnedToSoil = 0,
+            };
         }
 
         #endregion

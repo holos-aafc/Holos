@@ -166,6 +166,40 @@ namespace H.Core.Test.Models.LandManagement.Fields
             Assert.AreEqual(0.8, _sut.GetMoistureContentOfYield(), 1e-9);
         }
 
+        /// <summary>
+        /// A details screen row holds a copy of every grazing period on the field, so only the periods that start in the
+        /// row's own year may set its moisture.
+        /// </summary>
+        [TestMethod]
+        public void GetMoistureContentOfYield_WhenGrazedInSeveralYears_AveragesOnlyThisYearsGrazing()
+        {
+            _sut.MoistureContentOfCrop = 0.8;
+            _sut.GrazingViewItems.Add(new GrazingViewItem { Start = new DateTime(_sut.Year - 1, 11, 1), MoistureContentAsPercentage = 80 });
+            _sut.GrazingViewItems.Add(new GrazingViewItem { Start = new DateTime(_sut.Year, 11, 1), MoistureContentAsPercentage = 20 });
+            _sut.GrazingViewItems.Add(new GrazingViewItem { Start = new DateTime(_sut.Year + 1, 11, 1), MoistureContentAsPercentage = 60 });
+
+            Assert.AreEqual(0.2, _sut.GetMoistureContentOfYield(), 1e-9);
+        }
+
+        [TestMethod]
+        public void GetAverageUtilizationFromGrazingAnimals_WhenGrazedInSeveralYears_AveragesOnlyThisYearsGrazing()
+        {
+            _sut.GrazingViewItems.Add(new GrazingViewItem { Start = new DateTime(_sut.Year - 1, 7, 1), Utilization = 40 });
+            _sut.GrazingViewItems.Add(new GrazingViewItem { Start = new DateTime(_sut.Year, 7, 1), Utilization = 60 });
+            _sut.GrazingViewItems.Add(new GrazingViewItem { Start = new DateTime(_sut.Year, 9, 1), Utilization = 80 });
+            _sut.GrazingViewItems.Add(new GrazingViewItem { Start = new DateTime(_sut.Year + 1, 7, 1), Utilization = 90 });
+
+            Assert.AreEqual(70, _sut.GetAverageUtilizationFromGrazingAnimals(), 1e-9);
+        }
+
+        [TestMethod]
+        public void GetAverageUtilizationFromGrazingAnimals_WhenGrazedOnlyInAnotherYear_IsZero()
+        {
+            _sut.GrazingViewItems.Add(new GrazingViewItem { Start = new DateTime(_sut.Year - 1, 7, 1), Utilization = 40 });
+
+            Assert.AreEqual(0, _sut.GetAverageUtilizationFromGrazingAnimals(), 1e-9);
+        }
+
         #endregion
     }
 }
