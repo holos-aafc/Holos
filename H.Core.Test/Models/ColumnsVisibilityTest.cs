@@ -19,6 +19,16 @@ namespace H.Core.Test.Models
         }
 
         [TestMethod]
+        public void ManureDefaultVisibilityShowsTheYearAgainAfterItIsHidden()
+        {
+            var vis = new ManureModelColumnsVisibility { Year = false };
+
+            vis.DefaultVisibility();
+
+            Assert.IsTrue(vis.Year);
+        }
+
+        [TestMethod]
         public void FieldDetailsVisibilityTest()
         {
             var vis = new FieldSystemDetailsColumnsVisibility();

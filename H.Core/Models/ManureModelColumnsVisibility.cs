@@ -12,6 +12,7 @@ namespace H.Core.Models
         private bool _componentName;
         private bool _groupName;
         private bool _managementPeriod;
+        private bool _year;
         private bool _month;
         private bool _daysInMonth;
         private bool _housingType;
@@ -80,6 +81,11 @@ namespace H.Core.Models
         {
             get { return _managementPeriod; }
             set { SetProperty(ref _managementPeriod, value); }
+        }
+        public bool Year
+        {
+            get { return _year; }
+            set { SetProperty(ref _year, value); }
         }
         public bool Month
         {
