@@ -1011,6 +1011,7 @@ With Holos, you can create your own farm through a selection of **components** t
 -	A field component contains details like the crop sown, land area, and tillage regime (see figure 6.4). Crops are categorized by their growth type (i.e., Annual, Perennial, etc.)
 -	To enter specific details about the field you need to access the **Tab View** containing: **General, Manure, and Residue** properties for the field
 -	To view additional information **Tab View**, click “**Yes**” beside “**Show Additional Information**”.
+-	Holos uses one crop for each year from the field's start year to its end year. A crop outside those years is not used: the crop list marks it **not used**, and a message below the list suggests removing it or changing the field's years.
 
 <br>
 <p align="center">
@@ -1289,6 +1290,8 @@ The crop rotation component allows one to easily set the crop grown in a specifi
 <br>
 
 Most of the remaining settings in the crop rotation component are similar to the [field component mentioned earlier](#field-component).
+
+If a rotation has more crops than years, each field leaves out its crop for the years outside the rotation's start and end years. A message below the crop list names those years and suggests changing the rotation's years to cover every crop.
 
 An additional settings tab is present in the crop rotation component that is missing from the field component, i.e., 'Winter & Cover Crops'. This tab provides options to manage and change settings related to the cover crop for each field.
 

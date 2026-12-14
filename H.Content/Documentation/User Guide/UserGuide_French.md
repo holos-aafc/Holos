@@ -898,6 +898,7 @@ Chaque composante est classée par type et comprend ce qui suit : **Gestion des 
 - Une composante sur le terrain contient des données comme les semis, la superficie des terres et le travail du sol (voir la figure 6.4). Les cultures sont classées selon leur type de croissance (c.-à-d. annuelle, vivace, etc.)
 - Pour entrer des données précises sur le champ, vous devez accéder à l’Affichage de l’onglet contenant les propriétés **Renseignements généraux, Fumier et Résidus** pour le champ.
 - Pour afficher les renseignements supplémentaires, cliquez sur **Oui** à côté de **Afficher les renseignements supplémentaires**
+- Holos utilise une culture pour chaque année, de l’année de début à l’année de fin du champ. Une culture hors de ces années n’est pas utilisée : la liste des cultures la marque **non utilisée**, et un message sous la liste propose de la supprimer ou de changer les années du champ.
 
 <br>
 <p align="center">
@@ -1159,6 +1160,8 @@ La composante Crop Rotation (rotation des cultures) vous permet de déterminer a
 <br>
 
 La plupart des autres paramètres dans la composante Crop Rotation (rotation des cultures) sont similaires à ceux de la [composante Field (champ) décrite plus haut](#composant-de-champ).
+
+Si une rotation compte plus de cultures que d’années, chaque champ laisse de côté sa culture pour les années hors de l’année de début et de l’année de fin de la rotation. Un message sous la liste des cultures nomme ces années et propose de changer les années de la rotation pour couvrir toutes les cultures.
 
 La composante Crop Rotation (rotation des cultures) comporte toutefois un onglet additionnel, l’onglet Winter & Cover Crops (cultures d’hiver et de couverture). La page d’onglet correspondante offre des options pour gérer et modifier les paramètres liés à la culture de couverture de chaque champ.
 
