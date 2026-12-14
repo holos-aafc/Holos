@@ -33,8 +33,10 @@ namespace H.CLI.ComponentKeys
 
         public bool IsHeaderOptional(string s)
         {
+            // A file without the daily manure methane rate is given the default rate for its animal type
             if (s.Equals(Properties.Resources.PastureLocation) ||
-                s.Equals(Properties.Resources.DietName))
+                s.Equals(Properties.Resources.DietName) ||
+                s.Equals(Properties.Resources.DailyManureMethaneEmissionRate))
             {
                 return true;
             }

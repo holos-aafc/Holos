@@ -77,7 +77,8 @@ namespace H.CLI.Parser
                             try
                             {
                                 var columnIndex = Array.FindIndex(headers, x => x.Equals(keyValuePair.Key.ToUpper().Replace(" ", "")));
-                                if (columnIndex == -1) ComponentKey.MissingHeaders[keyValuePair.Key] = true;
+                                // Recorded for each file, so a header missing from one file is not taken as missing from the next
+                                ComponentKey.MissingHeaders[keyValuePair.Key] = columnIndex == -1;
                                 if (CLILanguageConstants.culture.Name == "fr-CA")
                                 {
                                     //Used to get English Headers from French Headers
