@@ -372,6 +372,21 @@ namespace H.Core.Providers.Climate
         }
 
         /// <summary>
+        /// Whether a month's daily data can be used in place of the monthly normal. NASA's data for the current year stops partway
+        /// through the current month, so a month of the current year is used only when it has every day; months of other years are
+        /// used whenever they have data.
+        /// </summary>
+        private bool CanUseDailyDataForMonth(List<DailyClimateData> data, int year, int month)
+        {
+            if (year != DateTime.Now.Year)
+            {
+                return true;
+            }
+
+            return data.Select(x => x.Date.Day).Distinct().Count() >= DateTime.DaysInMonth(year, month);
+        }
+
+        /// <summary>
         /// Returns the total precipitation for the given year and month. Uses monthly normals if daily values are not available.
         /// </summary>
         public double GetTotalPrecipitationForMonthAndYear(int year, Months month)
@@ -380,10 +395,8 @@ namespace H.Core.Providers.Climate
 
             var key = new Tuple<int, int>(year, targetMonth);
 
-            // We won't have a full years worth of data if we are looking up values for the current (now) year and so use monthly normals instead
-            if (_dataByYearAndMonth.ContainsKey(key) && DateTime.Now.Year != year)
+            if (_dataByYearAndMonth.TryGetValue(key, out var data) && this.CanUseDailyDataForMonth(data, year, targetMonth))
             {
-                var data = _dataByYearAndMonth[key];
                 if ((data.Any(x => Math.Abs(x.MeanDailyPrecipitation - (-999)) < double.Epsilon)) == false)
                 {
                     // NASA will return -999 for any unknown values
@@ -419,10 +432,8 @@ namespace H.Core.Providers.Climate
 
             var key = new Tuple<int, int>(year, targetMonth);
 
-            // We won't have a full years worth of data if we are looking up values for the current (now) year and so use monthly normals instead
-            if (_dataByYearAndMonth.ContainsKey(key) && DateTime.Now.Year != year)
+            if (_dataByYearAndMonth.TryGetValue(key, out var data) && this.CanUseDailyDataForMonth(data, year, targetMonth))
             {
-                var data = _dataByYearAndMonth[key];
                 if ((data.Any(x => Math.Abs(x.MeanDailyAirTemperature - (-999)) < double.Epsilon)) == false)
                 {
                     // NASA will return -999 for any unknown values
@@ -455,15 +466,12 @@ namespace H.Core.Providers.Climate
 
             var key = new Tuple<int, int>(year, targetMonth);
 
-            // We won't have a full years worth of data if we are looking up values for the current (now) year and so use monthly normals instead
-            if (_dataByYearAndMonth.ContainsKey(key) && DateTime.Now.Year != year)
+            if (_dataByYearAndMonth.TryGetValue(key, out var data) && this.CanUseDailyDataForMonth(data, year, targetMonth))
             {
-                return _dataByYearAndMonth[key].Sum(x => x.MeanDailyPET);
+                return data.Sum(x => x.MeanDailyPET);
             }
-            else
-            {
-                return this.EvapotranspirationData.GetValueByMonth(month);
-            }
+
+            return this.EvapotranspirationData.GetValueByMonth(month);
         }
 
         public Dictionary<Months, double> GetMonthlyEvapotranspirationForYear(int year)

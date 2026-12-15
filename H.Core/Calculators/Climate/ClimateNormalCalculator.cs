@@ -15,6 +15,15 @@ namespace H.Core.Calculators.Climate
     /// </summary>
     public class ClimateNormalCalculator
     {
+        #region Fields
+
+        /// <summary>
+        /// The value NASA POWER reports for a day it has no data for
+        /// </summary>
+        private const double UnknownValue = -999;
+
+        #endregion
+
         #region Inner Classes
 
         //the various types of climate normals we are calculating
@@ -378,46 +387,44 @@ namespace H.Core.Calculators.Climate
         }
 
         /// <summary>
-        /// Equation 1.6.2-6
-        /// For a given period of years (for our uses its 30 years) and a specified day range (i.e. a month) you receive a 30 year average of a certain type for that month
+        /// Returns the normal for one month over a period of years: the average daily temperature, or the average monthly total of
+        /// precipitation or evapotranspiration. Only days that have data are used, so years missing from the daily data do not count as
+        /// zero, and values NASA reports as unknown (-999) are skipped. Returns 0 when no day in the period has data.
         /// </summary>
-        /// <param name="startYear">Beginning year of period to measure</param>
-        /// <param name="endYear">End year of period to measure</param>
-        /// <param name="startMonth">Beginning of the month (Julian Day)</param>
-        /// <param name="endMonth">End of the month (Julian Day)</param>
-        /// <param name="climateValue">List of values containing the climate normal type you wish to calculate (precipitation, temperature, evapotranspiration) NOTE: ensure the list is entirely comprised of one climate normal type"</param>
-        /// <returns>30 year average of daily climate values over a given period, month, and type</returns>
+        /// <param name="startYear">First year of the period</param>
+        /// <param name="endYear">Last year of the period</param>
+        /// <param name="startMonth">First day of the month (Julian day)</param>
+        /// <param name="endMonth">Last day of the month (Julian day)</param>
+        /// <param name="climateValue">Daily values of a single climate normal type (precipitation, temperature or evapotranspiration)</param>
         public double GetClimateNormalValues(int startYear, int endYear, int startMonth, int endMonth, List<SpecificClimateValueType> climateValue)
         {
-            //it seems in the base form 1.6.2-6 gives the correct data for temperature since that needs an average daily temperature
-            //Precipitation and PET however require a monthly total averaged over the 30 year period
-            var outerSum = new List<double>();
-            var climateType = climateValue[0].ClimateNormalType;
-            for (int i = startYear; i <= endYear; i++)
+            if (climateValue == null || climateValue.Any() == false)
             {
-                //by year
-                var climateDataForCurrentYear = climateValue.Where(x => x.Year == i);
-                //by month
-                var climateDataForCurrentDayRange = climateDataForCurrentYear.Where(y => y.JulianDay >= startMonth && y.JulianDay <= endMonth);
-                //sum all climatevalues
-                var innerSum = climateDataForCurrentDayRange.Select(z => z.ClimateValue).Sum();
-                outerSum.Add(innerSum);
+                return 0;
             }
-            if (climateType == ClimateType.Temperature)
+
+            var dailyValuesInPeriod = climateValue
+                .Where(x => x.Year >= startYear && x.Year <= endYear)
+                .Where(x => x.JulianDay >= startMonth && x.JulianDay <= endMonth)
+                .Where(x => Math.Abs(x.ClimateValue - UnknownValue) > double.Epsilon)
+                .Select(x => x.ClimateValue)
+                .ToList();
+
+            if (dailyValuesInPeriod.Any() == false)
             {
-                var numerator = outerSum.Sum();
-                var denominator = ((endMonth - startMonth) * 30);
-
-                var result = numerator / denominator;
-
-                return result;
+                return 0;
             }
-            else 
+
+            var averageDailyValue = dailyValuesInPeriod.Average();
+            if (climateValue[0].ClimateNormalType == ClimateType.Temperature)
             {
-                var result = outerSum.Average();
-
-                return result;
+                return averageDailyValue;
             }
+
+            // Precipitation and evapotranspiration normals are monthly totals
+            var daysInMonth = endMonth - startMonth + 1;
+
+            return averageDailyValue * daysInMonth;
         }
 
         #endregion
