@@ -2,6 +2,13 @@
 
 Evidence for holos-aafc/Holos#499. Captured 2026-10-21.
 
+## Status
+
+No longer happening. Since 2026-10-27 the request Holos makes has returned correct precipitation every time it has
+been checked, and holos-aafc/Holos#499 was closed on 2026-12-15. Clean responses still list `GEOSIT` among their
+sources, so the recent months are still included; they no longer rescale the series. Everything below describes the
+API as it behaved when the capture was made.
+
 ## The finding
 
 The NASA POWER daily point API returns `PRECTOTCORR` (precipitation, labelled `mm/day`) at exactly 24 times its true
@@ -27,8 +34,10 @@ sums to about 12,700 mm a year.
 - `capture_20261021T174322Z/` - the responses exactly as received:
   - `*.json` - the raw response body, byte for byte
   - `*.request.txt` - request URL, capture time (UTC), HTTP status and NASA's response headers (including its own `Date`)
-  - `SHA256SUMS.txt` - checksums of every file, so any copy can be checked against this one
-  - `SUMMARY.md` - the values above, extracted from the files
+  - `SHA256SUMS.txt` - checksums of every `*.json` and `*.request.txt` file, so any copy can be checked against
+    this one
+  - `SUMMARY.md` - the values above, extracted from the files. It is not in `SHA256SUMS.txt`; it can be
+    regenerated from the checksummed responses
 - `nasa_power_evidence_capture_v1.0.py` - the script that made the capture. Run it again to capture what the API
   returns at that time: `python -I nasa_power_evidence_capture_v1.0.py <output folder>`
 
@@ -53,5 +62,5 @@ answers. The factor does not vary: every inflated response is exactly 24 times t
 - Holos's correction: https://github.com/holos-aafc/Holos/pull/500
 - An independent record of the same factor by other researchers (2026-10-02): https://zenodo.org/records/23111223
 - Internet Archive (Wayback Machine) copies of the request URLs: see `WAYBACK.md`
-- Daily check of whether it is still happening, kept on the project share (`Z:\Projects\Holos\AI`):
-  `nasa_power_monitor_v1.0.py`, logging to `nasa_power_24x_monitor_log.csv`
+- Daily check of whether it has come back, kept on the project share (`Z:\Projects\Holos\AI`):
+  `nasa_power_monitor_v1.1.py`, logging to `nasa_power_24x_monitor_log_v1.1.csv`
