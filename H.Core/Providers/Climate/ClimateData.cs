@@ -468,7 +468,11 @@ namespace H.Core.Providers.Climate
 
             if (_dataByYearAndMonth.TryGetValue(key, out var data) && this.CanUseDailyDataForMonth(data, year, targetMonth))
             {
-                return data.Sum(x => x.MeanDailyPET);
+                if ((data.Any(x => Math.Abs(x.MeanDailyPET - (-999)) < double.Epsilon)) == false)
+                {
+                    // NASA will return -999 for any unknown values
+                    return data.Sum(x => x.MeanDailyPET);
+                }
             }
 
             return this.EvapotranspirationData.GetValueByMonth(month);

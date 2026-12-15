@@ -293,6 +293,21 @@ namespace H.Core.Test.Providers.Climate
             Assert.AreEqual(777, climateData.GetTotalEvapotranspirationForMonthAndYear(year, Enumerations.Months.January));
         }
 
+        [TestMethod]
+        public void AMonthWithAnUnknownEvapotranspirationDayUsesTheNormal()
+        {
+            foreach (var year in new[] { 2020, DateTime.Now.Year })
+            {
+                var climateData = new ClimateData();
+                var days = BuildYear(year, precipitation: 2, evapotranspiration: 3);
+                days.Single(x => x.Date == new DateTime(year, 1, 15)).MeanDailyPET = -999;
+                climateData.DailyClimateData = new ObservableCollection<DailyClimateData>(days);
+                climateData.EvapotranspirationData.January = 777;
+
+                Assert.AreEqual(777, climateData.GetTotalEvapotranspirationForMonthAndYear(year, Enumerations.Months.January), year.ToString());
+            }
+        }
+
         private static Dictionary<string, double> ReadEveryFigure(ClimateData climateData, int year)
         {
             return new Dictionary<string, double>()
