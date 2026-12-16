@@ -4088,7 +4088,7 @@ namespace H.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 1980 to 1990.
+        ///   Looks up a localized string similar to 1970 to 2000.
         /// </summary>
         public static string EnumNineteenEightyToNineteenNinety {
             get {
@@ -4115,7 +4115,7 @@ namespace H.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 1990 to 2000.
+        ///   Looks up a localized string similar to 1980 to 2010.
         /// </summary>
         public static string EnumNineteenNinetyToTwoThousand {
             get {
@@ -5807,7 +5807,7 @@ namespace H.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 2000 to Current.
+        ///   Looks up a localized string similar to 1990 to 2020.
         /// </summary>
         public static string EnumTwoThousandToCurrent {
             get {
