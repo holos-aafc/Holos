@@ -723,7 +723,7 @@ namespace H.CLI.Results
                                                    Properties.Resources.ComponentName + CLILanguageConstants.Delimiter +
                                                    Properties.Resources.ComponentGroupName + CLILanguageConstants.Delimiter +
                                                    Properties.Resources.Harvest + _uCalc.GetUnitsOfMeasurementString(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Kilograms) + CLILanguageConstants.Delimiter +
-                                                   Properties.Resources.Key_Area + _uCalc.GetUnitsOfMeasurementString(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Kilograms) + CLILanguageConstants.Delimiter +
+                                                   H.Core.Properties.Resources.Key_Area + _uCalc.GetUnitsOfMeasurementString(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Kilograms) + CLILanguageConstants.Delimiter +
                                                    Properties.Resources.LandAppliedManure + _uCalc.GetUnitsOfMeasurementString(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.KilogramsNitrogen) + CLILanguageConstants.Delimiter +
                                                    Properties.Resources.DefaultBeefInputFolder + _uCalc.GetUnitsOfMeasurementString(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Kilograms) + CLILanguageConstants.Delimiter +
                                                    Properties.Resources.Lamb + _uCalc.GetUnitsOfMeasurementString(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Kilograms) + CLILanguageConstants.Delimiter +
@@ -1175,7 +1175,7 @@ namespace H.CLI.Results
                                                    Properties.Resources.ComponentGroupName + CLILanguageConstants.Delimiter +
                                                    Properties.Resources.Month + CLILanguageConstants.Delimiter +
                                                    Properties.Resources.Harvest + _uCalc.GetUnitsOfMeasurementString(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Kilograms) + CLILanguageConstants.Delimiter +
-                                                   Properties.Resources.Key_Area + _uCalc.GetUnitsOfMeasurementString(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Kilograms) + CLILanguageConstants.Delimiter +
+                                                   H.Core.Properties.Resources.Key_Area + _uCalc.GetUnitsOfMeasurementString(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Kilograms) + CLILanguageConstants.Delimiter +
                                                    Properties.Resources.LandAppliedManure + _uCalc.GetUnitsOfMeasurementString(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.KilogramsNitrogen) + CLILanguageConstants.Delimiter +
                                                    Properties.Resources.DefaultBeefInputFolder + _uCalc.GetUnitsOfMeasurementString(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Kilograms) + CLILanguageConstants.Delimiter +
                                                    Properties.Resources.Lamb + _uCalc.GetUnitsOfMeasurementString(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Kilograms) + CLILanguageConstants.Delimiter +
@@ -2257,7 +2257,7 @@ namespace H.CLI.Results
                     return String.Format(Properties.Resources.FarmName + CLILanguageConstants.Delimiter +
                                                            Properties.Resources.ComponentCategory + CLILanguageConstants.Delimiter +
                                                            Properties.Resources.ComponentName + CLILanguageConstants.Delimiter +
-                                                           Properties.Resources.GroupName + CLILanguageConstants.Delimiter +
+                                                           H.Core.Properties.Resources.Key_GroupName + CLILanguageConstants.Delimiter +
                                                            Properties.Resources.Month + CLILanguageConstants.Delimiter +
                                                            Properties.Resources.Year + CLILanguageConstants.Delimiter +
                                                            Properties.Resources.EntericCH4 + CLILanguageConstants.Delimiter +
@@ -2271,7 +2271,7 @@ namespace H.CLI.Results
                     return String.Format(Properties.Resources.FarmName + CLILanguageConstants.Delimiter +
                                                            Properties.Resources.ComponentCategory + CLILanguageConstants.Delimiter +
                                                            Properties.Resources.ComponentName + CLILanguageConstants.Delimiter +
-                                                           Properties.Resources.GroupName + CLILanguageConstants.Delimiter +
+                                                           H.Core.Properties.Resources.Key_GroupName + CLILanguageConstants.Delimiter +
                                                            Properties.Resources.Month + CLILanguageConstants.Delimiter +
                                                            Properties.Resources.Year + CLILanguageConstants.Delimiter +
                                                            Properties.Resources.EntericCH4 + CLILanguageConstants.Delimiter +

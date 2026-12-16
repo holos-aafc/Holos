@@ -1,4 +1,5 @@
 ﻿using System;
+using H.Core.Services.InputFiles;
 
 namespace H.CLI.TemporaryComponentStorage
 {

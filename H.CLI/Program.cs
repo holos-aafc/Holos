@@ -203,8 +203,8 @@ namespace H.CLI
                                     farm.Name + "_" + farm.SettingsFileName,
                                     farm.Latitude,
                                     farm.Longitude,
-                                    Properties.Resources.Settings_ClimateDataAcquisition,
-                                    Properties.Resources.Settings_ClimateFilename);
+                                    H.Core.Properties.Resources.Settings_ClimateDataAcquisition,
+                                    H.Core.Properties.Resources.Settings_ClimateFilename);
 
                                 continue;
                             }

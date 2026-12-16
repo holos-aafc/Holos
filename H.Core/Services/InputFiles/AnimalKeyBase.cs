@@ -1,7 +1,7 @@
 ﻿using H.Core.Enumerations;
 using System.Collections.Generic;
 
-namespace H.CLI.ComponentKeys
+namespace H.Core.Services.InputFiles
 {
     /// <summary>
     /// The dictionary below takes in a string - the header and a nullable ImperialUnitsOfMeasurement?. We do not include
@@ -34,9 +34,9 @@ namespace H.CLI.ComponentKeys
         public bool IsHeaderOptional(string s)
         {
             // A file without the daily manure methane rate is given the default rate for its animal type
-            if (s.Equals(Properties.Resources.PastureLocation) ||
-                s.Equals(Properties.Resources.DietName) ||
-                s.Equals(Properties.Resources.DailyManureMethaneEmissionRate))
+            if (s.Equals(Properties.Resources.Key_PastureLocation) ||
+                s.Equals(Properties.Resources.Key_DietName) ||
+                s.Equals(Properties.Resources.Key_DailyManureMethaneEmissionRate))
             {
                 return true;
             }

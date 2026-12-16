@@ -1,6 +1,6 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using H.Core.Services.InputFiles;
 using System.Globalization;
-using H.CLI.ComponentKeys;
 using H.CLI.Factories;
 using H.CLI.UserInput;
 

@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using H.Core.Enumerations;
 
-namespace H.CLI.Interfaces
+namespace H.Core.Services.InputFiles
 {
     /// <summary>
     /// Has a field for a Dictionary that takes a string (the key or header) and the Imperial Units Of Measurement

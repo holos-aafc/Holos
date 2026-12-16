@@ -1,4 +1,5 @@
 ﻿using System;
+using H.Core.Services.InputFiles;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -9,7 +10,6 @@ using H.CLI.TemporaryComponentStorage;
 using H.Core.Enumerations;
 using H.Core.Models;
 using H.Core.Models.Animals;
-using H.CLI.ComponentKeys;
 using H.Core.Models.LandManagement.Fields;
 using H.Core.Providers.Feed;
 
@@ -18,8 +18,6 @@ namespace H.CLI.Converters
     public abstract class AnimalConverterBase
     {
         #region Fields
-
-        protected const string DoubleFormat = "F6";
 
         protected readonly ComponentConverterHandler _componentConverterHandler = new ComponentConverterHandler();
 
@@ -33,47 +31,34 @@ namespace H.CLI.Converters
 
         #region Abstract Methods
 
-        public abstract AnimalKeyBase GetHeaders();
-        protected abstract void PopulateRowData(AnimalComponentBase component, AnimalGroup animalGroup, ManagementPeriod managementPeriod, List<string> row);
+        /// <summary>
+        /// Writes the input file of the type of animal component this converter reads
+        /// </summary>
+        protected abstract AnimalInputFileWriterBase Writer { get; }
 
         #endregion
 
         #region Public Methods
+
+        public AnimalKeyBase GetHeaders()
+        {
+            return this.Writer.GetHeaders();
+        }
 
         public string SetTemplateCSVFileBasedOnExportedFarm(
            string path,
            ComponentBase component,
            bool writeToPath = true)
         {
-            var animalGroups = this.BuildStringManagementRow((AnimalComponentBase)component);
+            var fileContents = this.Writer.BuildFileContents((AnimalComponentBase)component, CLILanguageConstants.Delimiter);
 
-            var columnSeparator = CLILanguageConstants.Delimiter;
             var filePath = path + @"\" + component.Name + CLILanguageConstants.DefaultInputFileExtension;
-            var stringBuilder = new StringBuilder();
-            foreach (var keyValuePair in this.GetHeaders().Keys)
-            {
-                var convertedKey = keyValuePair.Key.Trim();
-                stringBuilder.Append(convertedKey + columnSeparator);
-            }
-
-            stringBuilder.Append(Environment.NewLine);
-
-            foreach (var animalGroup in animalGroups)
-            {
-                foreach (var managementPeriodProperty in animalGroup)
-                {
-                    stringBuilder.Append(managementPeriodProperty + columnSeparator);
-                }
-
-                stringBuilder.AppendLine();
-            }
-
             if (writeToPath)
             {
-                File.WriteAllText(filePath, stringBuilder.ToString(), Encoding.UTF8);
+                File.WriteAllText(filePath, fileContents, Encoding.UTF8);
             }
 
-            return stringBuilder.ToString();
+            return fileContents;
         }
 
         protected ManagementPeriod BuildManagementPeriod<T>(AnimalGroup animalGroup, T inputRow) where T : AnimalTemporaryInputBase
@@ -238,21 +223,7 @@ namespace H.CLI.Converters
 
         public virtual List<List<string>> BuildStringManagementRow(AnimalComponentBase component)
         {
-            var result = new List<List<string>>();
-
-            foreach (var animalGroup in component.Groups)
-            {
-                foreach (var managementPeriod in animalGroup.ManagementPeriods)
-                {
-                    var dictionary = new List<string>();
-
-                    this.PopulateRowData(component, animalGroup, managementPeriod, dictionary);
-
-                    result.Add(dictionary);
-                }
-            }
-
-            return result;
+            return this.Writer.BuildRows(component);
         }
 
         #endregion

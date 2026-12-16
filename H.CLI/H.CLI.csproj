@@ -95,13 +95,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="ComponentKeys\AnimalKeyBase.cs" />
-    <Compile Include="ComponentKeys\BeefCattleKeys.cs" />
-    <Compile Include="ComponentKeys\DairyCattleKeys.cs" />
-    <Compile Include="ComponentKeys\OtherLivestockKeys.cs" />
-    <Compile Include="ComponentKeys\PoultryKeys.cs" />
-    <Compile Include="ComponentKeys\SheepKeys.cs" />
-    <Compile Include="ComponentKeys\SwineKeys.cs" />
     <Compile Include="Converters\AnimalConverterBase.cs" />
     <Compile Include="Converters\BeefConverter.cs" />
     <Compile Include="Converters\DairyConverter.cs" />
@@ -137,7 +130,6 @@
     <Compile Include="TemporaryComponentStorage\TemporaryInputBase.cs" />
     <Compile Include="UserInput\CLIArguments.cs" />
     <Compile Include="UserInput\CLILanguageConstants.cs" />
-    <Compile Include="ComponentKeys\FieldKeys.cs" />
     <Compile Include="Converters\ComponentConverterHandler.cs" />
     <Compile Include="Converters\ConvertingComponentStrategy.cs" />
     <Compile Include="Converters\FieldSystemInputConverter.cs" />
@@ -166,7 +158,6 @@
     <Compile Include="Factories\ComponentKeyFactory.cs" />
     <Compile Include="Factories\ComponentTemporaryInputFactory.cs" />
     <Compile Include="FileAndDirectoryAccessors\ExcelInitializer.cs" />
-    <Compile Include="Interfaces\IComponentKeys.cs" />
     <Compile Include="Interfaces\IComponentTemporaryInput.cs" />
     <Compile Include="Parser\Parser.cs" />
     <Compile Include="Parser\ParsingStrategy.cs" />
@@ -174,7 +165,6 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="FileAndDirectoryAccessors\DataInputHandler.cs" />
     <Compile Include="FileAndDirectoryAccessors\RetrieveFilesInDirectories.cs" />
-    <Compile Include="ComponentKeys\ShelterBeltKeys.cs" />
     <Compile Include="TemporaryComponentStorage\FieldTemporaryInput.cs" />
     <Compile Include="TemporaryComponentStorage\InvalidPropertyNameException.cs" />
     <Compile Include="TemporaryComponentStorage\ShelterBeltTemporaryInput.cs" />

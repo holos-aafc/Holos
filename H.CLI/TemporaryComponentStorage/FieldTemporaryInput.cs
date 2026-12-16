@@ -1,4 +1,5 @@
 ﻿using System;
+using H.Core.Services.InputFiles;
 using System.Globalization;
 using System.Reflection;
 using H.CLI.Interfaces;
@@ -432,19 +433,19 @@ namespace H.CLI.TemporaryComponentStorage
         /// <param name="componentKeys">The component keys configuration that indicates which headers were missing from the input data</param>
         public override void FinalSettings(IComponentKeys componentKeys)
         {
-            if (componentKeys.MissingHeaders.ContainsKey(Properties.Resources.Key_NitrogenFixation) && componentKeys.MissingHeaders[Properties.Resources.Key_NitrogenFixation])
+            if (componentKeys.MissingHeaders.ContainsKey(H.Core.Properties.Resources.Key_NitrogenFixation) && componentKeys.MissingHeaders[H.Core.Properties.Resources.Key_NitrogenFixation])
             {
                 var nitrogenFixationProvider = new NitogenFixationProvider();
                 this.NitrogenFixation = nitrogenFixationProvider.GetNitrogenFixationResult(this.CropType).Fixation;
             }
 
-            if (componentKeys.MissingHeaders.ContainsKey(Properties.Resources.Key_NitrogenDeposit) && componentKeys.MissingHeaders[Properties.Resources.Key_NitrogenDeposit])
+            if (componentKeys.MissingHeaders.ContainsKey(H.Core.Properties.Resources.Key_NitrogenDeposit) && componentKeys.MissingHeaders[H.Core.Properties.Resources.Key_NitrogenDeposit])
             {
                 var defaultDeposit = 5;
                 this.NitrogenDeposit = defaultDeposit;
             }
 
-            if (componentKeys.MissingHeaders.ContainsKey(Properties.Resources.Key_PercentageOfExtrarootsReturnedToSoil) && componentKeys.MissingHeaders[Properties.Resources.Key_PercentageOfExtrarootsReturnedToSoil])
+            if (componentKeys.MissingHeaders.ContainsKey(H.Core.Properties.Resources.Key_PercentageOfExtrarootsReturnedToSoil) && componentKeys.MissingHeaders[H.Core.Properties.Resources.Key_PercentageOfExtrarootsReturnedToSoil])
             {
                 this.PercentageOfExtrarootsReturnedToSoil = _initializationService.GetDefaultPercentageExtrarootReturnedToSoil();
             }

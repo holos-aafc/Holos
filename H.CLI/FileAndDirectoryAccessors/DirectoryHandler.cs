@@ -129,23 +129,7 @@ namespace H.CLI.FileAndDirectoryAccessors
 
             var farmSettingsFilePath = farmDirectoryPath + @"\" + Properties.Resources.LabelFarm + ".settings";
 
-            var stringBuilder = new StringBuilder();
-            foreach (var key in settingsFileString.keys)
-            {
-                if (key.StartsWith("#"))
-                {
-                    stringBuilder.Append(Environment.NewLine);
-                    stringBuilder.Append(String.Format("\"{0}\"", key));
-                    stringBuilder.Append(Environment.NewLine);
-                    continue;
-                }
-
-                var keyAndValue = key.Split('=');
-                stringBuilder.Append(keyAndValue[0].Trim() + " = " + keyAndValue[1].Replace(" ", "").Trim());
-                stringBuilder.Append(Environment.NewLine);
-            }
-
-            File.WriteAllText(farmSettingsFilePath, stringBuilder.ToString().Replace("\"", "").Trim());
+            File.WriteAllText(farmSettingsFilePath, settingsFileString.FileContents);
         }
 
         /// <summary>

@@ -1,4 +1,5 @@
 ﻿using System;
+using H.Core.Services.InputFiles;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -83,7 +84,7 @@ namespace H.CLI.Parser
                                 {
                                     //Used to get English Headers from French Headers
                                     //This has a work around to get the english key probably should be better than the work around.
-                                    var convertedToEnglishKey = Properties.Resources.ResourceManager.GetResourceName(keyValuePair.Key, CultureInfo.GetCultureInfo("fr-CA"));
+                                    var convertedToEnglishKey = H.Core.Properties.Resources.ResourceManager.GetResourceName(keyValuePair.Key, CultureInfo.GetCultureInfo("fr-CA"), ResourceManagerHelper.ColumnNamePrefix);
                                     tempObject.ConvertToComponentProperties(convertedToEnglishKey.Replace(" ", ""), keyValuePair.Value, filelines[row][columnIndex].Replace(" ", "").Trim(), row, columnIndex, file);
                                 }
                                 else
