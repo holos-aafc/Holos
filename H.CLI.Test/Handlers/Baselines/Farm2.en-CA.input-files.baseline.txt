@@ -1,0 +1,182 @@
+===== Farm #2/Beef/Beef Finisher.csv =====
+Name,Component Type,Group Name,Group Type,Management Period Name,Group Pairing Number,Management Period Start Date,Management Period Days,Number Of Animals,Production Stage,Number Of Young Animals,Animals Are Milk Fed Only,Start Weight,End Weight,Average Daily Gain,Milk Production,Milk Fat Content,Milk Protein Content As Percentage,Diet Name,Diet Additive Type,Methane Conversion Factor Of Diet,Methane Conversion Factor Adjusted,Feed Intake,Crude Protein,Forage,TDN,Ash Content Of Diet,Starch,Fat,ME,NDF,Dietary Net Energy Concentration,Housing Type,Gain Coefficient,User Defined Bedding Rate,Total Carbon Kilograms Dry Matter For Bedding,Total Nitrogen Kilograms Dry Matter For Bedding,Moisture Content Of Bedding Material,Activity Coefficient Of Feeding Situation,Maintenance Coefficient,Pasture Location,Methane Conversion Factor Of Manure,N2O Direct Emission Factor,Emission Factor Volatilization,Volatilization Fraction,Emission Factor Leaching,Fraction Leaching,Ash Content,Methane Producing Capacity Of Manure,Fraction Of Organic Nitrogen Immobilized,Fraction Of Organic Nitrogen Nitrified,Fraction Of Organic Nitrogen Mineralized,Manure State Type,Ammonia Emission Factor For Manure Storage,
+Beef Finisher,H.Core.Models.Animals.Beef.FinishingComponent,Heifers,BeefFinishingHeifer,Management period #1,0,2025-01-19,170,750,Gestating,0,False,300.000000,470.000000,1.000000,0.000000,4.000000,3.500000,Barley grain based diet,None,0.035000,0.000000,0.000000,12.720000,10.000000,81.750000,3.380000,51.950000,2.330000,2.920000,21.950000,14.058240,ConfinedNoBarn,0.800000,1.500000,0.447000,0.005700,9.570000,0.000000,0.322000,5db6c934-328d-439f-a93a-4a982cdd6924,0.260000,0.010000,0.005000,0.250000,0.011000,0.035000,8.000000,0.190000,0.000000,0.125000,0.280000,DeepBedding,0.350000,
+Beef Finisher,H.Core.Models.Animals.Beef.FinishingComponent,Steers,BeefFinishingSteer,Management period #1,0,2025-01-19,169,750,Gestating,0,False,310.000000,613.550296,1.775148,0.000000,4.000000,3.500000,Barley grain based diet,None,0.035000,0.000000,0.000000,12.720000,10.000000,81.750000,3.380000,51.950000,2.330000,2.920000,21.950000,14.058240,ConfinedNoBarn,1.000000,1.500000,0.447000,0.005700,9.570000,0.000000,0.322000,N/A,0.260000,0.010000,0.005000,0.250000,0.011000,0.035000,8.000000,0.190000,0.000000,0.125000,0.280000,DeepBedding,0.350000,
+Beef Finisher,H.Core.Models.Animals.Beef.FinishingComponent,Steers,BeefFinishingSteer,Management period #2,0,2025-07-07,171,750,Gestating,0,False,613.550296,915.325444,1.775148,0.000000,4.000000,3.500000,Barley grain based diet,None,0.035000,0.000000,0.000000,12.720000,10.000000,81.750000,3.380000,51.950000,2.330000,2.920000,21.950000,14.058240,ConfinedNoBarn,1.000000,1.500000,0.447000,0.005700,9.570000,0.000000,0.322000,N/A,0.260000,0.010000,0.005000,0.250000,0.011000,0.035000,8.000000,0.190000,0.000000,0.125000,0.280000,DeepBedding,0.350000,
+===== Farm #2/Dairy/Dairy cattle.csv =====
+Name,Component Type,Group Name,Group Type,Management Period Name,Management Period Start Date,Management Period Days,Number Of Animals,Production Stage,Number Of Young Animals,Group Pairing Number,Start Weight,End Weight,Average Daily Gain,Milk Production,Milk Fat Content,Milk Protein Content As Percentage,Diet Additive Type,Methane Conversion Factor Of Diet,Methane Conversion Factor Adjusted,Feed Intake,Crude Protein,Ash Content Of Diet,Forage,TDN,Starch,Fat,ME,NDF,Volatile Solid Adjusted,Nitrogen Excretion Adjusted,Dietary Net Energy Concentration,Gain Coefficient,Gain Coefficient A,Gain Coefficient B,Housing Type,Activity Coefficient Of Feeding Situation,Maintenance Coefficient,User Defined Bedding Rate,Total Carbon Kilograms Dry Matter For Bedding,Total Nitrogen Kilograms Dry Matter For Bedding,Moisture Content Of Bedding Material,Indoor Barn Temperature,Methane Conversion Factor Of Manure,N2O Direct Emission Factor,Emission Factor Volatilization,Volatilization Fraction,Emission Factor Leaching,Fraction Leaching,Ash Content,Methane Producing Capacity Of Manure,Fraction Of Organic Nitrogen Immobilized,Fraction Of Organic Nitrogen Nitrified,Fraction Of Organic Nitrogen Mineralized,Manure State Type,Ammonia Emission Factor For Manure Storage,Use Custom Indoor Housing Temperature,
+Dairy cattle,H.Core.Models.Animals.Dairy.DairyComponent,Dairy lactating,DairyLactatingCow,Early lactation,2025-01-01,151,500,Gestating,0,1,687.000000,687.000000,0.000000,34.700000,3.710000,3.500000,None,0.056000,0.000000,0.000000,16.146000,6.323000,77.800000,69.516000,0.000000,0.000000,2.445900,35.289000,1.000000,1.000000,0.000000,0.800000,0.000000,0.000000,FreeStallBarnSolidLitter,0.000000,0.386000,0.000000,0.000000,0.000000,0.000000,25.000000,0.000000,0.005000,0.005000,0.300000,0.011000,0.000000,8.000000,0.240000,0.000000,0.021000,0.100000,LiquidWithNaturalCrust,0.130000,False,
+Dairy cattle,H.Core.Models.Animals.Dairy.DairyComponent,Dairy lactating,DairyLactatingCow,Mid lactation,2025-06-01,61,500,Gestating,0,1,687.000000,687.000000,0.000000,34.700000,3.710000,3.500000,None,0.056000,0.000000,0.000000,16.146000,6.323000,77.800000,69.516000,0.000000,0.000000,2.445900,35.289000,1.000000,1.000000,0.000000,0.800000,0.000000,0.000000,FreeStallBarnSolidLitter,0.000000,0.386000,0.000000,0.000000,0.000000,0.000000,25.000000,0.000000,0.005000,0.005000,0.300000,0.011000,0.000000,8.000000,0.240000,0.000000,0.021000,0.100000,LiquidWithNaturalCrust,0.130000,False,
+Dairy cattle,H.Core.Models.Animals.Dairy.DairyComponent,Dairy lactating,DairyLactatingCow,Late lactation,2025-08-01,96,500,Gestating,0,1,687.000000,687.000000,0.000000,34.700000,3.710000,3.500000,None,0.056000,0.000000,0.000000,16.146000,6.323000,77.800000,69.516000,0.000000,0.000000,2.445900,35.289000,1.000000,1.000000,0.000000,0.800000,0.000000,0.000000,FreeStallBarnSolidLitter,0.000000,0.386000,0.000000,0.000000,0.000000,0.000000,25.000000,0.000000,0.005000,0.005000,0.300000,0.011000,0.000000,8.000000,0.240000,0.000000,0.021000,0.100000,LiquidWithNaturalCrust,0.130000,False,
+Dairy cattle,H.Core.Models.Animals.Dairy.DairyComponent,Dairy heifers,DairyHeifers,Management period #1,2026-01-01,31,1000,Gestating,0,0,637.000000,687.000000,1.666667,0.000000,4.000000,3.500000,None,0.056000,0.000000,0.000000,16.146000,6.323000,77.800000,69.516000,0.000000,0.000000,2.445900,35.289000,1.000000,1.000000,0.000000,0.800000,0.000000,0.000000,FreeStallBarnSolidLitter,0.000000,0.322000,0.000000,0.000000,0.000000,0.000000,25.000000,0.000000,0.005000,0.005000,0.300000,0.011000,0.000000,8.000000,0.240000,0.000000,0.021000,0.100000,LiquidWithNaturalCrust,0.130000,False,
+===== Farm #2/Farm.settings =====
+#Polygon ID: 806011
+Yield Assignment Method = SmallAreaData
+Path To Custom Yield Input File = 
+Polygon Number = 806011
+Latitude = 50.5470413510541
+Longitude = -111.2255859375
+Use Custom Starting Soil Organic Carbon Value = False
+Starting SOC Value = 0
+Residue Input Calculation Method = Default
+Soil Data Acquisition Method = Default
+Carbon Concentration  (kg kg^-1) = 0.45
+Emergence Day = 141
+Ripening Day = 197
+Variance = 300
+Alfa = 0.7
+Decomposition Minimum Temperature  (°C) = -3.78
+Decomposition Maximum Temperature  (°C) = 30
+Moisture Response Function At Saturation = 0.42
+Moisture Response Function At Wilting Point = 0.18
+
+#Annual Crops
+Percentage Of Product Returned To Soil For Annuals = 2
+Percentage Of Straw Returned To Soil For Annuals = 100
+Percentage Of Roots Returned To Soil For Annuals = 100
+
+#Silage Crops
+Percentage Of Product Yield Returned To Soil For Silage Crops = 2
+Percentage Of Roots Returned To Soil For Silage Crops = 100
+
+#Cover Crops
+Percentage Of Product Yield Returned To Soil For Cover Crops = 100
+Percentage Of Product Yield Returned To Soil For Cover Crops Forage = 35
+Percentage Of Product Yield Returned To Soil For Cover Crops Produce = 0
+Percentage Of Straw Returned To Soil For Cover Crops = 100
+Percentage Of Roots Returned To Soil For Cover Crops = 100
+
+#Root crops
+Percentage Of Product Returned To Soil For Root Crops = 0
+Percentage Of Straw Returned To Soil For Root Crops = 100
+
+#Perennial Crops
+Percentage Of Product Returned To Soil For Perennials = 35
+Percentage Of Roots Returned To Soil For Perennials = 100
+
+#Rangeland
+Percentage Of Product Returned To Soil For Rangeland Due To Harvest Loss = 35
+Percentage Of Roots Returned To Soil For Rangeland = 100
+
+#Fodder Corn
+Percentage Of Product Returned To Soil For Fodder Corn = 35
+Percentage Of Roots Returned To Soil For Fodder Corn = 100
+Decomposition Rate Constant Young Pool = 0.8
+Decomposition Rate Constant Old Pool = 0.00605
+Old Pool Carbon N = 0.1
+NO Ratio = 0.1
+Emission Factor For Leaching And Runoff  (kg N2O-N (kg N)^-1) = 0.011
+Emission Factor For Volatilization  (kg N2O-N (kg N)^-1) = 0.01
+Fraction Of N Lost By Volatilization = 0.21
+Microbe Death = 0.2
+Denitrification = 0.5
+Carbon modelling strategy = IPCCTier2
+Run In Period Years = 15
+
+# ICBM/Climate
+Humification Coefficient Above Ground = 0.125
+Humification Coefficient Below Ground = 0.3
+Humification Coefficient Manure = 0.31
+Climate filename = climate.csv
+Climate Data Acquisition = NASA
+Use climate parameter instead of management factor = True
+Enable Carbon Modelling = True
+
+#Precipitation Data (mm)
+January Precipitation = 15.32548387
+February Precipitation = 11.7716129
+March Precipitation = 16.92193548
+April Precipitation = 27.4083871
+May Precipitation = 43.35483871
+June Precipitation = 69.42516129
+July Precipitation = 38.77580645
+August Precipitation = 36.66935484
+September Precipitation = 27.16645161
+October Precipitation = 19.52419355
+November Precipitation = 17.57451613
+December Precipitation = 14.34645161
+
+#Evapotranspiration Data (mm year^-1)
+January Potential Evapotranspiration = 0.62860821
+February Potential Evapotranspiration = 2.10075443
+March Potential Evapotranspiration = 19.0774192
+April Potential Evapotranspiration = 54.62556933
+May Potential Evapotranspiration = 106.76479537
+June Potential Evapotranspiration = 127.71963338
+July Potential Evapotranspiration = 156.24535337
+August Potential Evapotranspiration = 129.7159997
+September Potential Evapotranspiration = 77.80632535
+October Potential Evapotranspiration = 30.59039308
+November Potential Evapotranspiration = 4.61439121
+December Potential Evapotranspiration = 0.54919336
+
+#Temperature Data (°C)
+January Mean Temperature = -9.08995556
+February Mean Temperature = -6.17335802
+March Mean Temperature = 0.1117
+April Mean Temperature = 6.67471264
+May Mean Temperature = 13.40907778
+June Mean Temperature = 18.2721954
+July Mean Temperature = 22.46103333
+August Mean Temperature = 21.32158889
+September Mean Temperature = 14.84911494
+October Mean Temperature = 6.4585
+November Mean Temperature = -1.5922069
+December Mean Temperature = -7.56686667
+
+#Soil Data
+Province = Alberta
+Year Of Observation = 2026
+Ecodistrict ID = 806
+Soil Great Group = Solod
+Soil functional category = Brown
+Bulk Density = 1.15
+Soil Texture = Fine
+Soil Ph = 6.6
+Top Layer Thickness  (mm) = 120
+Proportion Of Sand In Soil = 0.25
+Proportion Of Clay In Soil = 0.25
+Proportion Of Soil Organic Carbon = 1.5
+===== Farm #2/Fields/Field #1.csv =====
+Phase Number,Name,Area,Current Year,Crop Year,Crop Type,Tillage Type,Year In Perennial Stand,Perennial Stand ID,Perennial Stand Length,Biomass Coefficient Product,Biomass Coefficient Straw,Biomass Coefficient Roots,Biomass Coefficient Extraroot,Nitrogen Content In Product,Nitrogen Content In Straw,Nitrogen Content In Roots,Nitrogen Content In Extraroot,Nitrogen Fixation,Nitrogen Deposit,Carbon Concentration,Yield,Harvest Method,Nitrogen Fertilizer Rate,Phosphorous Fertilizer Rate,Is Irrigated,Irrigation Type,Amount Of Irrigation,Moisture Content Of Crop,Moisture Content Of Crop Percentage,PercentageOfStrawReturnedToSoil,PercentageOfRootsReturnedToSoil,PercentageOfProductYieldReturnedToSoil,PercentageOfExtrarootsReturnedToSoil,Is Pesticide Used,Number Of Pesticide Passes,Manure Applied,Amount Of Manure Applied,Manure Application Type,Manure Animal Source Type,Manure State Type,Manure Location Source Type,Under Sown Crops Used,Crop Is Grazed,Field System Component Guid,Time Period Category String,Climate Parameter,Tillage Factor,Management Factor,Plant Carbon In Agricultural Product,Carbon Input From Product,Carbon Input From Straw,Carbon Input From Roots,Carbon Input From Extraroots,Size Of First Rotation For Field,Above Ground Carbon Input,Below Ground Carbon Input,Manure Carbon Inputs Per Hectare,Digestate Carbon Inputs Per Hectare,Total Carbon Inputs,Sand,Lignin,WFac,TFac,Total Nitrogen Inputs For Ipcc Tier 2,Nitrogen Content,Above Ground Residue Dry Matter,Below Ground Residue Dry Matter,Fuel Energy,Herbicide Energy,Fertilizer Blend,Fertilizer Application Method,
+0,Field #1,100,2026,1985,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,1100,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.159,0.9,1.043,0,0,0,0,0,1,735.56651406895,259.68492692179,0,0,995.25144099074,0.25,0.053,0,0,0,0.007,1751.34884302131,61829.744505188,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,1986,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,1900,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.134,0.9,1.021,0,0,0,0,0,1,1214.48172641162,435.713016148261,0,0,1650.19474255988,0.25,0.053,0,0,0,0.007,2891.6231581229,103741.194321014,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,1987,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,1600,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.353,0.9,1.218,0,0,0,0,0,1,1040.09910184049,370.895705521472,0,0,1410.99480736196,0.25,0.053,0,0,0,0.007,2476.42643295355,88308.5013146363,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,1988,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,800,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.538,0.9,1.384,0,0,0,0,0,1,544.168618050541,190.971119133574,0,0,735.139737184115,0.25,0.053,0,0,0,0.007,1295.639566787,45469.3140794224,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,1989,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,1300,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.235,0.9,1.112,0,0,0,0,0,1,859.509487030679,304.656994130026,0,0,1164.1664811607,0.25,0.053,0,0,0,0.007,2046.45115959685,72537.379554768,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,1990,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,1300,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.336,0.9,1.202,0,0,0,0,0,1,859.509487030679,304.656994130026,0,0,1164.1664811607,0.25,0.053,0,0,0,0.007,2046.45115959685,72537.379554768,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,1991,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2400,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.272,0.9,1.145,0,0,0,0,0,1,1491.85923270869,540.70528109029,0,0,2032.56451379898,0.25,0.053,0,0,0,0.007,3552.04579216354,128739.352640545,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,1992,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2100,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.127,0.9,1.014,0,0,0,0,0,1,1327.38644330141,478.157322716023,0,0,1805.54376601743,0.25,0.053,0,0,0,0.007,3160.4439126224,113846.981599053,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,1993,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2500,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,0.982,0.9,0.884,0,0,0,0,0,1,1545.40838196286,561.262599469496,0,0,2106.67098143236,0.25,0.053,0,0,0,0.007,3679.54376657825,133633.952254642,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,1994,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2000,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.369,0.9,1.232,0,0,0,0,0,1,1271.26434557235,457.010799136069,0,0,1728.27514470842,0.25,0.053,0,0,0,0.007,3026.81987041037,108812.095032397,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,1995,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2300,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.145,0.9,1.03,0,0,0,0,0,1,1437.67702258788,520.002991772625,0,0,1957.68001436051,0.25,0.053,0,0,0,0.007,3423.04052997115,123810.236136339,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,1996,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,1900,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.195,0.9,1.076,0,0,0,0,0,1,1214.48172641162,435.713016148261,0,0,1650.19474255988,0.25,0.053,0,0,0,0.007,2891.6231581229,103741.194321014,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,1997,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,1800,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.35,0.9,1.215,0,0,0,0,0,1,1157.03147339569,414.262345007614,0,0,1571.29381840331,0.25,0.053,0,0,0,0.007,2754.83684141832,98633.8916684795,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,1998,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2000,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.499,0.9,1.349,0,0,0,0,0,1,1271.26434557235,457.010799136069,0,0,1728.27514470842,0.25,0.053,0,0,0,0.007,3026.81987041037,108812.095032397,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,1999,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2500,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.226,0.9,1.103,0,0,0,0,0,1,1545.40838196286,561.262599469496,0,0,2106.67098143236,0.25,0.053,0,0,0,0.007,3679.54376657825,133633.952254642,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2000,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,1600,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.323,0.9,1.191,0,0,0,0,0,1,1040.09910184049,370.895705521472,0,0,1410.99480736196,0.25,0.053,0,0,0,0.007,2476.42643295355,88308.5013146363,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2001,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,1100,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.602,0.9,1.442,0,0,0,0,0,1,735.56651406895,259.68492692179,0,0,995.25144099074,0.25,0.053,0,0,0,0.007,1751.34884302131,61829.744505188,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2002,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,1900,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.113,0.9,1.002,0,0,0,0,0,1,1214.48172641162,435.713016148261,0,0,1650.19474255988,0.25,0.053,0,0,0,0.007,2891.6231581229,103741.194321014,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2003,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,1900,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.446,0.9,1.301,0,0,0,0,0,1,1214.48172641162,435.713016148261,0,0,1650.19474255988,0.25,0.053,0,0,0,0.007,2891.6231581229,103741.194321014,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2004,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2200,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.154,0.9,1.039,0,0,0,0,0,1,1382.85503135321,499.154192579884,0,0,1882.00922393309,0.25,0.053,0,0,0,0.007,3292.5119794124,118846.236328544,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2005,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2500,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.15,0.9,1.035,0,0,0,0,0,1,1545.40838196286,561.262599469496,0,0,2106.67098143236,0.25,0.053,0,0,0,0.007,3679.54376657825,133633.952254642,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2006,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2300,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.418,0.9,1.276,0,0,0,0,0,1,1437.67702258788,520.002991772625,0,0,1957.68001436051,0.25,0.053,0,0,0,0.007,3423.04052997115,123810.236136339,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2007,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,1900,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.424,0.9,1.282,0,0,0,0,0,1,1214.48172641162,435.713016148261,0,0,1650.19474255988,0.25,0.053,0,0,0,0.007,2891.6231581229,103741.194321014,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2008,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2400,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.208,0.9,1.087,0,0,0,0,0,1,1491.85923270869,540.70528109029,0,0,2032.56451379898,0.25,0.053,0,0,0,0.007,3552.04579216354,128739.352640545,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2009,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2700,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.242,0.9,1.118,0,0,0,0,0,1,1650.63391153725,601.948372142029,0,0,2252.58228367927,0.25,0.053,0,0,0,0.007,3930.08074175535,143321.040986197,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2010,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2700,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.089,0.9,0.98,0,0,0,0,0,1,1650.63391153725,601.948372142029,0,0,2252.58228367927,0.25,0.053,0,0,0,0.007,3930.08074175535,143321.040986197,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2011,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2600,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.29,0.9,1.161,0,0,0,0,0,1,1598.33109680694,581.676464368788,0,0,2180.00756117572,0.25,0.053,0,0,0,0.007,3805.5502304927,138494.396278283,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2012,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2700,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.402,0.9,1.262,0,0,0,0,0,1,1650.63391153725,601.948372142029,0,0,2252.58228367927,0.25,0.053,0,0,0,0.007,3930.08074175535,143321.040986197,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2013,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,3200,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.28,0.9,1.152,0,0,0,0,0,1,1903.07193106877,701.229494614747,0,0,2604.30142568351,0.25,0.053,0,0,0,0.007,4531.12364540182,166959.403479702,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2014,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,3000,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.232,0.9,1.109,0,0,0,0,0,1,1803.88694890511,661.92700729927,0,0,2465.81395620438,0.25,0.053,0,0,0,0.007,4294.96892596455,157601.668404588,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2015,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2100,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.424,0.9,1.282,0,0,0,0,0,1,1327.38644330141,478.157322716023,0,0,1805.54376601743,0.25,0.053,0,0,0,0.007,3160.4439126224,113846.981599053,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2016,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,3400,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.251,0.9,1.126,0,0,0,0,0,1,1999.9266613454,739.998354248097,0,0,2739.9250155935,0.25,0.053,0,0,0,0.007,4761.73014606048,176190.084344785,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2017,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2300,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.388,0.9,1.249,0,0,0,0,0,1,1437.67702258788,520.002991772625,0,0,1957.68001436051,0.25,0.053,0,0,0,0.007,3423.04052997115,123810.236136339,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2018,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2300,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.304,0.9,1.174,0,0,0,0,0,1,1437.67702258788,520.002991772625,0,0,1957.68001436051,0.25,0.053,0,0,0,0.007,3423.04052997115,123810.236136339,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2019,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2672.7,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.192,0.9,1.073,0,0,0,0,0,1,1636.41638947439,596.428143836036,0,0,2232.84453331043,0.25,0.053,0,0,0,0.007,3896.22949874856,142006.700913342,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2020,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2672.7,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.304,0.9,1.174,0,0,0,0,0,1,1636.41638947439,596.428143836036,0,0,2232.84453331043,0.25,0.053,0,0,0,0.007,3896.22949874856,142006.700913342,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2021,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2672.7,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.544,0.9,1.39,0,0,0,0,0,1,1636.41638947439,596.428143836036,0,0,2232.84453331043,0.25,0.053,0,0,0,0.007,3896.22949874856,142006.700913342,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2022,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2672.7,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.51,0.9,1.359,0,0,0,0,0,1,1636.41638947439,596.428143836036,0,0,2232.84453331043,0.25,0.053,0,0,0,0.007,3896.22949874856,142006.700913342,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2023,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2672.7,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.628,0.9,1.465,0,0,0,0,0,1,1636.41638947439,596.428143836036,0,0,2232.84453331043,0.25,0.053,0,0,0,0.007,3896.22949874856,142006.700913342,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2024,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2672.7,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,False,0,NotSelected,NotSelected,NotSelected,NotSelected,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.394,0.9,1.255,0,0,0,0,0,1,1636.41638947439,596.428143836036,0,0,2232.84453331043,0.25,0.053,0,0,0,0.007,3896.22949874856,142006.700913342,1.78,0.23,Custom,Broadcast,
+0,Field #1,100,2026,2025,Wheat,Reduced,0,00000000-0000-0000-0000-000000000000,1,0.431,0.488,0.049,0.032,0.0562,0.0065,0.0119,0.0119,0,5,0.45,2672.7,CashCrop,0,0,No,RainFed,372.17424243658,0.12,12,100,100,2,100,No,0,TRUE,20000,TilledLandSolidSpread,BeefManure,DeepBedding,Livestock,False,FALSE,5db6c934-328d-439f-a93a-4a982cdd6924,Current,1.445,0.9,1.3,0,0,0,0,0,1,1636.41638947439,596.428143836036,15058.6804729798,0,17291.5250062902,0.25,0.053,0,0,0,0.007,3896.22949874856,142006.700913342,1.78,0.23,Custom,Broadcast,
