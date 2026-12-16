@@ -206,6 +206,30 @@ Pour importer vos propres données climatiques dans Holos, le fichier doit être
 - **Évapotranspiration potentielle quotidienne moyenne (TEP)** – Évapotranspiration potentielle moyenne de la journée.
 
 <br>
+
+## Utilisation du fichier personnalisé de données climatiques par Holos
+
+Holos utilise le fichier de deux façons : comme météo quotidienne pour les années qu’il contient, et pour calculer les normales climatiques utilisées pour toutes les autres années.
+
+**Valeurs quotidiennes**
+
+Pour une année présente dans le fichier, Holos utilise les valeurs quotidiennes du fichier.
+
+- Incluez chaque jour de chaque année : 365 lignes, ou 366 pour une année bissextile. Les totaux annuels et ceux de la saison de croissance n’utilisent les valeurs quotidiennes que pour une année dont tous les jours sont présents. Pour une année dont des jours sont manquants, ces totaux proviennent plutôt des normales climatiques.
+- Pour une année passée, un mois dont des jours sont manquants est totalisé à partir des jours présents; ses précipitations et son évapotranspiration seront donc trop faibles.
+- Pour l’année en cours, les valeurs quotidiennes d’un mois ne sont utilisées que si chaque jour du mois se trouve dans le fichier. Sinon, le mois utilise sa normale climatique.
+- Ne laissez aucune cellule vide. Une cellule vide est lue comme 0.
+
+**Normales climatiques**
+
+Holos calcule une normale pour chaque mois à partir du fichier : la température quotidienne moyenne, ainsi que les précipitations et l’évapotranspiration mensuelles moyennes. Les normales sont utilisées pour toute année ou tout mois absent du fichier, par exemple les années précédant le début du fichier, celles qui suivent sa fin et les années futures.
+
+- Les normales sont calculées à partir des années du fichier comprises dans la **période de référence du calcul de normales climatiques** sélectionnée dans les **Paramètres d’utilisateur** : 1990 à 2020 (par défaut), 1980 à 2010 ou 1970 à 2000. Les années du fichier situées en dehors de cette période ne servent pas au calcul des normales.
+- Le fichier n’a pas à couvrir toute la période de référence. Un fichier qui commence en 2013, avec la période par défaut, donne des normales calculées de 2013 à 2020.
+- Le fichier doit contenir au moins une année comprise dans la période de référence sélectionnée. S’il n’en contient aucune, les normales sont nulles. Sélectionnez la période de référence qui chevauche votre fichier.
+- Moins il y a d’années dans le calcul des normales, plus une année inhabituelle, comme une sécheresse, les influence. Un relevé plus long donne des résultats plus fiables.
+
+<br>
 <br>
 
 # Chapitre 3 Barre d’outils utilisateur
@@ -602,6 +626,10 @@ Dans la section Renseignements sur la ferme, les catégories de renseignements s
 
 Les données par défaut pour cet écran sont basées sur les informations contenues dans le document de l’algorithme à consulter ici. 1. Cliquez sur l’icône Paramètres d’utilisateur. 2. Ici, vous pourrez définir certains paramètres d’utilisateur par défaut, tels que : concentration de carbone (kg kg^-1), jour d’émergence ou épaisseur de la surface du sol (mm). 3. Cliquez sur OK pour sauvegarder les changements à vos paramètres d’utilisateur.
 
+### Période de référence du calcul de normales climatiques
+
+Le paramètre **Période de référence du calcul de normales climatiques** détermine les années à partir desquelles Holos calcule les normales climatiques mensuelles de la ferme : 1990 à 2020 (par défaut), 1980 à 2010 ou 1970 à 2000. Holos utilise les normales pour toute année ou tout mois pour lequel il n’a pas de données climatiques quotidiennes. Lorsque vous modifiez ce paramètre, les normales sont recalculées à partir des données climatiques quotidiennes de la ferme. Pour une ferme qui utilise un fichier personnalisé de données climatiques, voir *Utilisation du fichier personnalisé de données climatiques par Holos* au **chapitre 2**.
+
 ### Période de rodage (IPCC Niveau 2)
 
 Lorsqu’une ferme utilise le modèle de carbone du sol IPCC Niveau 2, Holos simule une **période de rodage** - un certain nombre d’années avant le début de l’historique de chaque champ - afin d’établir le carbone du sol initial de chaque champ. Ces paramètres déterminent la façon dont ces années sont simulées.
@@ -816,6 +844,8 @@ Holos calcule les émissions de votre ferme à partir des données climatiques q
 4. Sélectionnez une année dans le tableau pour en voir les mois à côté des normales mensuelles.
 
 Le tableau présente aussi, pour chaque année, les précipitations de mai à septembre, l’évapotranspiration, la température moyenne et le nombre de jours dont des valeurs sont manquantes. Les jours dont des valeurs sont manquantes ne sont pas inclus dans les totaux.
+
+> *Remarque : Les jours les plus récents ne sont pas encore offerts par la NASA. Un mois de l’année en cours dont des jours sont manquants utilise sa normale climatique. Téléchargez de nouveau les données climatiques plus tard pour ajouter ces jours.*
 
 > *Remarque : Les années dont les précipitations atteignent trois fois la normale ou plus sont surlignées en rouge, et un message s’affiche au-dessus du graphique. Cela indique un écart dans les données climatiques téléchargées; un nouveau téléchargement des données climatiques devrait le corriger.*
 
