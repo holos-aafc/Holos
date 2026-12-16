@@ -187,7 +187,7 @@ namespace H.Core.Providers.Climate
 
             var customClimateData = new List<DailyClimateData>();
 
-            // Days whose temperature, precipitation or solar radiation NASA reports as unknown
+            // Days with a temperature, precipitation, solar radiation or relative humidity NASA reports as unknown
             var daysWithUnknownValues = new HashSet<DateTime>();
 
             // NOTE: NASA API does not provide evapotranspiration - this needs to be calculated by caller
@@ -217,12 +217,22 @@ namespace H.Core.Providers.Climate
                     continue;
                 }
 
-                if (IsUndefined(data.MeanDailyAirTemperature) || IsUndefined(data.MeanDailyPrecipitation) || IsUndefined(data.SolarRadiation))
+                var hasUnknownValue = IsUndefined(data.MeanDailyAirTemperature) ||
+                                      IsUndefined(data.MeanDailyPrecipitation) ||
+                                      IsUndefined(data.SolarRadiation) ||
+                                      IsUndefined(data.RelativeHumidity);
+                if (hasUnknownValue)
                 {
                     daysWithUnknownValues.Add(date);
                 }
 
-                data.MeanDailyPET = _evapotranspirationCalculator.CalculateReferenceEvapotranspiration(data.MeanDailyAirTemperature, data.SolarRadiation, data.RelativeHumidity);
+                // Evapotranspiration cannot be calculated from an unknown temperature, solar radiation or relative humidity
+                var canCalculateEvapotranspiration = IsUndefined(data.MeanDailyAirTemperature) == false &&
+                                                     IsUndefined(data.SolarRadiation) == false &&
+                                                     IsUndefined(data.RelativeHumidity) == false;
+                data.MeanDailyPET = canCalculateEvapotranspiration
+                    ? _evapotranspirationCalculator.CalculateReferenceEvapotranspiration(data.MeanDailyAirTemperature, data.SolarRadiation, data.RelativeHumidity)
+                    : 0;
 
                 // Nasa will return -999 for unknown data values, replace with 0 for now until better solution is found
                 if (Math.Abs(data.MeanDailyAirTemperature - DataUndefined) < double.Epsilon)
@@ -243,10 +253,13 @@ namespace H.Core.Providers.Climate
                 customClimateData.Add(data);
             }
 
-            // NASA has not yet processed the most recent days and reports them as unknown. They are dropped so that a month
-            // ending in them counts as incomplete and uses its normal. Unknown values earlier in the record (such as solar
-            // radiation before 1984) are kept as before.
-            while (customClimateData.Any() && daysWithUnknownValues.Contains(customClimateData.Last().Date))
+            // NASA has not yet processed the most recent days and reports them as unknown. Those in the current year are
+            // dropped so that a month ending in them counts as incomplete and uses its normal. Days of earlier years are
+            // kept, since a year is used for annual totals only when it has every day, as are unknown values earlier in the
+            // record (such as solar radiation before 1984).
+            while (customClimateData.Any() &&
+                   customClimateData.Last().Date.Year == DateTime.Now.Year &&
+                   daysWithUnknownValues.Contains(customClimateData.Last().Date))
             {
                 customClimateData.RemoveAt(customClimateData.Count - 1);
             }
