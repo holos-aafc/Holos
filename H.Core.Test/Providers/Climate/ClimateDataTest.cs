@@ -259,6 +259,55 @@ namespace H.Core.Test.Providers.Climate
             Assert.AreEqual(732, climateData.GetTotalPrecipitationForYear(2020), 1e-9, "records added to the new collection were not used");
         }
 
+        [TestMethod]
+        public void AMonthOfTheCurrentYearWithEveryDayUsesTheDailyData()
+        {
+            var year = DateTime.Now.Year;
+            var climateData = new ClimateData();
+            climateData.DailyClimateData = new ObservableCollection<DailyClimateData>(BuildYear(year, precipitation: 2, evapotranspiration: 3));
+            climateData.PrecipitationData.January = 777;
+            climateData.TemperatureData.January = 777;
+            climateData.EvapotranspirationData.January = 777;
+
+            Assert.AreEqual(31 * 2, climateData.GetTotalPrecipitationForMonthAndYear(year, Enumerations.Months.January), 1e-9);
+            Assert.AreEqual(5, climateData.GetAverageTemperatureForMonthAndYear(year, Enumerations.Months.January), 1e-9);
+            Assert.AreEqual(31 * 3, climateData.GetTotalEvapotranspirationForMonthAndYear(year, Enumerations.Months.January), 1e-9);
+        }
+
+        [TestMethod]
+        public void AMonthOfTheCurrentYearWithDaysMissingUsesTheNormal()
+        {
+            var year = DateTime.Now.Year;
+            var climateData = new ClimateData();
+            foreach (var day in BuildYear(year, precipitation: 2, evapotranspiration: 3).Where(x => x.Date.Month == 1 && x.Date.Day <= 20))
+            {
+                climateData.DailyClimateData.Add(day);
+            }
+
+            climateData.PrecipitationData.January = 777;
+            climateData.TemperatureData.January = 777;
+            climateData.EvapotranspirationData.January = 777;
+
+            Assert.AreEqual(777, climateData.GetTotalPrecipitationForMonthAndYear(year, Enumerations.Months.January));
+            Assert.AreEqual(777, climateData.GetAverageTemperatureForMonthAndYear(year, Enumerations.Months.January));
+            Assert.AreEqual(777, climateData.GetTotalEvapotranspirationForMonthAndYear(year, Enumerations.Months.January));
+        }
+
+        [TestMethod]
+        public void AMonthWithAnUnknownEvapotranspirationDayUsesTheNormal()
+        {
+            foreach (var year in new[] { 2020, DateTime.Now.Year })
+            {
+                var climateData = new ClimateData();
+                var days = BuildYear(year, precipitation: 2, evapotranspiration: 3);
+                days.Single(x => x.Date == new DateTime(year, 1, 15)).MeanDailyPET = -999;
+                climateData.DailyClimateData = new ObservableCollection<DailyClimateData>(days);
+                climateData.EvapotranspirationData.January = 777;
+
+                Assert.AreEqual(777, climateData.GetTotalEvapotranspirationForMonthAndYear(year, Enumerations.Months.January), year.ToString());
+            }
+        }
+
         private static Dictionary<string, double> ReadEveryFigure(ClimateData climateData, int year)
         {
             return new Dictionary<string, double>()

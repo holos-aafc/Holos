@@ -166,5 +166,5 @@ field=Field #1 | year=2025 | crop=Wheat | SoilCarbon = 43240.3042
 field=Field #1 | year=2025 | crop=Wheat | TotalCarbonInputs = 2446.6850
 field=Field #1 | year=2026 | crop=Wheat | ManureCarbonInputsFromManureOnly = 15717.7033
 field=Field #1 | year=2026 | crop=Wheat | ManureCarbonInputsPerHectare = 42187.2637
-field=Field #1 | year=2026 | crop=Wheat | SoilCarbon = 76733.4828
+field=Field #1 | year=2026 | crop=Wheat | SoilCarbon = 76674.9264
 field=Field #1 | year=2026 | crop=Wheat | TotalCarbonInputs = 44633.9487

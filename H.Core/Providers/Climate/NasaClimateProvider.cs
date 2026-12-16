@@ -187,8 +187,10 @@ namespace H.Core.Providers.Climate
 
             var customClimateData = new List<DailyClimateData>();
 
+            // Days with a temperature, precipitation, solar radiation or relative humidity NASA reports as unknown
+            var daysWithUnknownValues = new HashSet<DateTime>();
+
             // NOTE: NASA API does not provide evapotranspiration - this needs to be calculated by caller
-            int julian = 1;
             while (rainE.MoveNext() && 
                    temperatureE.MoveNext() && 
                    relativeHumidityE.MoveNext() && 
@@ -197,13 +199,12 @@ namespace H.Core.Providers.Climate
                    maximumTemperatureE.MoveNext())
             {
                 var data = new DailyClimateData();
-                if (rainE.Current.Key.Substring(4, 4) == "0101")
-                {
-                    julian = 1;
-                    data.JulianDay = julian;
-                }
 
-                data.Year = int.Parse(rainE.Current.Key.Substring(0, 4));
+                // Each day is dated from NASA's own date key, so a day that is skipped does not move the days after it
+                var date = DateTime.ParseExact(rainE.Current.Key, "yyyyMMdd", CultureInfo.InvariantCulture);
+                data.Date = date;
+                data.Year = date.Year;
+                data.JulianDay = date.DayOfYear;
                 data.MeanDailyAirTemperature = (double)temperatureE.Current.Value;
                 data.MinimumAirTemperature = (double)minimumTemperatureE.Current.Value;
                 data.MaximumAirTemperature = (double)maximumTemperatureE.Current.Value;
@@ -216,8 +217,22 @@ namespace H.Core.Providers.Climate
                     continue;
                 }
 
-                data.MeanDailyPET = _evapotranspirationCalculator.CalculateReferenceEvapotranspiration(data.MeanDailyAirTemperature, data.SolarRadiation, data.RelativeHumidity);
-                data.JulianDay = julian++;
+                var hasUnknownValue = IsUndefined(data.MeanDailyAirTemperature) ||
+                                      IsUndefined(data.MeanDailyPrecipitation) ||
+                                      IsUndefined(data.SolarRadiation) ||
+                                      IsUndefined(data.RelativeHumidity);
+                if (hasUnknownValue)
+                {
+                    daysWithUnknownValues.Add(date);
+                }
+
+                // Evapotranspiration cannot be calculated from an unknown temperature, solar radiation or relative humidity
+                var canCalculateEvapotranspiration = IsUndefined(data.MeanDailyAirTemperature) == false &&
+                                                     IsUndefined(data.SolarRadiation) == false &&
+                                                     IsUndefined(data.RelativeHumidity) == false;
+                data.MeanDailyPET = canCalculateEvapotranspiration
+                    ? _evapotranspirationCalculator.CalculateReferenceEvapotranspiration(data.MeanDailyAirTemperature, data.SolarRadiation, data.RelativeHumidity)
+                    : 0;
 
                 // Nasa will return -999 for unknown data values, replace with 0 for now until better solution is found
                 if (Math.Abs(data.MeanDailyAirTemperature - DataUndefined) < double.Epsilon)
@@ -235,9 +250,18 @@ namespace H.Core.Providers.Climate
                     data.RelativeHumidity = 0;
                 }
 
-                data.Date = new DateTime(data.Year, 1, 1).AddDays(data.JulianDay - 1);
-                
                 customClimateData.Add(data);
+            }
+
+            // NASA has not yet processed the most recent days and reports them as unknown. Those in the current year are
+            // dropped so that a month ending in them counts as incomplete and uses its normal. Days of earlier years are
+            // kept, since a year is used for annual totals only when it has every day, as are unknown values earlier in the
+            // record (such as solar radiation before 1984).
+            while (customClimateData.Any() &&
+                   customClimateData.Last().Date.Year == DateTime.Now.Year &&
+                   daysWithUnknownValues.Contains(customClimateData.Last().Date))
+            {
+                customClimateData.RemoveAt(customClimateData.Count - 1);
             }
 
             if (this.CorrectPrecipitationScale(latitude, longitude, customClimateData) == false)
@@ -493,6 +517,11 @@ namespace H.Core.Providers.Climate
             return "https://power.larc.nasa.gov/api/temporal/daily/point?" +
                    $"parameters=PRECTOTCORR&community=AG&longitude={longitudeString}&latitude={latitudeString}" +
                    $"&start={CalibrationStartDate}&end={CalibrationEndDate}&format=JSON";
+        }
+
+        private static bool IsUndefined(double value)
+        {
+            return Math.Abs(value - DataUndefined) < double.Epsilon;
         }
 
         /// <summary>

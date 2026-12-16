@@ -166,7 +166,7 @@ field=Field #1 | year=2025 | crop=Wheat | SoilCarbon = 38383.4349
 field=Field #1 | year=2025 | crop=Wheat | TotalCarbonInputs = 4746.8526
 field=Field #1 | year=2026 | crop=Wheat | ManureCarbonInputsFromManureOnly = 219.0000
 field=Field #1 | year=2026 | crop=Wheat | ManureCarbonInputsPerHectare = 1842.7047
-field=Field #1 | year=2026 | crop=Wheat | SoilCarbon = 38492.5687
+field=Field #1 | year=2026 | crop=Wheat | SoilCarbon = 38421.5014
 field=Field #1 | year=2026 | crop=Wheat | TotalCarbonInputs = 4075.5492
 field=Field #2 | year=1985 | crop=Barley | ManureCarbonInputsFromManureOnly = 631.5000
 field=Field #2 | year=1985 | crop=Barley | ManureCarbonInputsPerHectare = 0.0000
@@ -498,7 +498,7 @@ field=Field #3 | year=2025 | crop=Canola | SoilCarbon = 55259.6871
 field=Field #3 | year=2025 | crop=Canola | TotalCarbonInputs = 7238.9294
 field=Field #3 | year=2026 | crop=Canola | ManureCarbonInputsFromManureOnly = 1287.0000
 field=Field #3 | year=2026 | crop=Canola | ManureCarbonInputsPerHectare = 2195.7047
-field=Field #3 | year=2026 | crop=Canola | SoilCarbon = 54780.0432
+field=Field #3 | year=2026 | crop=Canola | SoilCarbon = 54676.1756
 field=Field #3 | year=2026 | crop=Canola | TotalCarbonInputs = 5280.6260
 field=Field #4 | year=1985 | crop=TameGrass | ManureCarbonInputsFromManureOnly = 0.0000
 field=Field #4 | year=1985 | crop=TameGrass | ManureCarbonInputsPerHectare = 0.0000
@@ -830,5 +830,5 @@ field=Field #5 | year=2025 | crop=RangelandNative | SoilCarbon = 185904.6543
 field=Field #5 | year=2025 | crop=RangelandNative | TotalCarbonInputs = 5976.3673
 field=Field #5 | year=2026 | crop=RangelandNative | ManureCarbonInputsFromManureOnly = 0.0000
 field=Field #5 | year=2026 | crop=RangelandNative | ManureCarbonInputsPerHectare = 0.0000
-field=Field #5 | year=2026 | crop=RangelandNative | SoilCarbon = 184973.1264
+field=Field #5 | year=2026 | crop=RangelandNative | SoilCarbon = 184785.1581
 field=Field #5 | year=2026 | crop=RangelandNative | TotalCarbonInputs = 5226.4351

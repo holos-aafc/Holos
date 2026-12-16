@@ -511,6 +511,175 @@ namespace H.Core.Test.Providers.Climate
         }
 
         /// <summary>
+        /// NASA reports the days it has not processed yet as unknown (-999) at the end of the record. Those in the current
+        /// year are dropped rather than read as zero rain and zero degrees.
+        /// </summary>
+        [TestMethod]
+        public void TheMostRecentDaysNasaHasNotProcessedAreDropped()
+        {
+            var latitude = 25.1357;
+            var longitude = -115.2468;
+            var year = DateTime.Now.Year;
+            var start = new DateTime(2020, 1, 1);
+            var lastKnownDay = new DateTime(year, 2, 9);
+            var response = BuildResponse(start, DaysThrough(start, new DateTime(year, 2, 20)),
+                precipitation: date => date > new DateTime(year, 2, 17) ? -999 : PrecipitationOn(date),
+                temperature: date => date > new DateTime(year, 2, 17) ? -999 : 5,
+                solarRadiation: date => date > new DateTime(year, 2, 12) ? -999 : 15,
+                relativeHumidity: date => date > lastKnownDay ? -999 : 60);
+            var provider = BuildProviderHolding(latitude, longitude, response, url => June2020Calibration);
+
+            try
+            {
+                var result = provider.GetCustomClimateData(latitude, longitude);
+
+                Assert.AreEqual(lastKnownDay, result.Last().Date, "days NASA reported as unknown were kept");
+            }
+            finally
+            {
+                provider.ClearCachedData(latitude, longitude);
+            }
+        }
+
+        /// <summary>
+        /// Early in January the days NASA has not processed reach back into December. A year is used for annual totals only
+        /// when it has every day, so the days of the year that just ended are kept.
+        /// </summary>
+        [TestMethod]
+        public void UnprocessedDaysOfTheYearThatJustEndedAreKept()
+        {
+            var latitude = 28.1357;
+            var longitude = -118.2468;
+            var year = DateTime.Now.Year;
+            var start = new DateTime(2020, 1, 1);
+            var response = BuildResponse(start, DaysThrough(start, new DateTime(year, 1, 3)),
+                precipitation: date => date > new DateTime(year - 1, 12, 29) ? -999 : PrecipitationOn(date),
+                temperature: date => date > new DateTime(year - 1, 12, 29) ? -999 : 5,
+                solarRadiation: date => 15);
+            var provider = BuildProviderHolding(latitude, longitude, response, url => June2020Calibration);
+
+            try
+            {
+                var result = provider.GetCustomClimateData(latitude, longitude);
+
+                Assert.AreEqual(new DateTime(year - 1, 12, 31), result.Last().Date);
+                Assert.AreEqual(DateTime.IsLeapYear(year - 1) ? 366 : 365, result.Count(x => x.Year == year - 1),
+                    "the year that just ended lost days, so its annual totals would use the normals");
+            }
+            finally
+            {
+                provider.ClearCachedData(latitude, longitude);
+            }
+        }
+
+        /// <summary>
+        /// Evapotranspiration is not calculated from an unknown relative humidity.
+        /// </summary>
+        [TestMethod]
+        public void ADayWithUnknownRelativeHumidityHasNoEvapotranspiration()
+        {
+            var latitude = 29.1357;
+            var longitude = -119.2468;
+            var dayWithUnknownHumidity = new DateTime(2020, 3, 15);
+            var response = BuildResponse(new DateTime(2020, 1, 1), FirstHalfOf2020Days,
+                precipitation: PrecipitationOn,
+                temperature: date => 5,
+                solarRadiation: date => 15,
+                relativeHumidity: date => date == dayWithUnknownHumidity ? -999 : 60);
+            var provider = BuildProviderHolding(latitude, longitude, response, url => June2020Calibration);
+
+            try
+            {
+                var result = provider.GetCustomClimateData(latitude, longitude);
+
+                Assert.AreEqual(0, result.Single(x => x.Date == dayWithUnknownHumidity).MeanDailyPET);
+                Assert.IsTrue(result.Single(x => x.Date == dayWithUnknownHumidity.AddDays(1)).MeanDailyPET > 0);
+            }
+            finally
+            {
+                provider.ClearCachedData(latitude, longitude);
+            }
+        }
+
+        /// <summary>
+        /// An unknown value earlier in the record, such as solar radiation before 1984, keeps its day.
+        /// </summary>
+        [TestMethod]
+        public void AnUnknownValueEarlierInTheRecordKeepsItsDay()
+        {
+            var latitude = 26.1357;
+            var longitude = -116.2468;
+            var response = BuildResponse(new DateTime(2020, 1, 1), FirstHalfOf2020Days,
+                precipitation: PrecipitationOn,
+                temperature: date => 5,
+                solarRadiation: date => date.Month == 2 ? -999 : 15);
+            var provider = BuildProviderHolding(latitude, longitude, response, url => June2020Calibration);
+
+            try
+            {
+                var result = provider.GetCustomClimateData(latitude, longitude);
+
+                Assert.AreEqual(FirstHalfOf2020Days, result.Count);
+                Assert.IsTrue(result.Any(x => x.Date == new DateTime(2020, 2, 15)));
+            }
+            finally
+            {
+                provider.ClearCachedData(latitude, longitude);
+            }
+        }
+
+        /// <summary>
+        /// A day that is skipped (here one in 2025 without solar radiation) must not move the dates of the days after it.
+        /// </summary>
+        [TestMethod]
+        public void DaysKeepTheirDatesWhenADayBeforeThemIsSkipped()
+        {
+            var latitude = 27.1357;
+            var longitude = -117.2468;
+            var skippedDay = new DateTime(2025, 3, 10);
+            var start = new DateTime(2020, 1, 1);
+            var days = (int)(new DateTime(2025, 12, 31) - start).TotalDays + 1;
+            var response = BuildResponse(start, days,
+                precipitation: PrecipitationOn,
+                temperature: date => 5,
+                solarRadiation: date => date == skippedDay ? -999 : 15);
+            var provider = BuildProviderHolding(latitude, longitude, response, url => June2020Calibration);
+
+            try
+            {
+                var result = provider.GetCustomClimateData(latitude, longitude);
+
+                Assert.IsFalse(result.Any(x => x.Date == skippedDay), "the day without solar radiation was kept");
+                var dayAfter = result.Single(x => x.Date == new DateTime(2025, 3, 11));
+                Assert.AreEqual(70, dayAfter.JulianDay);
+                Assert.AreEqual(new DateTime(2025, 12, 31), result.Last().Date, "the days after the skipped one were dated a day early");
+            }
+            finally
+            {
+                provider.ClearCachedData(latitude, longitude);
+            }
+        }
+
+        private static int DaysThrough(DateTime start, DateTime end)
+        {
+            return (int)(end - start).TotalDays + 1;
+        }
+
+        private static string BuildResponse(DateTime start, int days, Func<DateTime, double> precipitation, Func<DateTime, double> temperature, Func<DateTime, double> solarRadiation, Func<DateTime, double> relativeHumidity = null)
+        {
+            string Parameter(string name, Func<DateTime, double> value) => $"\"{name}\":{{{BuildDays(start, days, value)}}}";
+
+            return "{\"properties\":{\"parameter\":{" +
+                   Parameter("PRECTOTCORR", precipitation) + "," +
+                   Parameter("T2M", temperature) + "," +
+                   Parameter("RH2M", relativeHumidity ?? (date => 60)) + "," +
+                   Parameter("ALLSKY_SFC_SW_DWN", solarRadiation) + "," +
+                   Parameter("T2M_MIN", date => -1) + "," +
+                   Parameter("T2M_MAX", date => 11) +
+                   "}}}";
+        }
+
+        /// <summary>
         /// January 1 to June 30, 2020. A response starts on January 1, as a real one does, since the provider numbers
         /// its days from the start of each year.
         /// </summary>
