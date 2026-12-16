@@ -1,0 +1,178 @@
+===== Farm #1/bovins laitiers/Dairy cattle.csv =====
+nom;Type de composante;nom du groupe;type de groupe;nom de la période de gestion;date de début de la période de gestion;jours de la période de gestion;nombre d'animaux;Production Stage;Nombre de jeunes animaux;Numéro d'appariement au groupe;poids de départ;poids final;gain moyen quotidien;production laitière;teneur en matières grasses du lait;Milk Protein Content As Percentage;type de supplément de ration;facteur de conversion en méthane de la ration;facteur de conversion en méthane ajusté;prise alimentaire;protéine brute;Teneur en cendres du régime alimentaire;fourrage;UNT;amidon;gras;énergie métabolisée;fibre au détergent neutre (FDN);solides volatils ajustés;excrétion d'azote ajustée;Dietary Net Energy Concentration;coefficient de gain;coefficient de gain A;coefficient de gain B;type de logement;Coefficient d’activité de la situation alimentaire;coefficient d'entretien;Taux relatif à la litière définie par l’utilisateur;Méthode d’attribution du rendement;Qté de carbone total en kg de matière sèche de litière;Teneur en humidité de la matière constituant la litière;;facteur de conversion en méthane du fumier;facteur d'émission directe de N2O;facteur d'émission due à la volatilisation;fraction de volatilisation;facteur d'émission due au lessivage;fraction lessivée;teneur en cendres;potentiel de production de méthane du fumier;Fraction d’azote organique immobilisée;Fraction d’azote organique nitrifiée;Fraction d’azote organique minéralisée;état du fumier;Facteur d’émission d’ammoniac pour le stockage du fumier;Use Custom Indoor Housing Temperature;
+Dairy cattle;H.Core.Models.Animals.Dairy.DairyComponent;Dairy heifers;DairyHeifers;Management period #1;2026-01-01;303;20;Gestating;0;0;637,000000;1142,000000;1,666667;0,000000;4,000000;3,500000;None;0,056000;0,000000;0,000000;16,146000;6,323000;77,800000;69,516000;0,000000;0,000000;2,445900;35,289000;1,000000;1,000000;0,000000;0,800000;0,000000;0,000000;FreeStallBarnSolidLitter;0,000000;0,322000;0,000000;0,000000;0,000000;0,000000;25,000000;0,000000;0,005000;0,005000;0,300000;0,011000;0,000000;8,000000;0,240000;0,000000;0,021000;0,100000;LiquidWithNaturalCrust;0,130000;False;
+Dairy cattle;H.Core.Models.Animals.Dairy.DairyComponent;Dairy lactating;DairyLactatingCow;Early lactation;2026-01-01;151;20;Gestating;0;1;687,000000;687,000000;0,000000;34,700000;3,710000;3,500000;None;0,056000;0,000000;0,000000;16,146000;6,323000;77,800000;69,516000;0,000000;0,000000;2,445900;35,289000;1,000000;1,000000;0,000000;0,800000;0,000000;0,000000;FreeStallBarnSolidLitter;0,000000;0,386000;0,000000;0,000000;0,000000;0,000000;25,000000;0,000000;0,005000;0,005000;0,300000;0,011000;0,000000;8,000000;0,240000;0,000000;0,021000;0,100000;LiquidWithNaturalCrust;0,130000;False;
+Dairy cattle;H.Core.Models.Animals.Dairy.DairyComponent;Dairy lactating;DairyLactatingCow;Mid lactation;2026-06-01;61;20;Gestating;0;1;687,000000;687,000000;0,000000;34,700000;3,710000;3,500000;None;0,056000;0,000000;0,000000;16,146000;6,323000;77,800000;69,516000;0,000000;0,000000;2,445900;35,289000;1,000000;1,000000;0,000000;0,800000;0,000000;0,000000;FreeStallBarnSolidLitter;0,000000;0,386000;0,000000;0,000000;0,000000;0,000000;25,000000;0,000000;0,005000;0,005000;0,300000;0,011000;0,000000;8,000000;0,240000;0,000000;0,021000;0,100000;LiquidWithNaturalCrust;0,130000;False;
+Dairy cattle;H.Core.Models.Animals.Dairy.DairyComponent;Dairy lactating;DairyLactatingCow;Late lactation;2026-08-01;96;20;Gestating;0;1;687,000000;687,000000;0,000000;34,700000;3,710000;3,500000;None;0,056000;0,000000;0,000000;16,146000;6,323000;77,800000;69,516000;0,000000;0,000000;2,445900;35,289000;1,000000;1,000000;0,000000;0,800000;0,000000;0,000000;FreeStallBarnSolidLitter;0,000000;0,386000;0,000000;0,000000;0,000000;0,000000;25,000000;0,000000;0,005000;0,005000;0,300000;0,011000;0,000000;8,000000;0,240000;0,000000;0,021000;0,100000;LiquidWithNaturalCrust;0,130000;False;
+===== Farm #1/champs/Field #1.csv =====
+nombre de phases;nom;superficie;année en cours;année de la culture;type de culture;type de travail du sol;année du peuplement vivace;ID du peuplement vivace;durée du peuplement vivace;coefficient de biomasse du produit;coefficient de biomasse de la paille;coefficient de biomasse des racines;coefficient de biomasse extraracinaire;teneur en azote du produit;teneur en azote de la paille;teneur en azote des racines;teneur en azote extraracinaire;fixation de l'azote;dépôt de l'azote;concentration de carbone;rendement;méthode de récolte;taux de fertilisation azotée;dose d'application d'engrais phosphoré;est irrigué;type d'irrigation;quantité d'eau d'irrigation;teneur en humidité de la culture;Teneur en humidité de la culture en pourcentage;pourcentage de paille retourné au sol;pourcentage de racines retourné au sol;pourcentage de rendement du produit retourné au sol;PercentageOfExtrarootsReturnedToSoil;est-ce que des pesticides sont utilisés?;nombre d'applications de pesticides;fumier appliqué;quantité de fumier appliquée;mode d'épandage du fumier;source animale de fumier;état du fumier;emplacement du fumier;cultures contre-semées utilisées;culture est pâturée;GUID des composants du système de champ;chaîne de catégories de période;paramètre climatique;facteur de travail du sol;facteur de gestion;carbone végétal dans le produit agricole;apport de carbone du produit;apport de carbone de la paille;apport de carbone des racines;apport de carbone du matériel extraracinaire;superficie de la première rotation pour le champ;apport de carbone aérien;apport de carbone souterrain;Intrants de carbone du fumier par hectare;Apports de carbone du digestat par hectare;Total Carbon Inputs;Sable;Lignine;FacE;FacT;Apports  d’azote total pour le volet 2 du Giec;Teneur en azote;Matière sèche des résidus en surface;Matière sèche des résidus souterrains;Énergie du combustible;Énergie des herbicides;Mélange d’engrais;Fertilizer Application Method;
+0;Field #1;1;2026;1985;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;1800;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;0,986;0,8;0,789;0;0;0;0;0;1;1157,03147339569;414,262345007614;0;0;1571,29381840331;0,4;0,053;0;0;0;0,007;2754,83684141832;986,338916684795;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;1986;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2400;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;0,982;0,8;0,786;0;0;0;0;0;1;1491,85923270869;540,70528109029;0;0;2032,56451379898;0,4;0,053;0;0;0;0,007;3552,04579216354;1287,39352640545;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;1987;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;1500;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,201;0,8;0,961;0;0;0;0;0;1;980,602238592633;348,976360637713;0;0;1329,57859923035;0,4;0,053;0;0;0;0,007;2334,76723474437;830,89609675646;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;1988;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;1700;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,251;0,8;1,001;0;0;0;0;0;1;1098,90637161882;392,65713350071;0;0;1491,56350511953;0,4;0,053;0;0;0;0,007;2616,44374194957;934,897936906451;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;1989;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;1700;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,164;0,8;0,931;0;0;0;0;0;1;1098,90637161882;392,65713350071;0;0;1491,56350511953;0,4;0,053;0;0;0;0,007;2616,44374194957;934,897936906451;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;1990;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2400;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,153;0,8;0,922;0;0;0;0;0;1;1491,85923270869;540,70528109029;0;0;2032,56451379898;0,4;0,053;0;0;0;0,007;3552,04579216354;1287,39352640545;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;1991;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2400;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,198;0,8;0,958;0;0;0;0;0;1;1491,85923270869;540,70528109029;0;0;2032,56451379898;0,4;0,053;0;0;0;0,007;3552,04579216354;1287,39352640545;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;1992;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;1900;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,019;0,8;0,815;0;0;0;0;0;1;1214,48172641162;435,713016148261;0;0;1650,19474255988;0,4;0,053;0;0;0;0,007;2891,6231581229;1037,41194321014;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;1993;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2600;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;0,991;0,8;0,793;0;0;0;0;0;1;1598,33109680694;581,676464368788;0;0;2180,00756117572;0,4;0,053;0;0;0;0,007;3805,5502304927;1384,94396278283;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;1994;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2000;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,222;0,8;0,978;0;0;0;0;0;1;1271,26434557235;457,010799136069;0;0;1728,27514470842;0,4;0,053;0;0;0;0,007;3026,81987041037;1088,12095032397;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;1995;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2100;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,08;0,8;0,864;0;0;0;0;0;1;1327,38644330141;478,157322716023;0;0;1805,54376601743;0,4;0,053;0;0;0;0,007;3160,4439126224;1138,46981599053;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;1996;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2600;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,04;0,8;0,832;0;0;0;0;0;1;1598,33109680694;581,676464368788;0;0;2180,00756117572;0,4;0,053;0;0;0;0,007;3805,5502304927;1384,94396278283;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;1997;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2200;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,196;0,8;0,957;0;0;0;0;0;1;1382,85503135321;499,154192579884;0;0;1882,00922393309;0,4;0,053;0;0;0;0,007;3292,5119794124;1188,46236328544;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;1998;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;1800;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,391;0,8;1,113;0;0;0;0;0;1;1157,03147339569;414,262345007614;0;0;1571,29381840331;0,4;0,053;0;0;0;0,007;2754,83684141832;986,338916684795;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;1999;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2800;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,027;0,8;0,822;0;0;0;0;0;1;1702,3232698866;622,079798404032;0;0;2324,40306829063;0,4;0,053;0;0;0;0,007;4053,15064258715;1481,14237715246;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2000;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2400;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,106;0,8;0,885;0;0;0;0;0;1;1491,85923270869;540,70528109029;0;0;2032,56451379898;0,4;0,053;0;0;0;0,007;3552,04579216354;1287,39352640545;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2001;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2200;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,358;0,8;1,086;0;0;0;0;0;1;1382,85503135321;499,154192579884;0;0;1882,00922393309;0,4;0,053;0;0;0;0,007;3292,5119794124;1188,46236328544;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2002;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;600;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,226;0,8;0,981;0;0;0;0;0;1;412,818414366902;144,30279609002;0;0;557,121210456922;0,4;0,053;0;0;0;0,007;982,900986587861;343,57808592862;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2003;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2200;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,279;0,8;1,023;0;0;0;0;0;1;1382,85503135321;499,154192579884;0;0;1882,00922393309;0,4;0,053;0;0;0;0,007;3292,5119794124;1188,46236328544;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2004;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2900;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,002;0,8;0,802;0;0;0;0;0;1;1753,40552658784;642,072198388616;0;0;2395,47772497646;0,4;0,053;0;0;0;0,007;4174,77506330439;1528,7433294967;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2005;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2800;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;0,993;0,8;0,794;0;0;0;0;0;1;1702,3232698866;622,079798404032;0;0;2324,40306829063;0,4;0,053;0;0;0;0,007;4053,15064258715;1481,14237715246;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2006;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2600;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,223;0,8;0,978;0;0;0;0;0;1;1598,33109680694;581,676464368788;0;0;2180,00756117572;0,4;0,053;0;0;0;0,007;3805,5502304927;1384,94396278283;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2007;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2000;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,172;0,8;0,938;0;0;0;0;0;1;1271,26434557235;457,010799136069;0;0;1728,27514470842;0,4;0,053;0;0;0;0,007;3026,81987041037;1088,12095032397;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2008;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2700;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,11;0,8;0,888;0;0;0;0;0;1;1650,63391153725;601,948372142029;0;0;2252,58228367927;0,4;0,053;0;0;0;0,007;3930,08074175535;1433,21040986197;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2009;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2200;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,147;0,8;0,918;0;0;0;0;0;1;1382,85503135321;499,154192579884;0;0;1882,00922393309;0,4;0,053;0;0;0;0,007;3292,5119794124;1188,46236328544;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2010;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2900;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;0,975;0,8;0,78;0;0;0;0;0;1;1753,40552658784;642,072198388616;0;0;2395,47772497646;0,4;0,053;0;0;0;0,007;4174,77506330439;1528,7433294967;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2011;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2900;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,148;0,8;0,918;0;0;0;0;0;1;1753,40552658784;642,072198388616;0;0;2395,47772497646;0,4;0,053;0;0;0;0,007;4174,77506330439;1528,7433294967;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2012;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2800;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,167;0,8;0,934;0;0;0;0;0;1;1702,3232698866;622,079798404032;0;0;2324,40306829063;0,4;0,053;0;0;0;0,007;4053,15064258715;1481,14237715246;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2013;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;3500;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,19;0,8;0,952;0;0;0;0;0;1;2047,49496258329;759,186058431574;0;0;2806,68102101486;0,4;0,053;0;0;0;0,007;4874,98800615069;1807,58585340851;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2014;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;3100;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,087;0,8;0,87;0;0;0;0;0;1;1853,77371813364;681,645640652603;0;0;2535,41935878624;0,4;0,053;0;0;0;0,007;4413,74694793723;1622,96581107763;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2015;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2500;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,178;0,8;0,942;0;0;0;0;0;1;1545,40838196286;561,262599469496;0;0;2106,67098143236;0,4;0,053;0;0;0;0,007;3679,54376657825;1336,33952254642;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2016;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;3500;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,159;0,8;0,927;0;0;0;0;0;1;2047,49496258329;759,186058431574;0;0;2806,68102101486;0,4;0,053;0;0;0;0,007;4874,98800615069;1807,58585340851;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2017;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;3600;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,145;0,8;0,916;0;0;0;0;0;1;2094,49827805476;778,24438087454;0;0;2872,7426589293;0,4;0,053;0;0;0;0,007;4986,90066203515;1852,96281160605;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2018;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;3000;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,14;0,8;0,912;0;0;0;0;0;1;1803,88694890511;661,92700729927;0;0;2465,81395620438;0,4;0,053;0;0;0;0,007;4294,96892596455;1576,01668404588;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2019;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2972,7;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;0,964;0,8;0,771;0;0;0;0;0;1;1790,16479004853;656,520217167514;0;0;2446,68500721605;0,4;0,053;0;0;0;0,007;4262,29711916318;1563,14337420837;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2020;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2972,7;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,002;0,8;0,802;0;0;0;0;0;1;1790,16479004853;656,520217167514;0;0;2446,68500721605;0,4;0,053;0;0;0;0,007;4262,29711916318;1563,14337420837;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2021;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2972,7;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,33;0,8;1,064;0;0;0;0;0;1;1790,16479004853;656,520217167514;0;0;2446,68500721605;0,4;0,053;0;0;0;0,007;4262,29711916318;1563,14337420837;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2022;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2972,7;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,338;0,8;1,07;0;0;0;0;0;1;1790,16479004853;656,520217167514;0;0;2446,68500721605;0,4;0,053;0;0;0;0,007;4262,29711916318;1563,14337420837;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2023;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2972,7;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,37;0,8;1,096;0;0;0;0;0;1;1790,16479004853;656,520217167514;0;0;2446,68500721605;0,4;0,053;0;0;0;0,007;4262,29711916318;1563,14337420837;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2024;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2972,7;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,27;0,8;1,016;0;0;0;0;0;1;1790,16479004853;656,520217167514;0;0;2446,68500721605;0,4;0,053;0;0;0;0,007;4262,29711916318;1563,14337420837;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2025;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2972,7;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;False;0;NotSelected;NotSelected;NotSelected;NotSelected;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;1,326;0,8;1,061;0;0;0;0;0;1;1790,16479004853;656,520217167514;0;0;2446,68500721605;0,4;0,053;0;0;0;0,007;4262,29711916318;1563,14337420837;2,39;0,23;Custom;Broadcast;
+0;Field #1;1;2026;2026;Wheat;Reduced;0;00000000-0000-0000-0000-000000000000;1;0,431;0,488;0,049;0,032;0,0562;0,0065;0,0119;0,0119;0;5;0,45;2972,7;CashCrop;0;0;No;RainFed;183,86680326021;0,12;12;100;100;2;100;No;0;TRUE;717703,349282297;DeepInjection;DairyManure;LiquidWithNaturalCrust;Livestock;False;FALSE;47872852-7c7c-45f2-aa02-471cb4d5329b;Current;0,946;0,8;0,757;0;0;0;0;0;1;1790,16479004853;656,520217167514;42187,2636533842;0;44633,9486606002;0,4;0,053;0;0;0;0,007;4262,29711916318;1563,14337420837;2,39;0,23;Custom;Broadcast;
+===== Farm #1/ferme.settings =====
+#ID de polygone : 730011
+Méthode d’attribution du rendement = SmallAreaData
+ = 
+Numéro du polygone = 730011
+latitude = 52,5951289436919
+longitude = -111,26953125
+ = False
+ = 0
+ = Default
+ = Default
+concentration de carbone  (kg kg^-1) = 0,45
+jour de levée = 141
+jour de maturation = 197
+écart = 300
+alfa = 0,7
+température minimale de décomposition  (°C) = -3,78
+température maximale de décomposition  (°C) = 30
+Fonction de réponse à l’humidité au point de saturation = 0,42
+Fonction de réponse à l’humidité au point de flétrissement = 0,18
+
+#cultures annuelles
+Pourcentage du produit des cultures annuelles qui est retourné au sol = 2
+Pourcentage de la paille des cultures annuelles  qui est retourné au sol = 100
+Pourcentage des racines des cultures annuelles qui est retourné au sol = 100
+
+#cultures à ensilage
+Pourcentage du rendement du produit des cultures ensilées qui est retourné au sol = 2
+Pourcentage des racines des cultures ensilées qui est retourné au sol = 100
+
+#cultures de couverture
+Pourcentage du rendement du produit des cultures de couverture qui est retourné au sol = 100
+Pourcentage du rendement du produit des plantes fourragères faisant office de culture de couverture qui est retourné au sol = 35
+Pourcentage du rendement du produit de matières fraîches des cultures de couverture qui est retourné au sol = 0
+Pourcentage de la paille des cultures de couverture qui est retourné au sol = 100
+Pourcentage des racines des cultures de couverture qui est retourné au sol = 100
+
+#cultures racines
+Pourcentage du produit des cultures racines qui est retourné au sol = 0
+Pourcentage de la paille des cultures racines qui est retourné au sol = 100
+
+#cultures vivaces
+Pourcentage du produit des cultures vivaces qui est retourné au sol = 35
+Pourcentage des racines des cultures vivaces qui est retourné au sol = 100
+
+#parcours naturel
+Pourcentage du produit des pâturages qui est retourné au sol en raison des pertes de récolte = 35
+Pourcentage des racines des pâturages qui est retourné au sol = 100
+
+#maïs fourrager
+Pourcentage du produit du maïs fourrager qui est retourné au sol = 35
+Pourcentage des racines du maïs fourrager qui est retourné au sol = 100
+taux de décomposition constant du jeune réservoir de carbone = 0,8
+taux de décomposition constant du vieux réservoir de carbone = 0,00605
+N du vieux réservoir de carbone = 0,1
+ratio d'oxyde nitrique = 0,1
+facteur d'émission due au lessivage et au ruissellement  (kg N2O-N (kg N)^-1) = 0,011
+facteur d'émission due à la volatilisation  (kg N2O-N (kg N)^-1) = 0,01
+fraction de N perdue par volatilisation = 0,21
+mort microbienne = 0,2
+dénitrification = 0,5
+Stratégie de modélisation du carbone = IPCCTier2
+Exécution en années = 15
+
+# MIBC/Climat
+coefficient d'humification des résidus aériens = 0,125
+coefficient d'humification des résidus souterrains = 0,3
+coefficient d'humification du fumier = 0,31
+nom du fichier du climat = climate.csv
+acquisition de données climatiques = NASA
+Utilisez un paramètre climatique au lieu d’un facteur de gestion = True
+permettre la modélisation du carbone = True
+
+#données de précipitations (mm)
+précipitations de janvier = 16,76935484
+précipitations de février = 12,79451613
+précipitations de mars = 18,45096774
+précipitations d'avril = 30,91548387
+précipitations de mai = 47,1
+précipitations de juin = 79,0416129
+précipitations de juillet = 64,47935484
+précipitations d'août = 54,29709677
+précipitations de septembre = 33,13290323
+précipitations d'octobre = 20,52645161
+précipitations de novembre = 18,66290323
+précipitations de décembre = 15,36967742
+
+#données d'évapotranspiration (mm year^-1)
+évapotranspiration potentielle de janvier = 0,18612021
+évapotranspiration potentielle de février = 0,56248282
+évapotranspiration potentielle de mars = 10,9888937
+évapotranspiration potentielle d'avril = 42,20759436
+évapotranspiration potentielle de mai = 95,37877053
+évapotranspiration potentielle de juin = 114,94183791
+évapotranspiration potentielle de juillet = 133,42112565
+évapotranspiration potentielle d'août = 109,89845171
+évapotranspiration potentielle de septembre = 63,96870088
+évapotranspiration potentielle d'octobre = 21,91713727
+évapotranspiration potentielle de novembre = 1,71582299
+évapotranspiration potentielle de décembre = 0,22018781
+
+#données de température (°C)
+température moyenne de janvier = -12,77233333
+température moyenne de février = -10,01216049
+température moyenne de mars = -2,80447778
+température moyenne d'avril = 4,71105747
+température moyenne de mai = 11,96566667
+température moyenne de juin = 16,59202299
+température moyenne de juillet = 19,92328889
+température moyenne d'août = 18,87521111
+température moyenne de septembre = 12,65309195
+température moyenne d'octobre = 4,21318889
+température moyenne de novembre = -4,42413793
+température moyenne de décembre = -10,89064444
+
+#données sur le sol
+Province = Alberta
+année d'observation = 2026
+ID de l'écodistrict = 730
+grand groupe de sols = BlackChernozem
+catégorie fonctionnelle de sol = Black
+densité apparente = 1,25
+texture du sol = Fine
+pH du sol = 7,3
+épaisseur de la couche supérieure  (mm) = 150
+Proportion de sable du sol = 0,4
+Proportion d’argile du sol = 0,21
+Proportion de carbone organique dans le sol = 3,5
