@@ -224,6 +224,30 @@ Notes and examples:
 </p>
 
 <br>
+
+## How Holos uses a custom climate data file
+
+Holos uses the file in two ways: as the daily weather for the years it contains, and to calculate the climate normals used for every other year.
+
+**Daily values**
+
+For a year that is in the file, Holos uses the file's daily values.
+
+- Include every day of each year: 365 rows, or 366 in a leap year. Annual and growing-season totals use the daily values only for a year that has every day. For a year with days missing, those totals come from the climate normals instead.
+- In a past year, a month with days missing is totalled from the days it has, so its precipitation and evapotranspiration will be too low.
+- In the current year, a month's daily values are used only when every day of the month is in the file. Otherwise the month uses its climate normal.
+- Do not leave a cell blank. A blank cell is read as 0.
+
+**Climate normals**
+
+Holos calculates a normal for each month from the file: the average daily temperature, and the average monthly precipitation and evapotranspiration. The normals are used for any year or month the file does not have, such as the years before the file starts, the years after it ends and future years.
+
+- The normals are calculated from the years of the file that fall inside the **Climate normal calculation time frame** selected in **User Settings**: 1990 to 2020 (the default), 1980 to 2010 or 1970 to 2000. Years of the file outside the time frame are not used for the normals.
+- The file does not have to cover the whole time frame. A file that starts in 2013, with the default time frame, gives normals calculated from 2013 to 2020.
+- The file must have at least one year inside the selected time frame. If it has none, the normals are zero. Select the time frame that overlaps your file.
+- The fewer years the normals are calculated from, the more one unusual year, such as a drought, affects them. A longer record gives more reliable results.
+
+<br>
 <br>
 
 # Chapter 3 - User Toolbar
@@ -643,6 +667,10 @@ The **Grazing** section at the bottom of this screen sets the utilization rate H
 
 The utilization rate has a large effect on a grazed field's yield: Holos works out how much grew by dividing what the animals ate by this rate, so a low rate implies a very large crop. See *Perennial Fields: Harvests, Grazing and Yields* in **Chapter 8 - Details**.
 
+### Climate normal calculation time frame
+
+The **Climate normal calculation time frame** setting selects the years Holos calculates the farm's monthly climate normals from: 1990 to 2020 (the default), 1980 to 2010 or 1970 to 2000. Holos uses the normals for any year or month it has no daily climate data for. Changing the setting recalculates the normals from the farm's daily climate data. For a farm that uses a custom climate data file, see *How Holos uses a custom climate data file* in **Chapter 2**.
+
 ### Run-in Period (IPCC Tier 2)
 
 When a farm uses the IPCC Tier 2 soil carbon model, Holos simulates a **run-in period** - a number of years before each field's history begins - to work out the soil carbon each field starts with. These settings control how those years are simulated.
@@ -929,6 +957,8 @@ Holos calculates your farm's emissions from the daily climate data downloaded fo
 4. Select a year in the table to see its months beside the monthly normals.
 
 The table also shows each year's May to September precipitation, evapotranspiration, mean temperature, and the number of days with missing values. Days with missing values are left out of the totals.
+
+> *Note: The most recent days are not yet available from NASA. A month of the current year that is missing days uses its climate normal. Re-download the climate data later to add those days.*
 
 > *Note: Years with precipitation at three times the normal or more are highlighted in red, with a message above the chart. This suggests a discrepancy in the downloaded climate data, and re-downloading the climate data should correct it.*
 
