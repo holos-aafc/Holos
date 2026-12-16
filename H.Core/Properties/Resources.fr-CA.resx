@@ -2506,16 +2506,16 @@
     <value>gazon en plaques</value>
   </data>
   <data name="EnumNineteenEightyToNineteenNinety" xml:space="preserve">
-    <value>1980 à 1990</value>
+    <value>1970 à 2000</value>
   </data>
   <data name="EnumNineteenNinetyToTwoThousand" xml:space="preserve">
-    <value>1990 à 2000</value>
+    <value>1980 à 2010</value>
   </data>
   <data name="EnumProjectionPeriod" xml:space="preserve">
     <value>période de prévision</value>
   </data>
   <data name="EnumTwoThousandToCurrent" xml:space="preserve">
-    <value>de 2000 à aujourd'hui</value>
+    <value>1990 à 2020</value>
   </data>
   <data name="TitleGrowerToFinish" xml:space="preserve">
     <value>croissance à la finition</value>

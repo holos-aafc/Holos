@@ -2538,16 +2538,16 @@
     <value>Turf Sod</value>
   </data>
   <data name="EnumNineteenEightyToNineteenNinety" xml:space="preserve">
-    <value>1980 to 1990</value>
+    <value>1970 to 2000</value>
   </data>
   <data name="EnumNineteenNinetyToTwoThousand" xml:space="preserve">
-    <value>1990 to 2000</value>
+    <value>1980 to 2010</value>
   </data>
   <data name="EnumProjectionPeriod" xml:space="preserve">
     <value>Projection Period</value>
   </data>
   <data name="EnumTwoThousandToCurrent" xml:space="preserve">
-    <value>2000 to Current</value>
+    <value>1990 to 2020</value>
   </data>
   <data name="TitleGrowerToFinish" xml:space="preserve">
     <value>Grower-to-Finish</value>
