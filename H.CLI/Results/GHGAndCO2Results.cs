@@ -148,8 +148,8 @@ namespace H.CLI.Results
                 case 0:
                     return String.Format(Properties.Resources.FarmName + CLILanguageConstants.Delimiter +
                                                            Properties.Resources.ComponentCategory + CLILanguageConstants.Delimiter +
-                                                           Properties.Resources.GroupType + CLILanguageConstants.Delimiter +
-                                                           Properties.Resources.GroupName + CLILanguageConstants.Delimiter +
+                                                           H.Core.Properties.Resources.Key_GroupType + CLILanguageConstants.Delimiter +
+                                                           H.Core.Properties.Resources.Key_GroupName + CLILanguageConstants.Delimiter +
                                                            Properties.Resources.Month + CLILanguageConstants.Delimiter +
                                                            Properties.Resources.EntericCH4 + CLILanguageConstants.Delimiter +
                                                            Properties.Resources.ManureCH4 + CLILanguageConstants.Delimiter +
@@ -161,8 +161,8 @@ namespace H.CLI.Results
                 case 1:
                     return String.Format(Properties.Resources.FarmName + CLILanguageConstants.Delimiter +
                                                            Properties.Resources.ComponentCategory + CLILanguageConstants.Delimiter +
-                                                           Properties.Resources.GroupType + CLILanguageConstants.Delimiter +
-                                                           Properties.Resources.GroupName + CLILanguageConstants.Delimiter +
+                                                           H.Core.Properties.Resources.Key_GroupType + CLILanguageConstants.Delimiter +
+                                                           H.Core.Properties.Resources.Key_GroupName + CLILanguageConstants.Delimiter +
                                                            Properties.Resources.Month + CLILanguageConstants.Delimiter +
                                                            Properties.Resources.EntericCH4 + CLILanguageConstants.Delimiter +
                                                            Properties.Resources.ManureCH4 + CLILanguageConstants.Delimiter +

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Globalization;
+using H.Core.Services.InputFiles;
 
 namespace H.CLI.UserInput
 {
@@ -11,8 +12,8 @@ namespace H.CLI.UserInput
         public static string Delimiter;
         public static string OutputLanguageAddOn;
         public static string DisplayDataSeparator;
-        public static string DefaultInputFileExtension = ".csv";
-        public static string NotApplicableString = "N/A";
+        public static string DefaultInputFileExtension = InputFileConstants.FileExtension;
+        public static string NotApplicableString = InputFileConstants.NotApplicable;
         public static string NotApplicableResultsString = "---";
 
         #endregion

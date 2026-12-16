@@ -3,10 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using H.CLI.Interfaces;
 using H.Core.Enumerations;
 
-namespace H.CLI.ComponentKeys
+namespace H.Core.Services.InputFiles
 {
     /// <summary>
     /// The dictionary below takes in a string - the header and a nullable ImperialUnitsOfMeasurement?. We do not include

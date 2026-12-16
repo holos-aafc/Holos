@@ -1,4 +1,5 @@
 ﻿using H.CLI.TemporaryComponentStorage;
+using H.Core.Services.InputFiles;
 using H.Core.Enumerations;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
@@ -8,7 +9,6 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using H.CLI.ComponentKeys;
 using H.CLI.Converters;
 using H.CLI.FileAndDirectoryAccessors;
 using H.CLI.Interfaces;
@@ -150,7 +150,7 @@ namespace H.CLI.Test.Converters
             var withTheColumn = Path.Combine(directory, "Turkeys.csv");
 
             // The same file without the column
-            var rateColumn = new PoultryKeys().Keys.Keys.ToList().IndexOf(Properties.Resources.DailyManureMethaneEmissionRate);
+            var rateColumn = new PoultryKeys().Keys.Keys.ToList().IndexOf(H.Core.Properties.Resources.Key_DailyManureMethaneEmissionRate);
             var withoutTheColumn = Path.Combine(directory, "TurkeysWithoutTheRate.csv");
             File.WriteAllLines(withoutTheColumn, File.ReadAllLines(withTheColumn)
                 .Where(line => string.IsNullOrWhiteSpace(line) == false)

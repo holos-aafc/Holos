@@ -60,106 +60,106 @@ namespace H.CLI.FileAndDirectoryAccessors
         public void ApplySettingsFromUserFile(ref ApplicationData applicationData, ref Farm farm, Dictionary<string, string> userSettings)
         {
             var userDefaults = new Defaults();
-            userDefaults.CarbonConcentration = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.KilogramPerKilogram, double.Parse(userSettings[Properties.Resources.Settings_CarbonConcentration]), false);
+            userDefaults.CarbonConcentration = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.KilogramPerKilogram, double.Parse(userSettings[H.Core.Properties.Resources.Settings_CarbonConcentration]), false);
 
             // Climate parameter
-            userDefaults.EmergenceDay = int.Parse(userSettings[Properties.Resources.Settings_EmergenceDay]);
-            userDefaults.RipeningDay = int.Parse(userSettings[Properties.Resources.Settings_RipeningDay]);
-            userDefaults.Variance = double.Parse(userSettings[Properties.Resources.Settings_Variance]);
-            userDefaults.Alfa = double.Parse(userSettings[Properties.Resources.Settings_Alfa]);
-            userDefaults.DecompositionMinimumTemperature = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.DegreesCelsius, double.Parse(userSettings[Properties.Resources.Settings_DecompositionMinimumTemperature]), false);
-            userDefaults.DecompositionMaximumTemperature = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.DegreesCelsius, double.Parse(userSettings[Properties.Resources.Settings_DecompositionMaximumTemperature]), false);
-            userDefaults.MoistureResponseFunctionAtSaturation = double.Parse(userSettings[Properties.Resources.Settings_MoistureResponseFunctionAtSaturation]);
-            userDefaults.MoistureResponseFunctionAtWiltingPoint = double.Parse(userSettings[Properties.Resources.Settings_MoistureResponseFunctionAtWiltingPoint]);
+            userDefaults.EmergenceDay = int.Parse(userSettings[H.Core.Properties.Resources.Settings_EmergenceDay]);
+            userDefaults.RipeningDay = int.Parse(userSettings[H.Core.Properties.Resources.Settings_RipeningDay]);
+            userDefaults.Variance = double.Parse(userSettings[H.Core.Properties.Resources.Settings_Variance]);
+            userDefaults.Alfa = double.Parse(userSettings[H.Core.Properties.Resources.Settings_Alfa]);
+            userDefaults.DecompositionMinimumTemperature = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.DegreesCelsius, double.Parse(userSettings[H.Core.Properties.Resources.Settings_DecompositionMinimumTemperature]), false);
+            userDefaults.DecompositionMaximumTemperature = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.DegreesCelsius, double.Parse(userSettings[H.Core.Properties.Resources.Settings_DecompositionMaximumTemperature]), false);
+            userDefaults.MoistureResponseFunctionAtSaturation = double.Parse(userSettings[H.Core.Properties.Resources.Settings_MoistureResponseFunctionAtSaturation]);
+            userDefaults.MoistureResponseFunctionAtWiltingPoint = double.Parse(userSettings[H.Core.Properties.Resources.Settings_MoistureResponseFunctionAtWiltingPoint]);
 
             //Annuals
-            userDefaults.PercentageOfProductReturnedToSoilForAnnuals = double.Parse(userSettings[Properties.Resources.Settings_PercentageOfProductReturnedToSoilForAnnuals]);
-            userDefaults.PercentageOfStrawReturnedToSoilForAnnuals = double.Parse(userSettings[Properties.Resources.Settings_PercentageOfStrawReturnedToSoilForAnnuals]);
-            userDefaults.PercentageOfRootsReturnedToSoilForAnnuals = double.Parse(userSettings[Properties.Resources.Settings_PercentageOfRootsReturnedToSoilForAnnuals]);
+            userDefaults.PercentageOfProductReturnedToSoilForAnnuals = double.Parse(userSettings[H.Core.Properties.Resources.Settings_PercentageOfProductReturnedToSoilForAnnuals]);
+            userDefaults.PercentageOfStrawReturnedToSoilForAnnuals = double.Parse(userSettings[H.Core.Properties.Resources.Settings_PercentageOfStrawReturnedToSoilForAnnuals]);
+            userDefaults.PercentageOfRootsReturnedToSoilForAnnuals = double.Parse(userSettings[H.Core.Properties.Resources.Settings_PercentageOfRootsReturnedToSoilForAnnuals]);
 
             //Silage Crops
-            userDefaults.PercentageOfProductYieldReturnedToSoilForSilageCrops = double.Parse(userSettings[Properties.Resources.Settings_PercentageOfProductYieldReturnedToSoilForSilageCrops]);
-            userDefaults.PercentageOfRootsReturnedToSoilForSilageCrops = double.Parse(userSettings[Properties.Resources.Settings_PercentageOfRootsReturnedToSoilForSilageCrops]);
+            userDefaults.PercentageOfProductYieldReturnedToSoilForSilageCrops = double.Parse(userSettings[H.Core.Properties.Resources.Settings_PercentageOfProductYieldReturnedToSoilForSilageCrops]);
+            userDefaults.PercentageOfRootsReturnedToSoilForSilageCrops = double.Parse(userSettings[H.Core.Properties.Resources.Settings_PercentageOfRootsReturnedToSoilForSilageCrops]);
 
             //Cover Crops
-            userDefaults.PercentageOfProductYieldReturnedToSoilForCoverCrops = double.Parse(userSettings[Properties.Resources.Settings_PercentageOfProductYieldReturnedToSoilForCoverCrops]);
-            userDefaults.PercentageOfProductYieldReturnedToSoilForCoverCropsForage = double.Parse(userSettings[Properties.Resources.Settings_PercentageOfProductYieldReturnedToSoilForCoverCropsForage]);
-            userDefaults.PercentageOfProductYieldReturnedToSoilForCoverCropsProduce = double.Parse(userSettings[Properties.Resources.Settings_PercentageOfProductYieldReturnedToSoilForCoverCropsProduce]);
-            userDefaults.PercentageOfStrawReturnedToSoilForCoverCrops = double.Parse(userSettings[Properties.Resources.Settings_PercentageOfStrawReturnedToSoilForCoverCrops]);
-            userDefaults.PercetageOfRootsReturnedToSoilForCoverCrops = double.Parse(userSettings[Properties.Resources.Settings_PercentageOfRootsReturnedToSoilForCoverCrops]);
+            userDefaults.PercentageOfProductYieldReturnedToSoilForCoverCrops = double.Parse(userSettings[H.Core.Properties.Resources.Settings_PercentageOfProductYieldReturnedToSoilForCoverCrops]);
+            userDefaults.PercentageOfProductYieldReturnedToSoilForCoverCropsForage = double.Parse(userSettings[H.Core.Properties.Resources.Settings_PercentageOfProductYieldReturnedToSoilForCoverCropsForage]);
+            userDefaults.PercentageOfProductYieldReturnedToSoilForCoverCropsProduce = double.Parse(userSettings[H.Core.Properties.Resources.Settings_PercentageOfProductYieldReturnedToSoilForCoverCropsProduce]);
+            userDefaults.PercentageOfStrawReturnedToSoilForCoverCrops = double.Parse(userSettings[H.Core.Properties.Resources.Settings_PercentageOfStrawReturnedToSoilForCoverCrops]);
+            userDefaults.PercetageOfRootsReturnedToSoilForCoverCrops = double.Parse(userSettings[H.Core.Properties.Resources.Settings_PercentageOfRootsReturnedToSoilForCoverCrops]);
 
             //Root Crops
-            userDefaults.PercentageOfProductReturnedToSoilForRootCrops = double.Parse(userSettings[Properties.Resources.Settings_PercentageOfProductReturnedToSoilForRootCrops]);
-            userDefaults.PercentageOfStrawReturnedToSoilForRootCrops = double.Parse(userSettings[Properties.Resources.Settings_PercentageOfStrawReturnedToSoilForRootCrops]);
+            userDefaults.PercentageOfProductReturnedToSoilForRootCrops = double.Parse(userSettings[H.Core.Properties.Resources.Settings_PercentageOfProductReturnedToSoilForRootCrops]);
+            userDefaults.PercentageOfStrawReturnedToSoilForRootCrops = double.Parse(userSettings[H.Core.Properties.Resources.Settings_PercentageOfStrawReturnedToSoilForRootCrops]);
 
             //Perennial Crops
-            userDefaults.PercentageOfProductReturnedToSoilForPerennials = double.Parse(userSettings[Properties.Resources.Settings_PercentageOfProductReturnedToSoilForPerennials]);
-            userDefaults.PercentageOfRootsReturnedToSoilForPerennials = double.Parse(userSettings[Properties.Resources.Settings_PercentageOfRootsReturnedToSoilForPerennials]);
+            userDefaults.PercentageOfProductReturnedToSoilForPerennials = double.Parse(userSettings[H.Core.Properties.Resources.Settings_PercentageOfProductReturnedToSoilForPerennials]);
+            userDefaults.PercentageOfRootsReturnedToSoilForPerennials = double.Parse(userSettings[H.Core.Properties.Resources.Settings_PercentageOfRootsReturnedToSoilForPerennials]);
 
             //Rangeland
             //PercentageOfProductReturnedToSoilForRangelandDueToGrazingLoss = double.Parse(userSettings["Percentage Of Product Returned To Soil For Rangeland Due To Grazing Loss"]));
 
-            userDefaults.PercentageOfProductReturnedToSoilForRangelandDueToHarvestLoss = double.Parse(userSettings[Properties.Resources.Settings_PercentageOfProductReturnedToSoilForRangelandDueToHarvestLoss]);
-            userDefaults.PercentageOfRootsReturnedToSoilForRangeland = double.Parse(userSettings[Properties.Resources.Settings_PercentageOfRootsReturnedToSoilForRangeland]);
+            userDefaults.PercentageOfProductReturnedToSoilForRangelandDueToHarvestLoss = double.Parse(userSettings[H.Core.Properties.Resources.Settings_PercentageOfProductReturnedToSoilForRangelandDueToHarvestLoss]);
+            userDefaults.PercentageOfRootsReturnedToSoilForRangeland = double.Parse(userSettings[H.Core.Properties.Resources.Settings_PercentageOfRootsReturnedToSoilForRangeland]);
 
             //Fodder Corn
-            userDefaults.PercentageOfProductReturnedToSoilForFodderCorn = double.Parse(userSettings[Properties.Resources.Settings_PercentageOfProductReturnedToSoilForFodderCorn]);
-            userDefaults.PercentageOfRootsReturnedToSoilForFodderCorn = double.Parse(userSettings[Properties.Resources.Settings_PercentageOfRootsReturnedToSoilForFodderCorn]);
+            userDefaults.PercentageOfProductReturnedToSoilForFodderCorn = double.Parse(userSettings[H.Core.Properties.Resources.Settings_PercentageOfProductReturnedToSoilForFodderCorn]);
+            userDefaults.PercentageOfRootsReturnedToSoilForFodderCorn = double.Parse(userSettings[H.Core.Properties.Resources.Settings_PercentageOfRootsReturnedToSoilForFodderCorn]);
 
-            userDefaults.CarbonModellingStrategy = (CarbonModellingStrategies)Enum.Parse(typeof(CarbonModellingStrategies), userSettings[Properties.Resources.Settings_CarbonModellingStrategy], true);
-            userDefaults.DefaultRunInPeriod = int.Parse(userSettings[Properties.Resources.Settings_RunInPeriodYears]);
+            userDefaults.CarbonModellingStrategy = (CarbonModellingStrategies)Enum.Parse(typeof(CarbonModellingStrategies), userSettings[H.Core.Properties.Resources.Settings_CarbonModellingStrategy], true);
+            userDefaults.DefaultRunInPeriod = int.Parse(userSettings[H.Core.Properties.Resources.Settings_RunInPeriodYears]);
 
             // ICBM
-            userDefaults.HumificationCoefficientAboveGround = double.Parse(userSettings[Properties.Resources.Settings_HumificationCoefficientAboveGround]);
-            userDefaults.HumificationCoefficientBelowGround = double.Parse(userSettings[Properties.Resources.Settings_HumificationCoefficientBelowGround]);
-            userDefaults.HumificationCoefficientManure = double.Parse(userSettings[Properties.Resources.Settings_HumificationCoefficientManure]);
-            userDefaults.DecompositionRateConstantYoungPool = double.Parse(userSettings[Properties.Resources.Settings_DecompositionRateConstantYoungPool]);
-            userDefaults.DecompositionRateConstantOldPool = double.Parse(userSettings[Properties.Resources.Settings_DecompositionRateConstantOldPool]);
-            userDefaults.OldPoolCarbonN = double.Parse(userSettings[Properties.Resources.Settings_OldPoolCarbonN]);
-            userDefaults.NORatio = double.Parse(userSettings[Properties.Resources.Settings_NORatio]);
-            userDefaults.EmissionFactorForLeachingAndRunoff = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.KilogramsN2ONPerKilogramN, double.Parse(userSettings[Properties.Resources.Settings_EmissionFactorForLeachingAndRunOff]), false);
-            userDefaults.EmissionFactorForVolatilization = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.KilogramsN2ONPerKilogramN, double.Parse(userSettings[Properties.Resources.Settings_EmissionFactorForVolatilization]), false);
-            userDefaults.FractionOfNLostByVolatilization = double.Parse(userSettings[Properties.Resources.Settings_FractionOfNLostByVolatilization]);
-            userDefaults.MicrobeDeath = double.Parse(userSettings[Properties.Resources.Settings_MicrobeDeath]);
-            userDefaults.Denitrification = double.Parse(userSettings[Properties.Resources.Settings_Denitrification]);
+            userDefaults.HumificationCoefficientAboveGround = double.Parse(userSettings[H.Core.Properties.Resources.Settings_HumificationCoefficientAboveGround]);
+            userDefaults.HumificationCoefficientBelowGround = double.Parse(userSettings[H.Core.Properties.Resources.Settings_HumificationCoefficientBelowGround]);
+            userDefaults.HumificationCoefficientManure = double.Parse(userSettings[H.Core.Properties.Resources.Settings_HumificationCoefficientManure]);
+            userDefaults.DecompositionRateConstantYoungPool = double.Parse(userSettings[H.Core.Properties.Resources.Settings_DecompositionRateConstantYoungPool]);
+            userDefaults.DecompositionRateConstantOldPool = double.Parse(userSettings[H.Core.Properties.Resources.Settings_DecompositionRateConstantOldPool]);
+            userDefaults.OldPoolCarbonN = double.Parse(userSettings[H.Core.Properties.Resources.Settings_OldPoolCarbonN]);
+            userDefaults.NORatio = double.Parse(userSettings[H.Core.Properties.Resources.Settings_NORatio]);
+            userDefaults.EmissionFactorForLeachingAndRunoff = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.KilogramsN2ONPerKilogramN, double.Parse(userSettings[H.Core.Properties.Resources.Settings_EmissionFactorForLeachingAndRunOff]), false);
+            userDefaults.EmissionFactorForVolatilization = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.KilogramsN2ONPerKilogramN, double.Parse(userSettings[H.Core.Properties.Resources.Settings_EmissionFactorForVolatilization]), false);
+            userDefaults.FractionOfNLostByVolatilization = double.Parse(userSettings[H.Core.Properties.Resources.Settings_FractionOfNLostByVolatilization]);
+            userDefaults.MicrobeDeath = double.Parse(userSettings[H.Core.Properties.Resources.Settings_MicrobeDeath]);
+            userDefaults.Denitrification = double.Parse(userSettings[H.Core.Properties.Resources.Settings_Denitrification]);
 
-            if (userSettings.ContainsKey(Properties.Resources.Settings_UseClimateParameterInsteadOfManagementFactor))
+            if (userSettings.ContainsKey(H.Core.Properties.Resources.Settings_UseClimateParameterInsteadOfManagementFactor))
             {
-                userDefaults.UseClimateParameterInsteadOfManagementFactor = bool.Parse(userSettings[Properties.Resources.Settings_UseClimateParameterInsteadOfManagementFactor]);
+                userDefaults.UseClimateParameterInsteadOfManagementFactor = bool.Parse(userSettings[H.Core.Properties.Resources.Settings_UseClimateParameterInsteadOfManagementFactor]);
             }
 
-            if (userSettings.ContainsKey(Properties.Resources.Settings_EnableCarbonModelling))
+            if (userSettings.ContainsKey(H.Core.Properties.Resources.Settings_EnableCarbonModelling))
             {
-                farm.EnableCarbonModelling = bool.Parse(userSettings[Properties.Resources.Settings_EnableCarbonModelling]);
+                farm.EnableCarbonModelling = bool.Parse(userSettings[H.Core.Properties.Resources.Settings_EnableCarbonModelling]);
             }
 
-            if (userSettings.ContainsKey(Properties.Resources.Settings_YieldAssignmentMethod))
+            if (userSettings.ContainsKey(H.Core.Properties.Resources.Settings_YieldAssignmentMethod))
             {
-                farm.YieldAssignmentMethod = (YieldAssignmentMethod)Enum.Parse(typeof(YieldAssignmentMethod), userSettings[Properties.Resources.Settings_YieldAssignmentMethod], true);
+                farm.YieldAssignmentMethod = (YieldAssignmentMethod)Enum.Parse(typeof(YieldAssignmentMethod), userSettings[H.Core.Properties.Resources.Settings_YieldAssignmentMethod], true);
             }
 
-            if (userSettings.ContainsKey(Properties.Resources.Settings_PathToCustomYieldFile))
+            if (userSettings.ContainsKey(H.Core.Properties.Resources.Settings_PathToCustomYieldFile))
             {
-                farm.PathToYieldInputFile = userSettings[Properties.Resources.Settings_PathToCustomYieldFile];
+                farm.PathToYieldInputFile = userSettings[H.Core.Properties.Resources.Settings_PathToCustomYieldFile];
             }
 
             farm.Defaults = userDefaults;
 
             // This setting might not exist in old settings files
-            if (userSettings.ContainsKey(Properties.Resources.Settings_ClimateFilename))
+            if (userSettings.ContainsKey(H.Core.Properties.Resources.Settings_ClimateFilename))
             {
-                farm.ClimateDataFileName = userSettings[Properties.Resources.Settings_ClimateFilename];
+                farm.ClimateDataFileName = userSettings[H.Core.Properties.Resources.Settings_ClimateFilename];
             }
 
-            if (userSettings.ContainsKey(Properties.Resources.Settings_PolygonNumber))
+            if (userSettings.ContainsKey(H.Core.Properties.Resources.Settings_PolygonNumber))
             {
-                farm.PolygonId = int.Parse(userSettings[Properties.Resources.Settings_PolygonNumber]);
+                farm.PolygonId = int.Parse(userSettings[H.Core.Properties.Resources.Settings_PolygonNumber]);
             }
 
-            if (userSettings.ContainsKey(Properties.Resources.Settings_Latitude) && userSettings.ContainsKey(Properties.Resources.Settings_Longitude))
+            if (userSettings.ContainsKey(H.Core.Properties.Resources.Settings_Latitude) && userSettings.ContainsKey(H.Core.Properties.Resources.Settings_Longitude))
             {
-                farm.Longitude = double.Parse(userSettings[Properties.Resources.Settings_Longitude]);
-                farm.Latitude = double.Parse(userSettings[Properties.Resources.Settings_Latitude]);
+                farm.Longitude = double.Parse(userSettings[H.Core.Properties.Resources.Settings_Longitude]);
+                farm.Latitude = double.Parse(userSettings[H.Core.Properties.Resources.Settings_Latitude]);
             }
 
             this.ApplyGeographicData(userSettings, farm);
@@ -167,19 +167,19 @@ namespace H.CLI.FileAndDirectoryAccessors
             // Apply climate data after province has been set since barn temperature depends on province
             this.ApplyClimateData(userSettings, farm);
 
-            if (userSettings.ContainsKey(Properties.Resources.Settings_UseCustomStartingSOCValue))
+            if (userSettings.ContainsKey(H.Core.Properties.Resources.Settings_UseCustomStartingSOCValue))
             {
-                farm.UseCustomStartingSoilOrganicCarbon = bool.Parse(userSettings[Properties.Resources.Settings_UseCustomStartingSOCValue]);
+                farm.UseCustomStartingSoilOrganicCarbon = bool.Parse(userSettings[H.Core.Properties.Resources.Settings_UseCustomStartingSOCValue]);
             }
 
-            if (userSettings.ContainsKey(Properties.Resources.Settings_StartingSOCValue))
+            if (userSettings.ContainsKey(H.Core.Properties.Resources.Settings_StartingSOCValue))
             {
-                farm.StartingSoilOrganicCarbon = double.Parse(userSettings[Properties.Resources.Settings_StartingSOCValue]);
+                farm.StartingSoilOrganicCarbon = double.Parse(userSettings[H.Core.Properties.Resources.Settings_StartingSOCValue]);
             }
 
-            if (userSettings.ContainsKey(Properties.Resources.Settings_ResidueInputCalculationMethod))
+            if (userSettings.ContainsKey(H.Core.Properties.Resources.Settings_ResidueInputCalculationMethod))
             {
-                farm.Defaults.ResidueInputCalculationMethod = (ResidueInputCalculationMethod)Enum.Parse(typeof(ResidueInputCalculationMethod), userSettings[Properties.Resources.Settings_ResidueInputCalculationMethod]);
+                farm.Defaults.ResidueInputCalculationMethod = (ResidueInputCalculationMethod)Enum.Parse(typeof(ResidueInputCalculationMethod), userSettings[H.Core.Properties.Resources.Settings_ResidueInputCalculationMethod]);
             }
         }
 
@@ -282,9 +282,9 @@ namespace H.CLI.FileAndDirectoryAccessors
 
         public void ApplyClimateData(Dictionary<string, string> userSettings, Farm farm)
         {
-            if (userSettings.ContainsKey(Properties.Resources.Settings_ClimateDataAcquisition))
+            if (userSettings.ContainsKey(H.Core.Properties.Resources.Settings_ClimateDataAcquisition))
             {
-                farm.ClimateAcquisition = farm.ClimateAcquisitionStringToEnum(userSettings[Properties.Resources.Settings_ClimateDataAcquisition]);
+                farm.ClimateAcquisition = farm.ClimateAcquisitionStringToEnum(userSettings[H.Core.Properties.Resources.Settings_ClimateDataAcquisition]);
             }
 
             farm.ClimateData.BarnTemperatureData = _indoorTemperatureProvider.GetIndoorTemperature(farm.Province); 
@@ -299,41 +299,41 @@ namespace H.CLI.FileAndDirectoryAccessors
                         {
                             January = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Millimeters,
-                                double.Parse(userSettings[Properties.Resources.Settings_JanuaryPrecipitation]), false),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_JanuaryPrecipitation]), false),
                             February = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Millimeters,
-                                double.Parse(userSettings[Properties.Resources.Settings_FebruaryPrecipitation]), false),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_FebruaryPrecipitation]), false),
                             March = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Millimeters,
-                                double.Parse(userSettings[Properties.Resources.Settings_MarchPrecipitation]), false),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_MarchPrecipitation]), false),
                             April = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Millimeters,
-                                double.Parse(userSettings[Properties.Resources.Settings_AprilPrecipitation]), false),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_AprilPrecipitation]), false),
                             May = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Millimeters,
-                                double.Parse(userSettings[Properties.Resources.Settings_MayPrecipitation]), false),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_MayPrecipitation]), false),
                             June = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Millimeters,
-                                double.Parse(userSettings[Properties.Resources.Settings_JunePrecipitation]), false),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_JunePrecipitation]), false),
                             July = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Millimeters,
-                                double.Parse(userSettings[Properties.Resources.Settings_JulyPrecipitation]), false),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_JulyPrecipitation]), false),
                             August = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Millimeters,
-                                double.Parse(userSettings[Properties.Resources.Settings_AugustPrecipitation]), false),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_AugustPrecipitation]), false),
                             September = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Millimeters,
-                                double.Parse(userSettings[Properties.Resources.Settings_SeptemberPrecipitation]),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_SeptemberPrecipitation]),
                                 false),
                             October = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Millimeters,
-                                double.Parse(userSettings[Properties.Resources.Settings_OctoberPrecipitation]), false),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_OctoberPrecipitation]), false),
                             November = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Millimeters,
-                                double.Parse(userSettings[Properties.Resources.Settings_NovemberPrecipitation]), false),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_NovemberPrecipitation]), false),
                             December = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Millimeters,
-                                double.Parse(userSettings[Properties.Resources.Settings_DecemberPrecipitation]), false),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_DecemberPrecipitation]), false),
                         },
 
                             EvapotranspirationData =
@@ -342,72 +342,72 @@ namespace H.CLI.FileAndDirectoryAccessors
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.MillimetersPerYear,
                                 double.Parse(
-                                    userSettings[Properties.Resources.Settings_JanuaryPotentialEvapotranspiration]),
+                                    userSettings[H.Core.Properties.Resources.Settings_JanuaryPotentialEvapotranspiration]),
                                 false),
                             February = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.MillimetersPerYear,
                                 double.Parse(
-                                    userSettings[Properties.Resources.Settings_FebruaryPotentialEvapotranspiration]),
+                                    userSettings[H.Core.Properties.Resources.Settings_FebruaryPotentialEvapotranspiration]),
                                 false),
                             March = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.MillimetersPerYear,
                                 double.Parse(
-                                    userSettings[Properties.Resources.Settings_MarchPotentialEvapotranspiration]),
+                                    userSettings[H.Core.Properties.Resources.Settings_MarchPotentialEvapotranspiration]),
                                 false),
                             April = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.MillimetersPerYear,
                                 double.Parse(
-                                    userSettings[Properties.Resources.Settings_AprilPotentialEvapotranspiration]),
+                                    userSettings[H.Core.Properties.Resources.Settings_AprilPotentialEvapotranspiration]),
                                 false),
                             May = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.MillimetersPerYear,
                                 double.Parse(
-                                    userSettings[Properties.Resources.Settings_MayPotentialEvapotranspiration]), false),
+                                    userSettings[H.Core.Properties.Resources.Settings_MayPotentialEvapotranspiration]), false),
                             June = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.MillimetersPerYear,
                                 double.Parse(
-                                    userSettings[Properties.Resources.Settings_JunePotentialEvapotranspiration]),
+                                    userSettings[H.Core.Properties.Resources.Settings_JunePotentialEvapotranspiration]),
                                 false),
                             July = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.MillimetersPerYear,
                                 double.Parse(
-                                    userSettings[Properties.Resources.Settings_JulyPotentialEvapotranspiration]),
+                                    userSettings[H.Core.Properties.Resources.Settings_JulyPotentialEvapotranspiration]),
                                 false),
                             August = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.MillimetersPerYear,
                                 double.Parse(
-                                    userSettings[Properties.Resources.Settings_AugustPotentialEvapotranspiration]),
+                                    userSettings[H.Core.Properties.Resources.Settings_AugustPotentialEvapotranspiration]),
                                 false),
                             September = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.MillimetersPerYear,
                                 double.Parse(
-                                    userSettings[Properties.Resources.Settings_SeptemberPotentialEvapotranspiration]),
+                                    userSettings[H.Core.Properties.Resources.Settings_SeptemberPotentialEvapotranspiration]),
                                 false),
                             October = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.MillimetersPerYear,
                                 double.Parse(
-                                    userSettings[Properties.Resources.Settings_OctoberPotentialEvapotranspiration]),
+                                    userSettings[H.Core.Properties.Resources.Settings_OctoberPotentialEvapotranspiration]),
                                 false),
                             November = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.MillimetersPerYear,
                                 double.Parse(
-                                    userSettings[Properties.Resources.Settings_NovemberPotentialEvapotranspiration]),
+                                    userSettings[H.Core.Properties.Resources.Settings_NovemberPotentialEvapotranspiration]),
                                 false),
                             December = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.MillimetersPerYear,
                                 double.Parse(
-                                    userSettings[Properties.Resources.Settings_DecemberPotentialEvapotranspiration]),
+                                    userSettings[H.Core.Properties.Resources.Settings_DecemberPotentialEvapotranspiration]),
                                 false),
                         },
 
@@ -416,56 +416,56 @@ namespace H.CLI.FileAndDirectoryAccessors
                             January = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.DegreesCelsius,
-                                double.Parse(userSettings[Properties.Resources.Settings_JanuaryMeanTemperature]),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_JanuaryMeanTemperature]),
                                 false),
                             February = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.DegreesCelsius,
-                                double.Parse(userSettings[Properties.Resources.Settings_FebruaryMeanTemperature]),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_FebruaryMeanTemperature]),
                                 false),
                             March = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.DegreesCelsius,
-                                double.Parse(userSettings[Properties.Resources.Settings_MarchMeanTemperature]), false),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_MarchMeanTemperature]), false),
                             April = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.DegreesCelsius,
-                                double.Parse(userSettings[Properties.Resources.Settings_AprilMeanTemperature]), false),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_AprilMeanTemperature]), false),
                             May = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.DegreesCelsius,
-                                double.Parse(userSettings[Properties.Resources.Settings_MayMeanTemperature]), false),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_MayMeanTemperature]), false),
                             June = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.DegreesCelsius,
-                                double.Parse(userSettings[Properties.Resources.Settings_JuneMeanTemperature]), false),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_JuneMeanTemperature]), false),
                             July = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.DegreesCelsius,
-                                double.Parse(userSettings[Properties.Resources.Settings_JulyMeanTemperature]), false),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_JulyMeanTemperature]), false),
                             August = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.DegreesCelsius,
-                                double.Parse(userSettings[Properties.Resources.Settings_AugustMeanTemperature]), false),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_AugustMeanTemperature]), false),
                             September = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.DegreesCelsius,
-                                double.Parse(userSettings[Properties.Resources.Settings_SeptemberMeanTemperature]),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_SeptemberMeanTemperature]),
                                 false),
                             October = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.DegreesCelsius,
-                                double.Parse(userSettings[Properties.Resources.Settings_OctoberMeanTemperature]),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_OctoberMeanTemperature]),
                                 false),
                             November = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.DegreesCelsius,
-                                double.Parse(userSettings[Properties.Resources.Settings_NovemberMeanTemperature]),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_NovemberMeanTemperature]),
                                 false),
                             December = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(
                                 CLIUnitsOfMeasurementConstants.measurementSystem,
                                 MetricUnitsOfMeasurement.DegreesCelsius,
-                                double.Parse(userSettings[Properties.Resources.Settings_DecemberMeanTemperature]),
+                                double.Parse(userSettings[H.Core.Properties.Resources.Settings_DecemberMeanTemperature]),
                                 false),
                         },
                         };
@@ -490,9 +490,9 @@ namespace H.CLI.FileAndDirectoryAccessors
 
         private void ApplyGeographicData(Dictionary<string, string> userSettings, Farm farm)
         {
-            if (userSettings.ContainsKey(Properties.Resources.Settings_SoilDataAcquisitionMethod))
+            if (userSettings.ContainsKey(H.Core.Properties.Resources.Settings_SoilDataAcquisitionMethod))
             {
-                farm.Defaults.SoilDataAcquisitionMethod = (SoilDataAcquisitionMethod)Enum.Parse(typeof(SoilDataAcquisitionMethod), userSettings[Properties.Resources.Settings_SoilDataAcquisitionMethod], true);
+                farm.Defaults.SoilDataAcquisitionMethod = (SoilDataAcquisitionMethod)Enum.Parse(typeof(SoilDataAcquisitionMethod), userSettings[H.Core.Properties.Resources.Settings_SoilDataAcquisitionMethod], true);
             }
 
             var userGeographicData = new GeographicData();
@@ -504,23 +504,23 @@ namespace H.CLI.FileAndDirectoryAccessors
                         {
                             DefaultSoilData =
                         {
-                            Province = (Province)Enum.Parse(typeof(Province), userSettings[Properties.Resources.Settings_Province], true),
-                            YearOfObservation = int.Parse(userSettings[Properties.Resources.Settings_YearOfObservation]),
-                            EcodistrictId = int.Parse(userSettings[Properties.Resources.Settings_EcodistrictID]),
-                            SoilGreatGroup =  (SoilGreatGroupType)Enum.Parse(typeof(SoilGreatGroupType), userSettings[Properties.Resources.Settings_SoilGreatGroup], true),
-                            BulkDensity = double.Parse(userSettings[Properties.Resources.Settings_BulkDensity]),
-                            SoilTexture = (SoilTexture)Enum.Parse(typeof(SoilTexture), userSettings[Properties.Resources.Settings_SoilTexture], true),
-                            SoilPh = double.Parse(userSettings[Properties.Resources.Settings_SoilPh]),
-                            TopLayerThickness = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Millimeters, double.Parse(userSettings[Properties.Resources.Settings_TopLayerThickness]), false),
-                            ProportionOfSandInSoil = double.Parse(userSettings[Properties.Resources.Settings_ProportionOfSandInSoil]),
-                            ProportionOfClayInSoil = double.Parse(userSettings[Properties.Resources.Settings_ProportionOfClayInSoil]),
-                            ProportionOfSoilOrganicCarbon = double.Parse(userSettings[Properties.Resources.Settings_ProportionOfSoilOrganicCarbon]),
+                            Province = (Province)Enum.Parse(typeof(Province), userSettings[H.Core.Properties.Resources.Settings_Province], true),
+                            YearOfObservation = int.Parse(userSettings[H.Core.Properties.Resources.Settings_YearOfObservation]),
+                            EcodistrictId = int.Parse(userSettings[H.Core.Properties.Resources.Settings_EcodistrictID]),
+                            SoilGreatGroup =  (SoilGreatGroupType)Enum.Parse(typeof(SoilGreatGroupType), userSettings[H.Core.Properties.Resources.Settings_SoilGreatGroup], true),
+                            BulkDensity = double.Parse(userSettings[H.Core.Properties.Resources.Settings_BulkDensity]),
+                            SoilTexture = (SoilTexture)Enum.Parse(typeof(SoilTexture), userSettings[H.Core.Properties.Resources.Settings_SoilTexture], true),
+                            SoilPh = double.Parse(userSettings[H.Core.Properties.Resources.Settings_SoilPh]),
+                            TopLayerThickness = _unitsOfMeasurementCalculator.GetUnitsOfMeasurementValue(CLIUnitsOfMeasurementConstants.measurementSystem, MetricUnitsOfMeasurement.Millimeters, double.Parse(userSettings[H.Core.Properties.Resources.Settings_TopLayerThickness]), false),
+                            ProportionOfSandInSoil = double.Parse(userSettings[H.Core.Properties.Resources.Settings_ProportionOfSandInSoil]),
+                            ProportionOfClayInSoil = double.Parse(userSettings[H.Core.Properties.Resources.Settings_ProportionOfClayInSoil]),
+                            ProportionOfSoilOrganicCarbon = double.Parse(userSettings[H.Core.Properties.Resources.Settings_ProportionOfSoilOrganicCarbon]),
                         },
                         };
 
-                        if (userSettings.ContainsKey(Properties.Resources.Settings_SoilFunctionalCategory))
+                        if (userSettings.ContainsKey(H.Core.Properties.Resources.Settings_SoilFunctionalCategory))
                         {
-                            userGeographicData.DefaultSoilData.SoilFunctionalCategory = (SoilFunctionalCategory)Enum.Parse(typeof(SoilFunctionalCategory), userSettings[Properties.Resources.Settings_SoilFunctionalCategory], true);
+                            userGeographicData.DefaultSoilData.SoilFunctionalCategory = (SoilFunctionalCategory)Enum.Parse(typeof(SoilFunctionalCategory), userSettings[H.Core.Properties.Resources.Settings_SoilFunctionalCategory], true);
                         }
 
                         farm.GeographicData = userGeographicData;

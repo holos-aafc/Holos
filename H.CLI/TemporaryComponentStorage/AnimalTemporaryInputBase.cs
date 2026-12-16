@@ -1,4 +1,5 @@
 ﻿using System;
+using H.Core.Services.InputFiles;
 using H.CLI.UserInput;
 using System.Reflection;
 using H.Core.Enumerations;
@@ -294,7 +295,7 @@ namespace H.CLI.TemporaryComponentStorage
         /// </summary>
         public override void FinalSettings(IComponentKeys componentKeys)
         {
-            if (componentKeys.MissingHeaders.TryGetValue(Properties.Resources.DailyManureMethaneEmissionRate, out var isMissing) && isMissing &&
+            if (componentKeys.MissingHeaders.TryGetValue(H.Core.Properties.Resources.Key_DailyManureMethaneEmissionRate, out var isMissing) && isMissing &&
                 (this.GroupType.IsPoultryType() || this.GroupType.IsOtherAnimalType()))
             {
                 this.DailyManureMethaneEmissionRate = new Table_38_Poultry_Other_Livestock_Default_CH4_Emission_Factors_Provider().GetDailyManureMethaneEmissionRate(this.GroupType);

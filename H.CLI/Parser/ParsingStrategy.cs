@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using H.Core.Services.InputFiles;
 using H.CLI.Interfaces;
 
 namespace H.CLI.Parser

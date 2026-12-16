@@ -1,8 +1,7 @@
 ﻿using System.Collections.Generic;
-using H.CLI.Interfaces;
 using H.Core.Enumerations;
 
-namespace H.CLI.ComponentKeys
+namespace H.Core.Services.InputFiles
 {
     /// <summary>
     /// The dictionary below takes in a string - the header and a nullable ImperialUnitsOfMeasurement?. We do not include
@@ -23,20 +22,20 @@ namespace H.CLI.ComponentKeys
 
         public Dictionary<string, ImperialUnitsOfMeasurement?> Keys { get; set; } = new Dictionary<string, ImperialUnitsOfMeasurement?>
         {
-            {Properties.Resources.HardinessZone, null},
-            {Properties.Resources.EcodistrictId, null },
-            {Properties.Resources.YearOfObservation, null},
+            {Properties.Resources.Key_HardinessZone, null},
+            {Properties.Resources.Key_EcodistrictId, null },
+            {Properties.Resources.Key_YearOfObservation, null},
             {Properties.Resources.Key_Name, null},
-            {Properties.Resources.RowName, null},
-            {Properties.Resources.RowId, null},
-            {Properties.Resources.RowLength, ImperialUnitsOfMeasurement.Yards},
-            {Properties.Resources.PlantYear, null },
-            {Properties.Resources.CutYear, null },
-            {Properties.Resources.Species, null },
-            {Properties.Resources.PlantedTreeCount, null },
-            {Properties.Resources.LiveTreeCount, null },
-            {Properties.Resources.PlantedTreeSpacing, ImperialUnitsOfMeasurement.Yards },
-            {Properties.Resources.AverageCircumference, ImperialUnitsOfMeasurement.InchesToCm },
+            {Properties.Resources.Key_RowName, null},
+            {Properties.Resources.Key_RowId, null},
+            {Properties.Resources.Key_RowLength, ImperialUnitsOfMeasurement.Yards},
+            {Properties.Resources.Key_PlantYear, null },
+            {Properties.Resources.Key_CutYear, null },
+            {Properties.Resources.Key_Species, null },
+            {Properties.Resources.Key_PlantedTreeCount, null },
+            {Properties.Resources.Key_LiveTreeCount, null },
+            {Properties.Resources.Key_PlantedTreeSpacing, ImperialUnitsOfMeasurement.Yards },
+            {Properties.Resources.Key_AverageCircumference, ImperialUnitsOfMeasurement.InchesToCm },
         };
 
         public bool IsHeaderOptional(string s)

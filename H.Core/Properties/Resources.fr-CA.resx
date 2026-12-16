@@ -6492,4 +6492,825 @@ Veuillez noter que les émissions liées au dépôt ou à l’application de fum
   <data name="LabelFinalAmmoniaEmissionFactorForLandApplication" xml:space="preserve">
     <value>Facteur d’émission final de NH3-N pour l’épandage</value>
   </data>
+  <data name="Key_Area" xml:space="preserve">
+    <value>superficie</value>
+  </data>
+  <data name="Key_AmountOfIrrigation" xml:space="preserve">
+    <value>quantité d'eau d'irrigation</value>
+  </data>
+  <data name="Key_AmountOfManureApplied" xml:space="preserve">
+    <value>quantité de fumier appliquée</value>
+  </data>
+  <data name="Key_BiomassCoefficientExtraroot" xml:space="preserve">
+    <value>coefficient de biomasse extraracinaire</value>
+  </data>
+  <data name="Key_BiomassCoefficientProduct" xml:space="preserve">
+    <value>coefficient de biomasse du produit</value>
+  </data>
+  <data name="Key_BiomassCoefficientRoots" xml:space="preserve">
+    <value>coefficient de biomasse des racines</value>
+  </data>
+  <data name="Key_BiomassCoefficientStraw" xml:space="preserve">
+    <value>coefficient de biomasse de la paille</value>
+  </data>
+  <data name="Key_CarbonConcentration" xml:space="preserve">
+    <value>concentration de carbone</value>
+  </data>
+  <data name="Settings_CarbonConcentration" xml:space="preserve">
+    <value>concentration de carbone</value>
+  </data>
+  <data name="Key_CoverCropsUsed" xml:space="preserve">
+    <value>cultures de couverture utilisées</value>
+  </data>
+  <data name="Key_CoverCropTerminationType" xml:space="preserve">
+    <value>type d'interruption de la culture de couverture</value>
+  </data>
+  <data name="Key_CoverCropType" xml:space="preserve">
+    <value>type de culture de couverture</value>
+  </data>
+  <data name="Key_CropIsGrazed" xml:space="preserve">
+    <value>culture est pâturée</value>
+  </data>
+  <data name="Key_FieldSystemComponentGuid" xml:space="preserve">
+    <value>GUID des composants du système de champ</value>
+  </data>
+  <data name="Key_TimePeriodCategoryString" xml:space="preserve">
+    <value>chaîne de catégories de période</value>
+  </data>
+  <data name="Key_ClimateParameter" xml:space="preserve">
+    <value>paramètre climatique</value>
+  </data>
+  <data name="Key_TillageFactor" xml:space="preserve">
+    <value>facteur de travail du sol</value>
+  </data>
+  <data name="Key_ManagementFactor" xml:space="preserve">
+    <value>facteur de gestion</value>
+  </data>
+  <data name="Key_PlantCarbonInAgriculturalProduct" xml:space="preserve">
+    <value>carbone végétal dans le produit agricole</value>
+  </data>
+  <data name="Key_CarbonInputFromProduct" xml:space="preserve">
+    <value>apport de carbone du produit</value>
+  </data>
+  <data name="Key_CarbonInputFromStraw" xml:space="preserve">
+    <value>apport de carbone de la paille</value>
+  </data>
+  <data name="Key_CarbonInputFromRoots" xml:space="preserve">
+    <value>apport de carbone des racines</value>
+  </data>
+  <data name="Key_CarbonInputFromExtraroots" xml:space="preserve">
+    <value>apport de carbone du matériel extraracinaire</value>
+  </data>
+  <data name="Key_SizeOfFirstRotationForField" xml:space="preserve">
+    <value>superficie de la première rotation pour le champ</value>
+  </data>
+  <data name="Key_AboveGroundCarbonInput" xml:space="preserve">
+    <value>apport de carbone aérien</value>
+  </data>
+  <data name="Key_BelowGroundCarbonInput" xml:space="preserve">
+    <value>apport de carbone souterrain</value>
+  </data>
+  <data name="Key_NumberOfCropsInRotation" xml:space="preserve">
+    <value>nombre de cultures en rotation</value>
+  </data>
+  <data name="Key_CropType" xml:space="preserve">
+    <value>type de culture</value>
+  </data>
+  <data name="Key_CropYear" xml:space="preserve">
+    <value>année de la culture</value>
+  </data>
+  <data name="Key_CurrentYear" xml:space="preserve">
+    <value>année en cours</value>
+  </data>
+  <data name="Key_HarvestMethod" xml:space="preserve">
+    <value>méthode de récolte</value>
+  </data>
+  <data name="Key_IrrigationType" xml:space="preserve">
+    <value>type d'irrigation</value>
+  </data>
+  <data name="Key_IsIrrigated" xml:space="preserve">
+    <value>est irrigué</value>
+  </data>
+  <data name="Key_IsPesticideUsed" xml:space="preserve">
+    <value>est-ce que des pesticides sont utilisés?</value>
+  </data>
+  <data name="Key_ManureAnimalSourceType" xml:space="preserve">
+    <value>source animale de fumier</value>
+  </data>
+  <data name="Key_ManureApplicationType" xml:space="preserve">
+    <value>mode d'épandage du fumier</value>
+  </data>
+  <data name="Key_ManureApplied" xml:space="preserve">
+    <value>fumier appliqué</value>
+  </data>
+  <data name="Key_ManureLocationSourceType" xml:space="preserve">
+    <value>emplacement du fumier</value>
+  </data>
+  <data name="Key_ManureStateType" xml:space="preserve">
+    <value>état du fumier</value>
+  </data>
+  <data name="Key_MoistureContentOfCrop" xml:space="preserve">
+    <value>teneur en humidité de la culture</value>
+  </data>
+  <data name="Key_Name" xml:space="preserve">
+    <value>nom</value>
+  </data>
+  <data name="Key_NitrogenContentInExtraroot" xml:space="preserve">
+    <value>teneur en azote extraracinaire</value>
+  </data>
+  <data name="Key_NitrogenContentInProduct" xml:space="preserve">
+    <value>teneur en azote du produit</value>
+  </data>
+  <data name="Key_NitrogenContentInRoots" xml:space="preserve">
+    <value>teneur en azote des racines</value>
+  </data>
+  <data name="Key_NitrogenContentInStraw" xml:space="preserve">
+    <value>teneur en azote de la paille</value>
+  </data>
+  <data name="Key_NitrogenFertilizerRate" xml:space="preserve">
+    <value>taux de fertilisation azotée</value>
+  </data>
+  <data name="Key_NumberOfPesticidePasses" xml:space="preserve">
+    <value>nombre d'applications de pesticides</value>
+  </data>
+  <data name="Key_PercentageOfProductYieldReturnedToSoil" xml:space="preserve">
+    <value>pourcentage de rendement du produit retourné au sol</value>
+  </data>
+  <data name="Key_PercentageOfRootsReturnedToSoil" xml:space="preserve">
+    <value>pourcentage de racines retourné au sol</value>
+  </data>
+  <data name="Key_PercentageOfStrawReturnedToSoil" xml:space="preserve">
+    <value>pourcentage de paille retourné au sol</value>
+  </data>
+  <data name="Key_PerennialStandID" xml:space="preserve">
+    <value>ID du peuplement vivace</value>
+  </data>
+  <data name="Key_PerennialStandLength" xml:space="preserve">
+    <value>durée du peuplement vivace</value>
+  </data>
+  <data name="Key_PhaseNumber" xml:space="preserve">
+    <value>nombre de phases</value>
+  </data>
+  <data name="Key_PhosphorousFertilizerRate" xml:space="preserve">
+    <value>dose d'application d'engrais phosphoré</value>
+  </data>
+  <data name="Key_TillageType" xml:space="preserve">
+    <value>type de travail du sol</value>
+  </data>
+  <data name="Key_UnderSownCropsUsed" xml:space="preserve">
+    <value>cultures contre-semées utilisées</value>
+  </data>
+  <data name="Key_YearInPerennialStand" xml:space="preserve">
+    <value>année du peuplement vivace</value>
+  </data>
+  <data name="Key_Yield" xml:space="preserve">
+    <value>rendement</value>
+  </data>
+  <data name="Settings_AprilMeanTemperature" xml:space="preserve">
+    <value>température moyenne d'avril</value>
+  </data>
+  <data name="Settings_AprilPotentialEvapotranspiration" xml:space="preserve">
+    <value>évapotranspiration potentielle d'avril</value>
+  </data>
+  <data name="Settings_AprilPrecipitation" xml:space="preserve">
+    <value>précipitations d'avril</value>
+  </data>
+  <data name="Settings_AugustMeanTemperature" xml:space="preserve">
+    <value>température moyenne d'août</value>
+  </data>
+  <data name="Settings_AugustPotentialEvapotranspiration" xml:space="preserve">
+    <value>évapotranspiration potentielle d'août</value>
+  </data>
+  <data name="Settings_AugustPrecipitation" xml:space="preserve">
+    <value>précipitations d'août</value>
+  </data>
+  <data name="Settings_BulkDensity" xml:space="preserve">
+    <value>densité apparente</value>
+  </data>
+  <data name="Settings_DecemberMeanTemperature" xml:space="preserve">
+    <value>température moyenne de décembre</value>
+  </data>
+  <data name="Settings_DecemberPotentialEvapotranspiration" xml:space="preserve">
+    <value>évapotranspiration potentielle de décembre</value>
+  </data>
+  <data name="Settings_DecemberPrecipitation" xml:space="preserve">
+    <value>précipitations de décembre</value>
+  </data>
+  <data name="Settings_DecompositionMaximumTemperature" xml:space="preserve">
+    <value>température maximale de décomposition</value>
+  </data>
+  <data name="Settings_DecompositionMinimumTemperature" xml:space="preserve">
+    <value>température minimale de décomposition</value>
+  </data>
+  <data name="Settings_DecompositionRateConstantOldPool" xml:space="preserve">
+    <value>taux de décomposition constant du vieux réservoir de carbone</value>
+  </data>
+  <data name="Settings_DecompositionRateConstantYoungPool" xml:space="preserve">
+    <value>taux de décomposition constant du jeune réservoir de carbone</value>
+  </data>
+  <data name="Settings_Denitrification" xml:space="preserve">
+    <value>dénitrification</value>
+  </data>
+  <data name="Settings_EcodistrictID" xml:space="preserve">
+    <value>ID de l'écodistrict</value>
+  </data>
+  <data name="Settings_EmergenceDay" xml:space="preserve">
+    <value>jour de levée</value>
+  </data>
+  <data name="Settings_EmissionFactorForLeachingAndRunOff" xml:space="preserve">
+    <value>facteur d'émission due au lessivage et au ruissellement</value>
+  </data>
+  <data name="Settings_EmissionFactorForVolatilization" xml:space="preserve">
+    <value>facteur d'émission due à la volatilisation</value>
+  </data>
+  <data name="Settings_FebruaryMeanTemperature" xml:space="preserve">
+    <value>température moyenne de février</value>
+  </data>
+  <data name="Settings_FebruaryPotentialEvapotranspiration" xml:space="preserve">
+    <value>évapotranspiration potentielle de février</value>
+  </data>
+  <data name="Settings_FebruaryPrecipitation" xml:space="preserve">
+    <value>précipitations de février</value>
+  </data>
+  <data name="Settings_FractionOfNLostByVolatilization" xml:space="preserve">
+    <value>fraction de N perdue par volatilisation</value>
+  </data>
+  <data name="Settings_HumificationCoefficientAboveGround" xml:space="preserve">
+    <value>coefficient d'humification des résidus aériens</value>
+  </data>
+  <data name="Settings_HumificationCoefficientBelowGround" xml:space="preserve">
+    <value>coefficient d'humification des résidus souterrains</value>
+  </data>
+  <data name="Settings_HumificationCoefficientManure" xml:space="preserve">
+    <value>coefficient d'humification du fumier</value>
+  </data>
+  <data name="Settings_JanuaryMeanTemperature" xml:space="preserve">
+    <value>température moyenne de janvier</value>
+  </data>
+  <data name="Settings_JanuaryPotentialEvapotranspiration" xml:space="preserve">
+    <value>évapotranspiration potentielle de janvier</value>
+  </data>
+  <data name="Settings_JanuaryPrecipitation" xml:space="preserve">
+    <value>précipitations de janvier</value>
+  </data>
+  <data name="Settings_JulyMeanTemperature" xml:space="preserve">
+    <value>température moyenne de juillet</value>
+  </data>
+  <data name="Settings_JulyPotentialEvapotranspiration" xml:space="preserve">
+    <value>évapotranspiration potentielle de juillet</value>
+  </data>
+  <data name="Settings_JulyPrecipitation" xml:space="preserve">
+    <value>précipitations de juillet</value>
+  </data>
+  <data name="Settings_JuneMeanTemperature" xml:space="preserve">
+    <value>température moyenne de juin</value>
+  </data>
+  <data name="Settings_JunePotentialEvapotranspiration" xml:space="preserve">
+    <value>évapotranspiration potentielle de juin</value>
+  </data>
+  <data name="Settings_JunePrecipitation" xml:space="preserve">
+    <value>précipitations de juin</value>
+  </data>
+  <data name="Settings_MarchMeanTemperature" xml:space="preserve">
+    <value>température moyenne de mars</value>
+  </data>
+  <data name="Settings_MarchPotentialEvapotranspiration" xml:space="preserve">
+    <value>évapotranspiration potentielle de mars</value>
+  </data>
+  <data name="Settings_MarchPrecipitation" xml:space="preserve">
+    <value>précipitations de mars</value>
+  </data>
+  <data name="Settings_MayMeanTemperature" xml:space="preserve">
+    <value>température moyenne de mai</value>
+  </data>
+  <data name="Settings_MayPotentialEvapotranspiration" xml:space="preserve">
+    <value>évapotranspiration potentielle de mai</value>
+  </data>
+  <data name="Settings_MayPrecipitation" xml:space="preserve">
+    <value>précipitations de mai</value>
+  </data>
+  <data name="Settings_MicrobeDeath" xml:space="preserve">
+    <value>mort microbienne</value>
+  </data>
+  <data name="Settings_MoistureResponseFunctionAtSaturation" xml:space="preserve">
+    <value>Fonction de réponse à l’humidité au point de saturation</value>
+  </data>
+  <data name="Settings_MoistureResponseFunctionAtWiltingPoint" xml:space="preserve">
+    <value>Fonction de réponse à l’humidité au point de flétrissement</value>
+  </data>
+  <data name="Settings_NORatio" xml:space="preserve">
+    <value>ratio d'oxyde nitrique</value>
+  </data>
+  <data name="Settings_NovemberMeanTemperature" xml:space="preserve">
+    <value>température moyenne de novembre</value>
+  </data>
+  <data name="Settings_NovemberPotentialEvapotranspiration" xml:space="preserve">
+    <value>évapotranspiration potentielle de novembre</value>
+  </data>
+  <data name="Settings_NovemberPrecipitation" xml:space="preserve">
+    <value>précipitations de novembre</value>
+  </data>
+  <data name="Settings_OctoberMeanTemperature" xml:space="preserve">
+    <value>température moyenne d'octobre</value>
+  </data>
+  <data name="Settings_OctoberPotentialEvapotranspiration" xml:space="preserve">
+    <value>évapotranspiration potentielle d'octobre</value>
+  </data>
+  <data name="Settings_OctoberPrecipitation" xml:space="preserve">
+    <value>précipitations d'octobre</value>
+  </data>
+  <data name="Settings_OldPoolCarbonN" xml:space="preserve">
+    <value>N du vieux réservoir de carbone</value>
+  </data>
+  <data name="Settings_PercentageOfProductReturnedToSoilForAnnuals" xml:space="preserve">
+    <value>Pourcentage du produit des cultures annuelles qui est retourné au sol</value>
+  </data>
+  <data name="Settings_PercentageOfProductReturnedToSoilForFodderCorn" xml:space="preserve">
+    <value>Pourcentage du produit du maïs fourrager qui est retourné au sol</value>
+  </data>
+  <data name="Settings_PercentageOfProductReturnedToSoilForPerennials" xml:space="preserve">
+    <value>Pourcentage du produit des cultures vivaces qui est retourné au sol</value>
+  </data>
+  <data name="Settings_PercentageOfProductReturnedToSoilForRangelandDueToHarvestLoss" xml:space="preserve">
+    <value>Pourcentage du produit des pâturages qui est retourné au sol en raison des pertes de récolte</value>
+  </data>
+  <data name="Settings_PercentageOfProductReturnedToSoilForRootCrops" xml:space="preserve">
+    <value>Pourcentage du produit des cultures racines qui est retourné au sol</value>
+  </data>
+  <data name="Settings_PercentageOfProductYieldReturnedToSoilForCoverCrops" xml:space="preserve">
+    <value>Pourcentage du rendement du produit des cultures de couverture qui est retourné au sol</value>
+  </data>
+  <data name="Settings_PercentageOfProductYieldReturnedToSoilForCoverCropsForage" xml:space="preserve">
+    <value>Pourcentage du rendement du produit des plantes fourragères faisant office de culture de couverture qui est retourné au sol</value>
+  </data>
+  <data name="Settings_PercentageOfProductYieldReturnedToSoilForCoverCropsProduce" xml:space="preserve">
+    <value>Pourcentage du rendement du produit de matières fraîches des cultures de couverture qui est retourné au sol</value>
+  </data>
+  <data name="Settings_PercentageOfProductYieldReturnedToSoilForSilageCrops" xml:space="preserve">
+    <value>Pourcentage du rendement du produit des cultures ensilées qui est retourné au sol</value>
+  </data>
+  <data name="Settings_PercentageOfRootsReturnedToSoilForAnnuals" xml:space="preserve">
+    <value>Pourcentage des racines des cultures annuelles qui est retourné au sol</value>
+  </data>
+  <data name="Settings_PercentageOfRootsReturnedToSoilForCoverCrops" xml:space="preserve">
+    <value>Pourcentage des racines des cultures de couverture qui est retourné au sol</value>
+  </data>
+  <data name="Settings_PercentageOfRootsReturnedToSoilForFodderCorn" xml:space="preserve">
+    <value>Pourcentage des racines du maïs fourrager qui est retourné au sol</value>
+  </data>
+  <data name="Settings_PercentageOfRootsReturnedToSoilForPerennials" xml:space="preserve">
+    <value>Pourcentage des racines des cultures vivaces qui est retourné au sol</value>
+  </data>
+  <data name="Settings_PercentageOfRootsReturnedToSoilForRangeland" xml:space="preserve">
+    <value>Pourcentage des racines des pâturages qui est retourné au sol</value>
+  </data>
+  <data name="Settings_PercentageOfRootsReturnedToSoilForSilageCrops" xml:space="preserve">
+    <value>Pourcentage des racines des cultures ensilées qui est retourné au sol</value>
+  </data>
+  <data name="Settings_PercentageOfStrawReturnedToSoilForAnnuals" xml:space="preserve">
+    <value>Pourcentage de la paille des cultures annuelles  qui est retourné au sol</value>
+  </data>
+  <data name="Settings_PercentageOfStrawReturnedToSoilForCoverCrops" xml:space="preserve">
+    <value>Pourcentage de la paille des cultures de couverture qui est retourné au sol</value>
+  </data>
+  <data name="Settings_PercentageOfStrawReturnedToSoilForRootCrops" xml:space="preserve">
+    <value>Pourcentage de la paille des cultures racines qui est retourné au sol</value>
+  </data>
+  <data name="Settings_ProportionOfClayInSoil" xml:space="preserve">
+    <value>Proportion d’argile du sol</value>
+  </data>
+  <data name="Settings_ProportionOfSandInSoil" xml:space="preserve">
+    <value>Proportion de sable du sol</value>
+  </data>
+  <data name="Settings_ProportionOfSoilOrganicCarbon" xml:space="preserve">
+    <value>Proportion de carbone organique dans le sol</value>
+  </data>
+  <data name="Settings_RipeningDay" xml:space="preserve">
+    <value>jour de maturation</value>
+  </data>
+  <data name="Settings_SeptemberMeanTemperature" xml:space="preserve">
+    <value>température moyenne de septembre</value>
+  </data>
+  <data name="Settings_SeptemberPotentialEvapotranspiration" xml:space="preserve">
+    <value>évapotranspiration potentielle de septembre</value>
+  </data>
+  <data name="Settings_SeptemberPrecipitation" xml:space="preserve">
+    <value>précipitations de septembre</value>
+  </data>
+  <data name="Settings_SoilGreatGroup" xml:space="preserve">
+    <value>grand groupe de sols</value>
+  </data>
+  <data name="Settings_SoilPh" xml:space="preserve">
+    <value>pH du sol</value>
+  </data>
+  <data name="Settings_SoilTexture" xml:space="preserve">
+    <value>texture du sol</value>
+  </data>
+  <data name="Settings_TopLayerThickness" xml:space="preserve">
+    <value>épaisseur de la couche supérieure</value>
+  </data>
+  <data name="Settings_Variance" xml:space="preserve">
+    <value>écart</value>
+  </data>
+  <data name="Settings_YearOfObservation" xml:space="preserve">
+    <value>année d'observation</value>
+  </data>
+  <data name="Settings_Alfa" xml:space="preserve">
+    <value>alfa</value>
+  </data>
+  <data name="Settings_UseClimateParameterInsteadOfManagementFactor" xml:space="preserve">
+    <value>Utilisez un paramètre climatique au lieu d’un facteur de gestion</value>
+  </data>
+  <data name="Settings_ClimateFilename" xml:space="preserve">
+    <value>nom du fichier du climat</value>
+  </data>
+  <data name="Settings_SoilFunctionalCategory" xml:space="preserve">
+    <value>catégorie fonctionnelle de sol</value>
+  </data>
+  <data name="Key_NitrogenDeposit" xml:space="preserve">
+    <value>dépôt de l'azote</value>
+  </data>
+  <data name="Key_NitrogenFixation" xml:space="preserve">
+    <value>fixation de l'azote</value>
+  </data>
+  <data name="Settings_Latitude" xml:space="preserve">
+    <value>latitude</value>
+  </data>
+  <data name="Settings_Longitude" xml:space="preserve">
+    <value>longitude</value>
+  </data>
+  <data name="Settings_ClimateDataAcquisition" xml:space="preserve">
+    <value>acquisition de données climatiques</value>
+  </data>
+  <data name="Settings_EnableCarbonModelling" xml:space="preserve">
+    <value>permettre la modélisation du carbone</value>
+  </data>
+  <data name="Key_Lignin" xml:space="preserve">
+    <value>Lignine</value>
+  </data>
+  <data name="Key_Sand" xml:space="preserve">
+    <value>Sable</value>
+  </data>
+  <data name="Settings_PolygonNumber" xml:space="preserve">
+    <value>Numéro du polygone</value>
+  </data>
+  <data name="Settings_Province" xml:space="preserve">
+    <value>Province</value>
+  </data>
+  <data name="Settings_CarbonModellingStrategy" xml:space="preserve">
+    <value>Stratégie de modélisation du carbone</value>
+  </data>
+  <data name="Key_DigestateCarbonInputsPerHectare" xml:space="preserve">
+    <value>Apports de carbone du digestat par hectare</value>
+  </data>
+  <data name="Key_ManureCarbonInputsPerHectare" xml:space="preserve">
+    <value>Intrants de carbone du fumier par hectare</value>
+  </data>
+  <data name="Key_TotalCarbonInputs" xml:space="preserve">
+    <value>Total Carbon Inputs</value>
+  </data>
+  <data name="Settings_RunInPeriodYears" xml:space="preserve">
+    <value>Exécution en années</value>
+  </data>
+  <data name="Key_AboveGroundResidueDryMatter" xml:space="preserve">
+    <value>Matière sèche des résidus en surface</value>
+  </data>
+  <data name="Key_BelowGroundResidueDryMatter" xml:space="preserve">
+    <value>Matière sèche des résidus souterrains</value>
+  </data>
+  <data name="Key_NitrogenContent" xml:space="preserve">
+    <value>Teneur en azote</value>
+  </data>
+  <data name="Key_TFac" xml:space="preserve">
+    <value>FacT</value>
+    <comment>IPCC Tier 2 Temperature Factor</comment>
+  </data>
+  <data name="Key_TotalNitrogenInputsForIpccTier2" xml:space="preserve">
+    <value>Apports  d’azote total pour le volet 2 du Giec</value>
+  </data>
+  <data name="Key_WFac" xml:space="preserve">
+    <value>FacE</value>
+    <comment>IPCC Tier 2 Water Factor</comment>
+  </data>
+  <data name="Key_MoistureContentOfCropPercentage" xml:space="preserve">
+    <value>Teneur en humidité de la culture en pourcentage</value>
+  </data>
+  <data name="Settings_YieldAssignmentMethod" xml:space="preserve">
+    <value>Méthode d’attribution du rendement</value>
+  </data>
+  <data name="Key_FuelEnergy" xml:space="preserve">
+    <value>Énergie du combustible</value>
+  </data>
+  <data name="Key_HerbicideEnergy" xml:space="preserve">
+    <value>Énergie des herbicides</value>
+  </data>
+  <data name="Key_FertilizerBlend" xml:space="preserve">
+    <value>Mélange d’engrais</value>
+  </data>
+  <data name="Settings_UseCustomStartingSOCValue" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Settings_StartingSOCValue" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Settings_ResidueInputCalculationMethod" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Settings_SoilDataAcquisitionMethod" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Settings_PathToCustomYieldFile" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Key_AshContent" xml:space="preserve">
+    <value>teneur en cendres</value>
+  </data>
+  <data name="Key_AverageCircumference" xml:space="preserve">
+    <value>circonférence moyenne</value>
+  </data>
+  <data name="Key_AverageDailyGain" xml:space="preserve">
+    <value>gain moyen quotidien</value>
+  </data>
+  <data name="Key_CFTemp" xml:space="preserve">
+    <value>CF temp</value>
+  </data>
+  <data name="Key_CrudeProtein" xml:space="preserve">
+    <value>protéine brute</value>
+  </data>
+  <data name="Key_CutYear" xml:space="preserve">
+    <value>année de coupe</value>
+  </data>
+  <data name="Key_DietAdditiveType" xml:space="preserve">
+    <value>type de supplément de ration</value>
+  </data>
+  <data name="Key_EcodistrictId" xml:space="preserve">
+    <value>ID de l'écodistrict</value>
+  </data>
+  <data name="Key_EndWeight" xml:space="preserve">
+    <value>poids final</value>
+  </data>
+  <data name="Key_EnergyRequiredToProduceMilk" xml:space="preserve">
+    <value>énergie nécessaire à la production de lait</value>
+  </data>
+  <data name="Key_EnergyRequiredToProduceWool" xml:space="preserve">
+    <value>énergie nécessaire à la production de laine</value>
+  </data>
+  <data name="Key_Fat" xml:space="preserve">
+    <value>gras</value>
+  </data>
+  <data name="Key_FeedIntake" xml:space="preserve">
+    <value>prise alimentaire</value>
+  </data>
+  <data name="Key_Forage" xml:space="preserve">
+    <value>fourrage</value>
+  </data>
+  <data name="Key_GainCoefficient" xml:space="preserve">
+    <value>coefficient de gain</value>
+  </data>
+  <data name="Key_GainCoefficientA" xml:space="preserve">
+    <value>coefficient de gain A</value>
+  </data>
+  <data name="Key_GainCoefficientB" xml:space="preserve">
+    <value>coefficient de gain B</value>
+  </data>
+  <data name="Key_GroupName" xml:space="preserve">
+    <value>nom du groupe</value>
+  </data>
+  <data name="Key_GroupType" xml:space="preserve">
+    <value>type de groupe</value>
+  </data>
+  <data name="Key_HardinessZone" xml:space="preserve">
+    <value>zone de rusticité</value>
+  </data>
+  <data name="Key_HousingType" xml:space="preserve">
+    <value>type de logement</value>
+  </data>
+  <data name="Key_LiveTreeCount" xml:space="preserve">
+    <value>nombre d'arbres vivants</value>
+  </data>
+  <data name="Key_MaintenanceCoefficient" xml:space="preserve">
+    <value>coefficient d'entretien</value>
+  </data>
+  <data name="Key_ManagementPeriodDays" xml:space="preserve">
+    <value>jours de la période de gestion</value>
+  </data>
+  <data name="Key_ManagementPeriodName" xml:space="preserve">
+    <value>nom de la période de gestion</value>
+  </data>
+  <data name="Key_ManagementPeriodStartDate" xml:space="preserve">
+    <value>date de début de la période de gestion </value>
+  </data>
+  <data name="Key_ME" xml:space="preserve">
+    <value>énergie métabolisée</value>
+  </data>
+  <data name="Key_MethaneConversionFactorAdjusted" xml:space="preserve">
+    <value>facteur de conversion en méthane ajusté</value>
+  </data>
+  <data name="Key_MethaneConversionFactorOfDiet" xml:space="preserve">
+    <value>facteur de conversion en méthane de la ration</value>
+  </data>
+  <data name="Key_MethaneConversionFactorOfManure" xml:space="preserve">
+    <value>facteur de conversion en méthane du fumier</value>
+  </data>
+  <data name="Key_MethaneProducingCapacityOfManure" xml:space="preserve">
+    <value>potentiel de production de méthane du fumier</value>
+  </data>
+  <data name="Key_MilkFatContent" xml:space="preserve">
+    <value>teneur en matières grasses du lait</value>
+  </data>
+  <data name="Key_MilkProduction" xml:space="preserve">
+    <value>production laitière</value>
+  </data>
+  <data name="Key_N2ODirectEmissionFactor" xml:space="preserve">
+    <value>facteur d'émission directe de N2O</value>
+  </data>
+  <data name="Key_NDF" xml:space="preserve">
+    <value>fibre au détergent neutre (FDN)</value>
+  </data>
+  <data name="Key_NitrogenExcretionAdjusted" xml:space="preserve">
+    <value>excrétion d'azote ajustée</value>
+  </data>
+  <data name="Key_NumberOfAnimals" xml:space="preserve">
+    <value>nombre d'animaux</value>
+  </data>
+  <data name="Key_PastureLocation" xml:space="preserve">
+    <value>emplacement du pâturage</value>
+  </data>
+  <data name="Key_PlantedTreeCount" xml:space="preserve">
+    <value>nombre d'arbres plantés</value>
+  </data>
+  <data name="Key_PlantedTreeSpacing" xml:space="preserve">
+    <value>espacement entre les arbres plantés</value>
+  </data>
+  <data name="Key_PlantYear" xml:space="preserve">
+    <value>année de plantation</value>
+  </data>
+  <data name="Key_RowId" xml:space="preserve">
+    <value>ID de la rangée</value>
+  </data>
+  <data name="Key_RowLength" xml:space="preserve">
+    <value>longueur de la rangée</value>
+  </data>
+  <data name="Key_RowName" xml:space="preserve">
+    <value>nom de la rangée</value>
+  </data>
+  <data name="Key_Species" xml:space="preserve">
+    <value>espèces</value>
+  </data>
+  <data name="Key_Starch" xml:space="preserve">
+    <value>amidon</value>
+  </data>
+  <data name="Key_StartWeight" xml:space="preserve">
+    <value>poids de départ</value>
+  </data>
+  <data name="Key_TDN" xml:space="preserve">
+    <value>UNT</value>
+  </data>
+  <data name="Key_VolatileSolidAdjusted" xml:space="preserve">
+    <value>solides volatils ajustés</value>
+  </data>
+  <data name="Key_VolatileSolidsExcretion" xml:space="preserve">
+    <value>excrétion de solides volatils</value>
+  </data>
+  <data name="Key_VolatilizationFraction" xml:space="preserve">
+    <value>fraction de volatilisation</value>
+  </data>
+  <data name="Key_WoolProduction" xml:space="preserve">
+    <value>production de laine</value>
+  </data>
+  <data name="Key_YearlyEntericMethaneRate" xml:space="preserve">
+    <value>taux annuel de méthane entérique</value>
+  </data>
+  <data name="Key_YearlyManureMethaneRate" xml:space="preserve">
+    <value>taux annuel de méthane du fumier</value>
+  </data>
+  <data name="Key_YearlyNitrogenExcretionRate" xml:space="preserve">
+    <value>taux annuel d'excrétion d'azote</value>
+  </data>
+  <data name="Key_YearOfObservation" xml:space="preserve">
+    <value>année d'observation</value>
+  </data>
+  <data name="Key_EmissionFactorLeaching" xml:space="preserve">
+    <value>facteur d'émission due au lessivage</value>
+  </data>
+  <data name="Key_EmissionFactorVolatilization" xml:space="preserve">
+    <value>facteur d'émission due à la volatilisation</value>
+  </data>
+  <data name="Key_FractionLeaching" xml:space="preserve">
+    <value>fraction lessivée</value>
+  </data>
+  <data name="Key_DailyManureMethaneEmissionRate" xml:space="preserve">
+    <value>Taux quotidien d’émission de méthane du fumier</value>
+  </data>
+  <data name="Key_VolatileSolids" xml:space="preserve">
+    <value>Solides volatils</value>
+  </data>
+  <data name="Key_NumberOfYoungAnimals" xml:space="preserve">
+    <value>Nombre de jeunes animaux</value>
+  </data>
+  <data name="Key_FractionOfCarbonInManure" xml:space="preserve">
+    <value>Fraction de carbone dans le fumier</value>
+  </data>
+  <data name="Key_ManureExcretionRate" xml:space="preserve">
+    <value>Taux d’excrétion dans le fumier</value>
+  </data>
+  <data name="Key_ActivityCoefficientOfFeedingSituation" xml:space="preserve">
+    <value>Coefficient d’activité de la situation alimentaire</value>
+  </data>
+  <data name="Key_AshContentOfDiet" xml:space="preserve">
+    <value>Teneur en cendres du régime alimentaire</value>
+  </data>
+  <data name="Key_GroupPairingNumber" xml:space="preserve">
+    <value>Numéro d'appariement au groupe</value>
+  </data>
+  <data name="Key_MilkProteinContentAsPercentage" xml:space="preserve">
+    <value>Milk Protein Content As Percentage</value>
+  </data>
+  <data name="Key_AnimalsAreMilkFedOnly" xml:space="preserve">
+    <value>Les animaux sont nourris au lait seulement</value>
+  </data>
+  <data name="Key_DietaryNetEnergyConcentration" xml:space="preserve">
+    <value>Dietary Net Energy Concentration</value>
+  </data>
+  <data name="Key_MoistureContentOfBeddingMaterial" xml:space="preserve">
+    <value>Teneur en humidité de la matière constituant la litière</value>
+  </data>
+  <data name="Key_TotalCarbonKilogramsDryMatterForBedding" xml:space="preserve">
+    <value>Méthode d’attribution du rendement</value>
+  </data>
+  <data name="Key_TotalNitrogenKilogramsDryMatterForBedding" xml:space="preserve">
+    <value>Qté de carbone total en kg de matière sèche de litière</value>
+  </data>
+  <data name="Key_UserDefinedBeddingRate" xml:space="preserve">
+    <value>Taux relatif à la litière définie par l’utilisateur</value>
+  </data>
+  <data name="Key_FractionOfOrganicNitrogenImmobilized" xml:space="preserve">
+    <value>Fraction d’azote organique immobilisée</value>
+  </data>
+  <data name="Key_FractionOfOrganicNitrogenMineralized" xml:space="preserve">
+    <value>Fraction d’azote organique minéralisée</value>
+  </data>
+  <data name="Key_FractionOfOrganicNitrogenNitrified" xml:space="preserve">
+    <value>Fraction d’azote organique nitrifiée</value>
+  </data>
+  <data name="Key_AmmoniaEmissionFactorForManureStorage" xml:space="preserve">
+    <value>Facteur d’émission d’ammoniac pour le stockage du fumier</value>
+  </data>
+  <data name="Key_ProductionStage" xml:space="preserve">
+    <value>Production Stage</value>
+  </data>
+  <data name="Key_FractionOfNitrogenInManure" xml:space="preserve">
+    <value>Fraction d’azote dans le fumier</value>
+  </data>
+  <data name="Key_DailyTanExcretion" xml:space="preserve">
+    <value>Excrétion quotidienne d'AAT</value>
+  </data>
+  <data name="Key_IndoorBarnTemperature" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Key_DietName" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Key_ComponentType" xml:space="preserve">
+    <value>Type de composante</value>
+  </data>
+  <data name="SettingsSection_AnnualCrops" xml:space="preserve">
+    <value>#cultures annuelles</value>
+  </data>
+  <data name="SettingsSection_CoverCrops" xml:space="preserve">
+    <value>#cultures de couverture</value>
+  </data>
+  <data name="SettingsSection_EvapotranspirationData" xml:space="preserve">
+    <value>#données d'évapotranspiration{0}</value>
+  </data>
+  <data name="SettingsSection_FodderCorn" xml:space="preserve">
+    <value>#maïs fourrager</value>
+  </data>
+  <data name="SettingsSection_SettingsFileHeader" xml:space="preserve">
+    <value>#ID de polygone : {0}</value>
+  </data>
+  <data name="SettingsSection_PerennialCrops" xml:space="preserve">
+    <value>#cultures vivaces</value>
+  </data>
+  <data name="SettingsSection_PrecipitationData" xml:space="preserve">
+    <value>#données de précipitations{0}</value>
+  </data>
+  <data name="SettingsSection_Rangeland" xml:space="preserve">
+    <value>#parcours naturel</value>
+  </data>
+  <data name="SettingsSection_RootCrops" xml:space="preserve">
+    <value>#cultures racines</value>
+  </data>
+  <data name="SettingsSection_SilageCrops" xml:space="preserve">
+    <value>#cultures à ensilage</value>
+  </data>
+  <data name="SettingsSection_SoilData" xml:space="preserve">
+    <value>#données sur le sol</value>
+  </data>
+  <data name="SettingsSection_TemperatureData" xml:space="preserve">
+    <value>#données de température{0}</value>
+  </data>
+  <data name="SettingsSection_ICBMSettingsHeader" xml:space="preserve">
+    <value># MIBC/Climat</value>
+  </data>
 </root>

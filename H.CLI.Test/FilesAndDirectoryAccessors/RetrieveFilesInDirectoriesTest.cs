@@ -1,9 +1,9 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using H.Core.Services.InputFiles;
 using System.IO;
 using System;
 using System.Collections.Generic;
 using System.Text;
-using H.CLI.ComponentKeys;
 using H.CLI.FileAndDirectoryAccessors;
 
 namespace H.CLI.Test.FilesAndDirectoryAccessors

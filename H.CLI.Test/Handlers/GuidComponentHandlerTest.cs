@@ -1,4 +1,5 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using H.Core.Services.InputFiles;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -6,7 +7,6 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using H.CLI.ComponentKeys;
 using H.CLI.FileAndDirectoryAccessors;
 using H.CLI.Handlers;
 using H.CLI.TemporaryComponentStorage;
