@@ -71,7 +71,7 @@ namespace H.Core.Services.InputFiles
 
         /// <summary>
         /// Returns the tables of a farm's inputs. The table and column names are in the language of the current user
-        /// interface culture and the values are metric.
+        /// interface culture and the values are metric. A kind of input the farm has none of has no table.
         /// </summary>
         public List<InputTable> Build(Farm farm)
         {
@@ -81,7 +81,12 @@ namespace H.Core.Services.InputFiles
 
             if (farm.FieldSystemComponents.Any())
             {
-                result.Add(this.BuildFieldsTable(farm));
+                var fields = this.BuildFieldsTable(farm);
+                if (fields.Rows.Any())
+                {
+                    result.Add(fields);
+                }
+
                 result.AddRange(_fieldEntryTablesBuilder.Build(farm));
             }
 
@@ -284,6 +289,12 @@ namespace H.Core.Services.InputFiles
                 foreach (var fieldSystemComponent in farm.FieldSystemComponents)
                 {
                     var viewItem = fieldSystemComponent.GetSingleYearViewItem();
+                    if (viewItem == null)
+                    {
+                        // A field without a crop has no row
+                        continue;
+                    }
+
                     var detailViewItem = _fieldResultsService.MapDetailsScreenViewItemFromComponentScreenViewItem(viewItem, viewItem.Year);
 
                     this.AddFieldRows(table, farm, fieldSystemComponent, new List<CropViewItem>() { detailViewItem });
@@ -406,7 +417,11 @@ namespace H.Core.Services.InputFiles
                 }
             }
 
-            tables.Add(table);
+            // Components without an animal group or a management period have no row
+            if (table.Rows.Any())
+            {
+                tables.Add(table);
+            }
         }
 
         #endregion

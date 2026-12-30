@@ -323,6 +323,26 @@ namespace H.CLI.Test.Handlers
         }
 
         /// <summary>
+        /// An animal component without a group, and a field without a crop, have nothing to list
+        /// </summary>
+        [DataTestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void ExportedInputs_HaveNoTableForComponentsWithoutRows(bool enableCarbonModelling)
+        {
+            this.RunInCulture("en-CA", () =>
+            {
+                var farm = new Farm() { EnableCarbonModelling = enableCarbonModelling };
+                farm.Components.Add(new FieldSystemComponent() { Name = "Field without a crop" });
+                farm.Components.Add(new H.Core.Models.Animals.Beef.CowCalfComponent() { Name = "Herd without a group" });
+
+                var tableNames = new FarmInputTablesBuilder(this.BuildFieldResultsService()).Build(farm).Select(x => x.Name).ToList();
+
+                CollectionAssert.AreEqual(new[] { H.Core.Properties.Resources.InputTableName_FarmSettings }, tableNames);
+            });
+        }
+
+        /// <summary>
         /// Each crop of a field holds every period animals graze the field. A period is listed with the crop of its year,
         /// with the utilization entered on that crop.
         /// </summary>
