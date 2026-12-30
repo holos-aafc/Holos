@@ -7166,6 +7166,1014 @@ namespace H.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Beef.
+        /// </summary>
+        public static string InputTableName_Beef {
+            get {
+                return ResourceManager.GetString("InputTableName_Beef", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dairy.
+        /// </summary>
+        public static string InputTableName_Dairy {
+            get {
+                return ResourceManager.GetString("InputTableName_Dairy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Farm settings.
+        /// </summary>
+        public static string InputTableName_FarmSettings {
+            get {
+                return ResourceManager.GetString("InputTableName_FarmSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fields.
+        /// </summary>
+        public static string InputTableName_Fields {
+            get {
+                return ResourceManager.GetString("InputTableName_Fields", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Other Livestock.
+        /// </summary>
+        public static string InputTableName_OtherLivestock {
+            get {
+                return ResourceManager.GetString("InputTableName_OtherLivestock", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Poultry.
+        /// </summary>
+        public static string InputTableName_Poultry {
+            get {
+                return ResourceManager.GetString("InputTableName_Poultry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sheep.
+        /// </summary>
+        public static string InputTableName_Sheep {
+            get {
+                return ResourceManager.GetString("InputTableName_Sheep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Swine.
+        /// </summary>
+        public static string InputTableName_Swine {
+            get {
+                return ResourceManager.GetString("InputTableName_Swine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Section.
+        /// </summary>
+        public static string InputColumn_Section {
+            get {
+                return ResourceManager.GetString("InputColumn_Section", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Setting.
+        /// </summary>
+        public static string InputColumn_Setting {
+            get {
+                return ResourceManager.GetString("InputColumn_Setting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Value.
+        /// </summary>
+        public static string InputColumn_Value {
+            get {
+                return ResourceManager.GetString("InputColumn_Value", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fertilizer applications.
+        /// </summary>
+        public static string InputTableName_FertilizerApplications {
+            get {
+                return ResourceManager.GetString("InputTableName_FertilizerApplications", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Manure applications.
+        /// </summary>
+        public static string InputTableName_ManureApplications {
+            get {
+                return ResourceManager.GetString("InputTableName_ManureApplications", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Grazing periods.
+        /// </summary>
+        public static string InputTableName_GrazingPeriods {
+            get {
+                return ResourceManager.GetString("InputTableName_GrazingPeriods", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hay harvests.
+        /// </summary>
+        public static string InputTableName_HayHarvests {
+            get {
+                return ResourceManager.GetString("InputTableName_HayHarvests", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hay imports.
+        /// </summary>
+        public static string InputTableName_HayImports {
+            get {
+                return ResourceManager.GetString("InputTableName_HayImports", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Field.
+        /// </summary>
+        public static string InputColumn_Field {
+            get {
+                return ResourceManager.GetString("InputColumn_Field", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Year.
+        /// </summary>
+        public static string InputColumn_Year {
+            get {
+                return ResourceManager.GetString("InputColumn_Year", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Crop.
+        /// </summary>
+        public static string InputColumn_Crop {
+            get {
+                return ResourceManager.GetString("InputColumn_Crop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Date.
+        /// </summary>
+        public static string InputColumn_Date {
+            get {
+                return ResourceManager.GetString("InputColumn_Date", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Repeats In Every Year.
+        /// </summary>
+        public static string InputColumn_RepeatsInEveryYear {
+            get {
+                return ResourceManager.GetString("InputColumn_RepeatsInEveryYear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Moisture Content (%).
+        /// </summary>
+        public static string InputColumn_MoistureContent {
+            get {
+                return ResourceManager.GetString("InputColumn_MoistureContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Number Of Bales.
+        /// </summary>
+        public static string InputColumn_NumberOfBales {
+            get {
+                return ResourceManager.GetString("InputColumn_NumberOfBales", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bale Weight (kg).
+        /// </summary>
+        public static string InputColumn_BaleWeight {
+            get {
+                return ResourceManager.GetString("InputColumn_BaleWeight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fertilizer Blend.
+        /// </summary>
+        public static string InputColumn_FertilizerBlend {
+            get {
+                return ResourceManager.GetString("InputColumn_FertilizerBlend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Application Method.
+        /// </summary>
+        public static string InputColumn_ApplicationMethod {
+            get {
+                return ResourceManager.GetString("InputColumn_ApplicationMethod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Amount Of Blended Product Applied (kg/ha).
+        /// </summary>
+        public static string InputColumn_AmountOfBlendedProductApplied {
+            get {
+                return ResourceManager.GetString("InputColumn_AmountOfBlendedProductApplied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nitrogen In Blend (%).
+        /// </summary>
+        public static string InputColumn_NitrogenInBlend {
+            get {
+                return ResourceManager.GetString("InputColumn_NitrogenInBlend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Phosphorus In Blend (%).
+        /// </summary>
+        public static string InputColumn_PhosphorusInBlend {
+            get {
+                return ResourceManager.GetString("InputColumn_PhosphorusInBlend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Potassium In Blend (%).
+        /// </summary>
+        public static string InputColumn_PotassiumInBlend {
+            get {
+                return ResourceManager.GetString("InputColumn_PotassiumInBlend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sulphur In Blend (%).
+        /// </summary>
+        public static string InputColumn_SulphurInBlend {
+            get {
+                return ResourceManager.GetString("InputColumn_SulphurInBlend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nitrogen Applied (kg N/ha).
+        /// </summary>
+        public static string InputColumn_NitrogenApplied {
+            get {
+                return ResourceManager.GetString("InputColumn_NitrogenApplied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Phosphorus Applied (kg P/ha).
+        /// </summary>
+        public static string InputColumn_PhosphorusApplied {
+            get {
+                return ResourceManager.GetString("InputColumn_PhosphorusApplied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Potassium Applied (kg K/ha).
+        /// </summary>
+        public static string InputColumn_PotassiumApplied {
+            get {
+                return ResourceManager.GetString("InputColumn_PotassiumApplied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sulphur Applied (kg S/ha).
+        /// </summary>
+        public static string InputColumn_SulphurApplied {
+            get {
+                return ResourceManager.GetString("InputColumn_SulphurApplied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fertilizer Efficiency (%).
+        /// </summary>
+        public static string InputColumn_FertilizerEfficiency {
+            get {
+                return ResourceManager.GetString("InputColumn_FertilizerEfficiency", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Source Of Manure.
+        /// </summary>
+        public static string InputColumn_SourceOfManure {
+            get {
+                return ResourceManager.GetString("InputColumn_SourceOfManure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Animal Type.
+        /// </summary>
+        public static string InputColumn_AnimalType {
+            get {
+                return ResourceManager.GetString("InputColumn_AnimalType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Manure Handling System.
+        /// </summary>
+        public static string InputColumn_ManureHandlingSystem {
+            get {
+                return ResourceManager.GetString("InputColumn_ManureHandlingSystem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Amount Of Manure Applied (kg/ha).
+        /// </summary>
+        public static string InputColumn_AmountOfManureApplied {
+            get {
+                return ResourceManager.GetString("InputColumn_AmountOfManureApplied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fraction Of Nitrogen In Manure Applied.
+        /// </summary>
+        public static string InputColumn_NitrogenFractionOfManure {
+            get {
+                return ResourceManager.GetString("InputColumn_NitrogenFractionOfManure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Animal Component.
+        /// </summary>
+        public static string InputColumn_AnimalComponent {
+            get {
+                return ResourceManager.GetString("InputColumn_AnimalComponent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Animal Group.
+        /// </summary>
+        public static string InputColumn_AnimalGroup {
+            get {
+                return ResourceManager.GetString("InputColumn_AnimalGroup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Management Period.
+        /// </summary>
+        public static string InputColumn_ManagementPeriod {
+            get {
+                return ResourceManager.GetString("InputColumn_ManagementPeriod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start Date.
+        /// </summary>
+        public static string InputColumn_StartDate {
+            get {
+                return ResourceManager.GetString("InputColumn_StartDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to End Date.
+        /// </summary>
+        public static string InputColumn_EndDate {
+            get {
+                return ResourceManager.GetString("InputColumn_EndDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Utilization (%).
+        /// </summary>
+        public static string InputColumn_Utilization {
+            get {
+                return ResourceManager.GetString("InputColumn_Utilization", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Forage Growth Stage.
+        /// </summary>
+        public static string InputColumn_ForageGrowthStage {
+            get {
+                return ResourceManager.GetString("InputColumn_ForageGrowthStage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Harvest Loss (%).
+        /// </summary>
+        public static string InputColumn_HarvestLoss {
+            get {
+                return ResourceManager.GetString("InputColumn_HarvestLoss", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Total Harvested (kg).
+        /// </summary>
+        public static string InputColumn_TotalHarvested {
+            get {
+                return ResourceManager.GetString("InputColumn_TotalHarvested", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Source Of Bales.
+        /// </summary>
+        public static string InputColumn_SourceOfBales {
+            get {
+                return ResourceManager.GetString("InputColumn_SourceOfBales", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Source Field.
+        /// </summary>
+        public static string InputColumn_SourceField {
+            get {
+                return ResourceManager.GetString("InputColumn_SourceField", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Is Cover Crop.
+        /// </summary>
+        public static string InputColumn_IsCoverCrop {
+            get {
+                return ResourceManager.GetString("InputColumn_IsCoverCrop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fallow Type.
+        /// </summary>
+        public static string InputColumn_FallowType {
+            get {
+                return ResourceManager.GetString("InputColumn_FallowType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Soil Test Nitrogen.
+        /// </summary>
+        public static string InputColumn_SoilTestNitrogen {
+            get {
+                return ResourceManager.GetString("InputColumn_SoilTestNitrogen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fertilizer Additive.
+        /// </summary>
+        public static string InputColumn_FertilizerAdditive {
+            get {
+                return ResourceManager.GetString("InputColumn_FertilizerAdditive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom Reduction Factor.
+        /// </summary>
+        public static string InputColumn_CustomReductionFactor {
+            get {
+                return ResourceManager.GetString("InputColumn_CustomReductionFactor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Override Residue Returned To Soil Defaults.
+        /// </summary>
+        public static string InputColumn_OverrideResidueDefaults {
+            get {
+                return ResourceManager.GetString("InputColumn_OverrideResidueDefaults", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Yield Is Not Recalculated.
+        /// </summary>
+        public static string InputColumn_YieldIsNotRecalculated {
+            get {
+                return ResourceManager.GetString("InputColumn_YieldIsNotRecalculated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Plant Carbon In Agricultural Product Is Not Recalculated.
+        /// </summary>
+        public static string InputColumn_PlantCarbonIsNotRecalculated {
+            get {
+                return ResourceManager.GetString("InputColumn_PlantCarbonIsNotRecalculated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Percentage Returned To Soil Is Not Recalculated.
+        /// </summary>
+        public static string InputColumn_PercentageReturnedIsNotRecalculated {
+            get {
+                return ResourceManager.GetString("InputColumn_PercentageReturnedIsNotRecalculated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maximum Carbon Produced.
+        /// </summary>
+        public static string InputColumn_MaximumCarbonProduced {
+            get {
+                return ResourceManager.GetString("InputColumn_MaximumCarbonProduced", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rate Constant.
+        /// </summary>
+        public static string InputColumn_RateConstant {
+            get {
+                return ResourceManager.GetString("InputColumn_RateConstant", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Field Start Year.
+        /// </summary>
+        public static string InputColumn_FieldStartYear {
+            get {
+                return ResourceManager.GetString("InputColumn_FieldStartYear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Field End Year.
+        /// </summary>
+        public static string InputColumn_FieldEndYear {
+            get {
+                return ResourceManager.GetString("InputColumn_FieldEndYear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Crop Order Starts At Start Year.
+        /// </summary>
+        public static string InputColumn_CropOrderStartsAtStartYear {
+            get {
+                return ResourceManager.GetString("InputColumn_CropOrderStartsAtStartYear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pasture Location Name.
+        /// </summary>
+        public static string InputColumn_PastureLocationName {
+            get {
+                return ResourceManager.GetString("InputColumn_PastureLocationName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Diet.
+        /// </summary>
+        public static string InputColumn_Diet {
+            get {
+                return ResourceManager.GetString("InputColumn_Diet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bedding Type.
+        /// </summary>
+        public static string InputColumn_BeddingType {
+            get {
+                return ResourceManager.GetString("InputColumn_BeddingType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Grazing System.
+        /// </summary>
+        public static string InputColumn_GrazingSystem {
+            get {
+                return ResourceManager.GetString("InputColumn_GrazingSystem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use Custom Methane Conversion Factor.
+        /// </summary>
+        public static string InputColumn_UseCustomMethaneConversionFactor {
+            get {
+                return ResourceManager.GetString("InputColumn_UseCustomMethaneConversionFactor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use Custom Volatilization Fraction.
+        /// </summary>
+        public static string InputColumn_UseCustomVolatilizationFraction {
+            get {
+                return ResourceManager.GetString("InputColumn_UseCustomVolatilizationFraction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fraction Of Nitrogen In Manure.
+        /// </summary>
+        public static string InputColumn_FractionOfNitrogenInManure {
+            get {
+                return ResourceManager.GetString("InputColumn_FractionOfNitrogenInManure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fraction Of Carbon In Manure.
+        /// </summary>
+        public static string InputColumn_FractionOfCarbonInManure {
+            get {
+                return ResourceManager.GetString("InputColumn_FractionOfCarbonInManure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fraction Of Phosphorus In Manure.
+        /// </summary>
+        public static string InputColumn_FractionOfPhosphorusInManure {
+            get {
+                return ResourceManager.GetString("InputColumn_FractionOfPhosphorusInManure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Daily Gain.
+        /// </summary>
+        public static string InputColumn_DailyGain {
+            get {
+                return ResourceManager.GetString("InputColumn_DailyGain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bedding Rate.
+        /// </summary>
+        public static string InputColumn_BeddingRate {
+            get {
+                return ResourceManager.GetString("InputColumn_BeddingRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fertility Rate.
+        /// </summary>
+        public static string InputColumn_FertilityRate {
+            get {
+                return ResourceManager.GetString("InputColumn_FertilityRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Litter Size.
+        /// </summary>
+        public static string InputColumn_LitterSize {
+            get {
+                return ResourceManager.GetString("InputColumn_LitterSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Weight Of Piglets At Birth.
+        /// </summary>
+        public static string InputColumn_WeightOfPigletsAtBirth {
+            get {
+                return ResourceManager.GetString("InputColumn_WeightOfPigletsAtBirth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Weight Of Weaned Piglets.
+        /// </summary>
+        public static string InputColumn_WeightOfWeanedPiglets {
+            get {
+                return ResourceManager.GetString("InputColumn_WeightOfWeanedPiglets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Birth Weight.
+        /// </summary>
+        public static string InputColumn_BirthWeight {
+            get {
+                return ResourceManager.GetString("InputColumn_BirthWeight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Weight At Weaning.
+        /// </summary>
+        public static string InputColumn_WeightAtWeaning {
+            get {
+                return ResourceManager.GetString("InputColumn_WeightAtWeaning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use Custom Milk Production.
+        /// </summary>
+        public static string InputColumn_UseCustomMilkProduction {
+            get {
+                return ResourceManager.GetString("InputColumn_UseCustomMilkProduction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Milk Production.
+        /// </summary>
+        public static string InputColumn_MilkProduction {
+            get {
+                return ResourceManager.GetString("InputColumn_MilkProduction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Farm.
+        /// </summary>
+        public static string InputSection_Farm {
+            get {
+                return ResourceManager.GetString("InputSection_Farm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Defaults.
+        /// </summary>
+        public static string InputSection_Defaults {
+            get {
+                return ResourceManager.GetString("InputSection_Defaults", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Carbon and nitrogen modelling.
+        /// </summary>
+        public static string InputSection_CarbonAndNitrogenModelling {
+            get {
+                return ResourceManager.GetString("InputSection_CarbonAndNitrogenModelling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to User settings.
+        /// </summary>
+        public static string InputSection_UserSettings {
+            get {
+                return ResourceManager.GetString("InputSection_UserSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Barn temperatures.
+        /// </summary>
+        public static string InputSection_BarnTemperatures {
+            get {
+                return ResourceManager.GetString("InputSection_BarnTemperatures", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Soil N2O breakdown.
+        /// </summary>
+        public static string InputSection_SoilN2OBreakdown {
+            get {
+                return ResourceManager.GetString("InputSection_SoilN2OBreakdown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Farm Name.
+        /// </summary>
+        public static string InputSetting_FarmName {
+            get {
+                return ResourceManager.GetString("InputSetting_FarmName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Comments.
+        /// </summary>
+        public static string InputSetting_Comments {
+            get {
+                return ResourceManager.GetString("InputSetting_Comments", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Units Of Measurement.
+        /// </summary>
+        public static string InputSetting_UnitsOfMeasurement {
+            get {
+                return ResourceManager.GetString("InputSetting_UnitsOfMeasurement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Carbon Modelling Equilibrium Year.
+        /// </summary>
+        public static string InputSetting_CarbonModellingEquilibriumYear {
+            get {
+                return ResourceManager.GetString("InputSetting_CarbonModellingEquilibriumYear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Equilibrium Year Yield Calculation Strategy.
+        /// </summary>
+        public static string InputSetting_EquilibriumCalculationStrategy {
+            get {
+                return ResourceManager.GetString("InputSetting_EquilibriumCalculationStrategy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Number Of Years For CAR Yield Average.
+        /// </summary>
+        public static string InputSetting_NumberOfYearsForCarRegionAverage {
+            get {
+                return ResourceManager.GetString("InputSetting_NumberOfYearsForCarRegionAverage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use Custom Run-In Period Tillage.
+        /// </summary>
+        public static string InputSetting_UseCustomRunInTillage {
+            get {
+                return ResourceManager.GetString("InputSetting_UseCustomRunInTillage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Run-In Period Tillage.
+        /// </summary>
+        public static string InputSetting_RunInPeriodTillage {
+            get {
+                return ResourceManager.GetString("InputSetting_RunInPeriodTillage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Run-In Period Yields.
+        /// </summary>
+        public static string InputSetting_RunInPeriodYields {
+            get {
+                return ResourceManager.GetString("InputSetting_RunInPeriodYields", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Perennial Establishment Growth (%).
+        /// </summary>
+        public static string InputSetting_PerennialEstablishmentGrowth {
+            get {
+                return ResourceManager.GetString("InputSetting_PerennialEstablishmentGrowth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Emergence Day (Perennials).
+        /// </summary>
+        public static string InputSetting_EmergenceDayPerennials {
+            get {
+                return ResourceManager.GetString("InputSetting_EmergenceDayPerennials", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ripening Day (Perennials).
+        /// </summary>
+        public static string InputSetting_RipeningDayPerennials {
+            get {
+                return ResourceManager.GetString("InputSetting_RipeningDayPerennials", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Variance (Perennials).
+        /// </summary>
+        public static string InputSetting_VariancePerennials {
+            get {
+                return ResourceManager.GetString("InputSetting_VariancePerennials", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Climate Normal Calculation Time Frame.
+        /// </summary>
+        public static string InputSetting_ClimateNormalTimeFrame {
+            get {
+                return ResourceManager.GetString("InputSetting_ClimateNormalTimeFrame", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Supplemental Feeding Loss (%).
+        /// </summary>
+        public static string InputSetting_SupplementalFeedingLoss {
+            get {
+                return ResourceManager.GetString("InputSetting_SupplementalFeedingLoss", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use Custom N2O Emission Factor.
+        /// </summary>
+        public static string InputSetting_UseCustomN2OEmissionFactor {
+            get {
+                return ResourceManager.GetString("InputSetting_UseCustomN2OEmissionFactor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom N2O Emission Factor.
+        /// </summary>
+        public static string InputSetting_CustomN2OEmissionFactor {
+            get {
+                return ResourceManager.GetString("InputSetting_CustomN2OEmissionFactor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Irrigation Pump Type.
+        /// </summary>
+        public static string InputSetting_PumpType {
+            get {
+                return ResourceManager.GetString("InputSetting_PumpType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use Custom Grazing Utilization Rate.
+        /// </summary>
+        public static string InputSetting_UseCustomGrazingUtilizationRate {
+            get {
+                return ResourceManager.GetString("InputSetting_UseCustomGrazingUtilizationRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom Grazing Utilization Rate (%).
+        /// </summary>
+        public static string InputSetting_CustomGrazingUtilizationRate {
+            get {
+                return ResourceManager.GetString("InputSetting_CustomGrazingUtilizationRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Soil Cation Exchange Capacity.
+        /// </summary>
+        public static string InputSetting_SoilCationExchangeCapacity {
+            get {
+                return ResourceManager.GetString("InputSetting_SoilCationExchangeCapacity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Intensive tillage to no tillage.
         /// </summary>
         public static string IntenseToNone {

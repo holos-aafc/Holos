@@ -7313,4 +7313,340 @@ Veuillez noter que les émissions liées au dépôt ou à l’application de fum
   <data name="SettingsSection_ICBMSettingsHeader" xml:space="preserve">
     <value># MIBC/Climat</value>
   </data>
+  <data name="InputTableName_Beef" xml:space="preserve">
+    <value>bœuf</value>
+  </data>
+  <data name="InputTableName_Dairy" xml:space="preserve">
+    <value>bovins laitiers</value>
+  </data>
+  <data name="InputTableName_FarmSettings" xml:space="preserve">
+    <value>paramètres de la ferme</value>
+  </data>
+  <data name="InputTableName_Fields" xml:space="preserve">
+    <value>champs</value>
+  </data>
+  <data name="InputTableName_OtherLivestock" xml:space="preserve">
+    <value>autre bétail</value>
+  </data>
+  <data name="InputTableName_Poultry" xml:space="preserve">
+    <value>volaille</value>
+  </data>
+  <data name="InputTableName_Sheep" xml:space="preserve">
+    <value>mouton</value>
+  </data>
+  <data name="InputTableName_Swine" xml:space="preserve">
+    <value>porc</value>
+  </data>
+  <data name="InputColumn_Section" xml:space="preserve">
+    <value>section</value>
+  </data>
+  <data name="InputColumn_Setting" xml:space="preserve">
+    <value>paramètre</value>
+  </data>
+  <data name="InputColumn_Value" xml:space="preserve">
+    <value>valeur</value>
+  </data>
+  <data name="InputTableName_FertilizerApplications" xml:space="preserve">
+    <value>applications d'engrais</value>
+  </data>
+  <data name="InputTableName_ManureApplications" xml:space="preserve">
+    <value>épandages de fumier</value>
+  </data>
+  <data name="InputTableName_GrazingPeriods" xml:space="preserve">
+    <value>périodes de pâturage</value>
+  </data>
+  <data name="InputTableName_HayHarvests" xml:space="preserve">
+    <value>récoltes de foin</value>
+  </data>
+  <data name="InputTableName_HayImports" xml:space="preserve">
+    <value>importations de foin</value>
+  </data>
+  <data name="InputColumn_Field" xml:space="preserve">
+    <value>champ</value>
+  </data>
+  <data name="InputColumn_Year" xml:space="preserve">
+    <value>année</value>
+  </data>
+  <data name="InputColumn_Crop" xml:space="preserve">
+    <value>culture</value>
+  </data>
+  <data name="InputColumn_Date" xml:space="preserve">
+    <value>date</value>
+  </data>
+  <data name="InputColumn_RepeatsInEveryYear" xml:space="preserve">
+    <value>se répète chaque année</value>
+  </data>
+  <data name="InputColumn_MoistureContent" xml:space="preserve">
+    <value>teneur en eau (%)</value>
+  </data>
+  <data name="InputColumn_NumberOfBales" xml:space="preserve">
+    <value>nombre de balles</value>
+  </data>
+  <data name="InputColumn_BaleWeight" xml:space="preserve">
+    <value>poids d'une balle (kg)</value>
+  </data>
+  <data name="InputColumn_FertilizerBlend" xml:space="preserve">
+    <value>mélange d'engrais</value>
+  </data>
+  <data name="InputColumn_ApplicationMethod" xml:space="preserve">
+    <value>méthode d'épandage</value>
+  </data>
+  <data name="InputColumn_AmountOfBlendedProductApplied" xml:space="preserve">
+    <value>quantité de produit mélangé appliquée (kg/ha)</value>
+  </data>
+  <data name="InputColumn_NitrogenInBlend" xml:space="preserve">
+    <value>azote dans le mélange (%)</value>
+  </data>
+  <data name="InputColumn_PhosphorusInBlend" xml:space="preserve">
+    <value>phosphore dans le mélange (%)</value>
+  </data>
+  <data name="InputColumn_PotassiumInBlend" xml:space="preserve">
+    <value>potassium dans le mélange (%)</value>
+  </data>
+  <data name="InputColumn_SulphurInBlend" xml:space="preserve">
+    <value>soufre dans le mélange (%)</value>
+  </data>
+  <data name="InputColumn_NitrogenApplied" xml:space="preserve">
+    <value>azote appliqué (kg N/ha)</value>
+  </data>
+  <data name="InputColumn_PhosphorusApplied" xml:space="preserve">
+    <value>phosphore appliqué (kg P/ha)</value>
+  </data>
+  <data name="InputColumn_PotassiumApplied" xml:space="preserve">
+    <value>potassium appliqué (kg K/ha)</value>
+  </data>
+  <data name="InputColumn_SulphurApplied" xml:space="preserve">
+    <value>soufre appliqué (kg S/ha)</value>
+  </data>
+  <data name="InputColumn_FertilizerEfficiency" xml:space="preserve">
+    <value>efficacité de l'engrais (%)</value>
+  </data>
+  <data name="InputColumn_SourceOfManure" xml:space="preserve">
+    <value>source de fumier</value>
+  </data>
+  <data name="InputColumn_AnimalType" xml:space="preserve">
+    <value>type d'animal</value>
+  </data>
+  <data name="InputColumn_ManureHandlingSystem" xml:space="preserve">
+    <value>système de manutention du fumier</value>
+  </data>
+  <data name="InputColumn_AmountOfManureApplied" xml:space="preserve">
+    <value>quantité de fumier appliquée (kg/ha)</value>
+  </data>
+  <data name="InputColumn_NitrogenFractionOfManure" xml:space="preserve">
+    <value>fraction d'azote du fumier appliqué</value>
+  </data>
+  <data name="InputColumn_AnimalComponent" xml:space="preserve">
+    <value>composante animale</value>
+  </data>
+  <data name="InputColumn_AnimalGroup" xml:space="preserve">
+    <value>groupe d'animaux</value>
+  </data>
+  <data name="InputColumn_ManagementPeriod" xml:space="preserve">
+    <value>période de gestion</value>
+  </data>
+  <data name="InputColumn_StartDate" xml:space="preserve">
+    <value>date de début</value>
+  </data>
+  <data name="InputColumn_EndDate" xml:space="preserve">
+    <value>date de fin</value>
+  </data>
+  <data name="InputColumn_Utilization" xml:space="preserve">
+    <value>utilisation (%)</value>
+  </data>
+  <data name="InputColumn_ForageGrowthStage" xml:space="preserve">
+    <value>étape de croissance du fourrage</value>
+  </data>
+  <data name="InputColumn_HarvestLoss" xml:space="preserve">
+    <value>perte à la récolte (%)</value>
+  </data>
+  <data name="InputColumn_TotalHarvested" xml:space="preserve">
+    <value>total récolté (kg)</value>
+  </data>
+  <data name="InputColumn_SourceOfBales" xml:space="preserve">
+    <value>source des balles</value>
+  </data>
+  <data name="InputColumn_SourceField" xml:space="preserve">
+    <value>champ d'origine</value>
+  </data>
+  <data name="InputColumn_IsCoverCrop" xml:space="preserve">
+    <value>est une culture de couverture</value>
+  </data>
+  <data name="InputColumn_FallowType" xml:space="preserve">
+    <value>type de jachère</value>
+  </data>
+  <data name="InputColumn_SoilTestNitrogen" xml:space="preserve">
+    <value>azote selon l'analyse du sol</value>
+  </data>
+  <data name="InputColumn_FertilizerAdditive" xml:space="preserve">
+    <value>additif d'engrais</value>
+  </data>
+  <data name="InputColumn_CustomReductionFactor" xml:space="preserve">
+    <value>facteur de réduction personnalisé</value>
+  </data>
+  <data name="InputColumn_OverrideResidueDefaults" xml:space="preserve">
+    <value>remplacer les valeurs par défaut des résidus retournés au sol</value>
+  </data>
+  <data name="InputColumn_YieldIsNotRecalculated" xml:space="preserve">
+    <value>le rendement n'est pas recalculé</value>
+  </data>
+  <data name="InputColumn_PlantCarbonIsNotRecalculated" xml:space="preserve">
+    <value>le carbone végétal dans le produit agricole n'est pas recalculé</value>
+  </data>
+  <data name="InputColumn_PercentageReturnedIsNotRecalculated" xml:space="preserve">
+    <value>le pourcentage retourné au sol n'est pas recalculé</value>
+  </data>
+  <data name="InputColumn_MaximumCarbonProduced" xml:space="preserve">
+    <value>maximum de carbone produit</value>
+  </data>
+  <data name="InputColumn_RateConstant" xml:space="preserve">
+    <value>taux constant</value>
+  </data>
+  <data name="InputColumn_FieldStartYear" xml:space="preserve">
+    <value>année de début du champ</value>
+  </data>
+  <data name="InputColumn_FieldEndYear" xml:space="preserve">
+    <value>année finale du champ</value>
+  </data>
+  <data name="InputColumn_CropOrderStartsAtStartYear" xml:space="preserve">
+    <value>l'ordre des cultures commence à l'année de début</value>
+  </data>
+  <data name="InputColumn_PastureLocationName" xml:space="preserve">
+    <value>nom de l'emplacement du pâturage</value>
+  </data>
+  <data name="InputColumn_Diet" xml:space="preserve">
+    <value>ration</value>
+  </data>
+  <data name="InputColumn_BeddingType" xml:space="preserve">
+    <value>type de litière</value>
+  </data>
+  <data name="InputColumn_GrazingSystem" xml:space="preserve">
+    <value>système de pâturage</value>
+  </data>
+  <data name="InputColumn_UseCustomMethaneConversionFactor" xml:space="preserve">
+    <value>utiliser un facteur de conversion du méthane personnalisé</value>
+  </data>
+  <data name="InputColumn_UseCustomVolatilizationFraction" xml:space="preserve">
+    <value>utiliser une fraction de volatilisation personnalisée</value>
+  </data>
+  <data name="InputColumn_FractionOfNitrogenInManure" xml:space="preserve">
+    <value>fraction d'azote du fumier</value>
+  </data>
+  <data name="InputColumn_FractionOfCarbonInManure" xml:space="preserve">
+    <value>fraction de carbone dans le fumier</value>
+  </data>
+  <data name="InputColumn_FractionOfPhosphorusInManure" xml:space="preserve">
+    <value>fraction de phosphore dans le fumier</value>
+  </data>
+  <data name="InputColumn_DailyGain" xml:space="preserve">
+    <value>gain quotidien</value>
+  </data>
+  <data name="InputColumn_BeddingRate" xml:space="preserve">
+    <value>taux d'épandage de la litière</value>
+  </data>
+  <data name="InputColumn_FertilityRate" xml:space="preserve">
+    <value>taux de fécondité</value>
+  </data>
+  <data name="InputColumn_LitterSize" xml:space="preserve">
+    <value>taille de la portée</value>
+  </data>
+  <data name="InputColumn_WeightOfPigletsAtBirth" xml:space="preserve">
+    <value>poids des porcelets à la naissance</value>
+  </data>
+  <data name="InputColumn_WeightOfWeanedPiglets" xml:space="preserve">
+    <value>poids des porcelets sevrés</value>
+  </data>
+  <data name="InputColumn_BirthWeight" xml:space="preserve">
+    <value>poids à la naissance</value>
+  </data>
+  <data name="InputColumn_WeightAtWeaning" xml:space="preserve">
+    <value>poids au sevrage</value>
+  </data>
+  <data name="InputColumn_UseCustomMilkProduction" xml:space="preserve">
+    <value>utiliser une production laitière personnalisée</value>
+  </data>
+  <data name="InputColumn_MilkProduction" xml:space="preserve">
+    <value>production laitière</value>
+  </data>
+  <data name="InputSection_Farm" xml:space="preserve">
+    <value>ferme</value>
+  </data>
+  <data name="InputSection_Defaults" xml:space="preserve">
+    <value>valeurs par défaut</value>
+  </data>
+  <data name="InputSection_CarbonAndNitrogenModelling" xml:space="preserve">
+    <value>modélisation du carbone et de l'azote</value>
+  </data>
+  <data name="InputSection_UserSettings" xml:space="preserve">
+    <value>paramètres de l'utilisateur</value>
+  </data>
+  <data name="InputSection_BarnTemperatures" xml:space="preserve">
+    <value>températures de l'étable</value>
+  </data>
+  <data name="InputSection_SoilN2OBreakdown" xml:space="preserve">
+    <value>décomposition du N2O du sol</value>
+  </data>
+  <data name="InputSetting_FarmName" xml:space="preserve">
+    <value>nom de la ferme</value>
+  </data>
+  <data name="InputSetting_Comments" xml:space="preserve">
+    <value>commentaires</value>
+  </data>
+  <data name="InputSetting_UnitsOfMeasurement" xml:space="preserve">
+    <value>unités de mesure</value>
+  </data>
+  <data name="InputSetting_CarbonModellingEquilibriumYear" xml:space="preserve">
+    <value>année d'équilibre de la modélisation de carbone</value>
+  </data>
+  <data name="InputSetting_EquilibriumCalculationStrategy" xml:space="preserve">
+    <value>stratégie de calcul du rendement annuel à l'équilibre</value>
+  </data>
+  <data name="InputSetting_NumberOfYearsForCarRegionAverage" xml:space="preserve">
+    <value>nombre d'années du rendement moyen par RAR</value>
+  </data>
+  <data name="InputSetting_UseCustomRunInTillage" xml:space="preserve">
+    <value>utiliser le travail du sol personnalisé pour la période de rodage</value>
+  </data>
+  <data name="InputSetting_RunInPeriodTillage" xml:space="preserve">
+    <value>travail du sol pour la période de rodage</value>
+  </data>
+  <data name="InputSetting_RunInPeriodYields" xml:space="preserve">
+    <value>rendements de la période de rodage</value>
+  </data>
+  <data name="InputSetting_PerennialEstablishmentGrowth" xml:space="preserve">
+    <value>croissance à l'établissement des vivaces (%)</value>
+  </data>
+  <data name="InputSetting_EmergenceDayPerennials" xml:space="preserve">
+    <value>jour de levée (cultures vivaces)</value>
+  </data>
+  <data name="InputSetting_RipeningDayPerennials" xml:space="preserve">
+    <value>jour de maturation (vivaces)</value>
+  </data>
+  <data name="InputSetting_VariancePerennials" xml:space="preserve">
+    <value>variance (vivaces)</value>
+  </data>
+  <data name="InputSetting_ClimateNormalTimeFrame" xml:space="preserve">
+    <value>période de référence du calcul de normales climatiques</value>
+  </data>
+  <data name="InputSetting_SupplementalFeedingLoss" xml:space="preserve">
+    <value>perte d'alimentation supplémentaire (%)</value>
+  </data>
+  <data name="InputSetting_UseCustomN2OEmissionFactor" xml:space="preserve">
+    <value>utiliser un facteur d'émission de N2O personnalisé</value>
+  </data>
+  <data name="InputSetting_CustomN2OEmissionFactor" xml:space="preserve">
+    <value>facteur d'émission de N2O personnalisé</value>
+  </data>
+  <data name="InputSetting_PumpType" xml:space="preserve">
+    <value>type de pompe d'irrigation</value>
+  </data>
+  <data name="InputSetting_UseCustomGrazingUtilizationRate" xml:space="preserve">
+    <value>utiliser un taux d'utilisation du pâturage personnalisé</value>
+  </data>
+  <data name="InputSetting_CustomGrazingUtilizationRate" xml:space="preserve">
+    <value>taux d'utilisation du pâturage personnalisé (%)</value>
+  </data>
+  <data name="InputSetting_SoilCationExchangeCapacity" xml:space="preserve">
+    <value>capacité d'échange de cations dans le sol</value>
+  </data>
 </root>

@@ -493,6 +493,25 @@ data for multiple farms results in multiple .csv files.
 <br>
 When exporting the climate data for multiple farms, step 4 in the process outlined above will repeat for the amount of farms you have chosen to export climate data for.
 
+#### Exporting Farm Inputs
+
+You can export the inputs of the farm you have open to an Excel workbook, so that they can be read without opening each component.
+
+1. Click "**File**", then "**Export Farm Inputs**".
+2. Choose where to save the workbook, give it a name and click "**Save**".
+3. Holos writes the workbook and shows where it is.
+
+The workbook has one worksheet for each kind of input. A worksheet is written only when the farm has something to put in it.
+
+- **Farm settings** – the farm's name, location, soil, climate normals, barn temperatures and defaults, including the choices made in the user settings.
+- **Fields** – every field, with one row for each year of the field's history. A cover crop has a row of its own.
+- **Fertilizer applications**, **Manure applications**, **Grazing periods**, **Hay harvests** and **Hay imports** – one row for each entry made on a field, with the field, year and crop it belongs to.
+- One worksheet for each type of animal on the farm (**Beef**, **Dairy**, **Swine**, **Sheep**, **Poultry**, **Other Livestock**) – every component of that type, with one row for each management period of each animal group.
+
+The first row of a worksheet holds the column names, in the language Holos is displayed in. Each row names the field or component it belongs to. The values are in metric units, and numbers and dates are stored as numbers and dates.
+
+> *Note: The export does not include shelterbelts, anaerobic digesters and digestate applications, the ingredients of custom diets, a field's own soil, crop economics, manure exported off the farm, the default bedding and manure composition tables, the energy settings, or the historical and projected components of the timeline.*
+
 #### Save As
 
 1.	If you already have a farm created but you would like to save it under another name and change it from there you can select “Save As”.  Like other products you might use “Save As” is a way of creating a copy.  Simply select “Save As” from the “File” tab and enter a name to save your new farm under.  
