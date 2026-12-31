@@ -176,7 +176,8 @@ namespace H.Core.Services.InputFiles
         /// Each crop of a field holds an entry for every period animals graze the field, in whatever year, each with its
         /// own utilization and moisture content. An entry is listed with the crop of the year its period starts in, the
         /// year it is calculated with. An entry whose period starts in the year of none of the field's crops is listed
-        /// once, with the first crop that holds it.
+        /// once, with the first crop that holds it. A period is listed once: when a main crop and a cover crop of the
+        /// same year both hold an entry for it, the entry of the main crop is the one listed.
         /// </summary>
         private void AddGrazingPeriods(InputTable table, Farm farm, FieldSystemComponent field, List<CropViewItem> crops)
         {
@@ -191,8 +192,10 @@ namespace H.Core.Services.InputFiles
                 {
                     if (periodsOfTheYear.Contains(grazingPeriod))
                     {
-                        this.AddGrazingPeriod(table, farm, field, crop, grazingPeriod);
-                        listed.Add(this.GetKey(grazingPeriod));
+                        if (listed.Add(this.GetKey(grazingPeriod)))
+                        {
+                            this.AddGrazingPeriod(table, farm, field, crop, grazingPeriod);
+                        }
                     }
                     else
                     {

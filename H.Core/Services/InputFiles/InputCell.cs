@@ -76,6 +76,7 @@ namespace H.Core.Services.InputFiles
 
             if (value is double || value is float || value is decimal ||
                 value is int || value is long || value is short || value is byte ||
+                value is uint || value is ulong || value is ushort || value is sbyte ||
                 value is bool || value is DateTime)
             {
                 return new InputCell(value, text);

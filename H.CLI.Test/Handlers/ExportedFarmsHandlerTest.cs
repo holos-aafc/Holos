@@ -439,6 +439,140 @@ namespace H.CLI.Test.Handlers
         }
 
         /// <summary>
+        /// A main crop and a cover crop of the same year can both hold an entry for a period. The period is listed once,
+        /// with the entry of the main crop.
+        /// </summary>
+        [TestMethod]
+        public void GrazingPeriods_HeldByTheMainCropAndTheCoverCropOfAYear_AreListedOnce()
+        {
+            this.RunInCulture("en-CA", () =>
+            {
+                var groupGuid = Guid.NewGuid();
+                var periodGuid = Guid.NewGuid();
+
+                var mainCrop = new CropViewItem() { Year = 2024, CropType = CropType.TameGrass };
+                mainCrop.GrazingViewItems.Add(new GrazingViewItem() { AnimalGroupGuid = groupGuid, ManagementPeriodGuid = periodGuid, ManagementPeriodName = "Summer 2024", Start = new DateTime(2024, 6, 1), End = new DateTime(2024, 9, 30), Utilization = 40 });
+
+                var coverCrop = new CropViewItem() { Year = 2024, CropType = CropType.Oats };
+                coverCrop.GrazingViewItems.Add(new GrazingViewItem() { AnimalGroupGuid = groupGuid, ManagementPeriodGuid = periodGuid, ManagementPeriodName = "Summer 2024", Start = new DateTime(2024, 6, 1), End = new DateTime(2024, 9, 30), Utilization = 99 });
+
+                var field = new FieldSystemComponent() { Name = "Pasture" };
+                field.CropViewItems.Add(mainCrop);
+                field.CoverCrops.Add(coverCrop);
+
+                var farm = new Farm();
+                farm.Components.Add(field);
+
+                var table = new FieldEntryTablesBuilder().Build(farm).Single();
+
+                Assert.AreEqual(1, table.Rows.Count);
+                Assert.AreEqual(CropType.TameGrass.ToString(), GetValue(table, table.Rows[0], H.Core.Properties.Resources.InputColumn_Crop));
+                Assert.AreEqual(40d, GetValue(table, table.Rows[0], H.Core.Properties.Resources.InputColumn_Utilization));
+            });
+        }
+
+        /// <summary>
+        /// A field of a farm in single year mode has a row for its crop, and a row for a cover crop entered for that year
+        /// </summary>
+        [TestMethod]
+        public void ExportedInputs_SingleYearMode_ListTheCoverCropOfTheYear()
+        {
+            this.RunInCulture("en-CA", () =>
+            {
+                var farm = new Storage().GetFarmsFromExportFile(GetFixtureFarmFilePath("Farm3.json")).Single();
+                farm.EnableCarbonModelling = false;
+
+                var fields = farm.FieldSystemComponents.ToList();
+                foreach (var fieldSystemComponent in fields)
+                {
+                    fieldSystemComponent.CoverCrops.Clear();
+                }
+
+                var field = fields[0];
+                var otherField = fields[1];
+                var year = field.GetSingleYearViewItem().Year;
+
+                field.CoverCrops.Add(new CropViewItem() { Year = year, CropType = CropType.Oats });
+
+                // A cover crop of another year, and a year without a cover crop, have no row
+                field.CoverCrops.Add(new CropViewItem() { Year = year - 1, CropType = CropType.Oats });
+                otherField.CoverCrops.Add(new CropViewItem() { Year = otherField.GetSingleYearViewItem().Year, CropType = CropType.None });
+
+                var table = new FarmInputTablesBuilder(this.BuildFieldResultsService()).Build(farm).Single(x => x.Name == H.Core.Properties.Resources.InputTableName_Fields);
+
+                var rowsOfField = table.Rows.Where(x => (string)GetValue(table, x, H.Core.Properties.Resources.Key_Name) == field.Name).ToList();
+                CollectionAssert.AreEqual(new object[] { false, true }, rowsOfField.Select(x => GetValue(table, x, H.Core.Properties.Resources.InputColumn_IsCoverCrop)).ToArray());
+                CollectionAssert.AreEqual(new[] { year, year }, rowsOfField.Select(x => Convert.ToInt32(GetValue(table, x, H.Core.Properties.Resources.Key_CropYear))).ToArray());
+
+                Assert.AreEqual(1, table.Rows.Count(x => (string)GetValue(table, x, H.Core.Properties.Resources.Key_Name) == otherField.Name));
+                Assert.AreEqual(fields.Count + 1, table.Rows.Count);
+            });
+        }
+
+        /// <summary>
+        /// The rows of a field are the years of the field itself, whatever historical and projected components its
+        /// timeline has
+        /// </summary>
+        [TestMethod]
+        public void ExportedInputs_LeaveOutTheHistoricalAndProjectedComponentsOfATimeline()
+        {
+            this.RunInCulture("en-CA", () =>
+            {
+                var farm = new Storage().GetFarmsFromExportFile(GetFixtureFarmFilePath("Farm3.json")).Single();
+                farm.StageStates.RemoveAll(x => x is FieldSystemDetailsStageState);
+
+                var field = farm.FieldSystemComponents.First();
+                var builder = new FarmInputTablesBuilder(this.BuildFieldResultsService());
+
+                Func<List<int>> getYearsOfField = () =>
+                {
+                    var table = builder.Build(farm).Single(x => x.Name == H.Core.Properties.Resources.InputTableName_Fields);
+
+                    return table.Rows
+                        .Where(x => (string)GetValue(table, x, H.Core.Properties.Resources.Key_Name) == field.Name)
+                        .Select(x => Convert.ToInt32(GetValue(table, x, H.Core.Properties.Resources.Key_CropYear)))
+                        .ToList();
+                };
+
+                var yearsWithoutATimeline = getYearsOfField();
+                Assert.IsTrue(yearsWithoutATimeline.Any());
+
+                var fieldComponentHelper = new H.Core.Services.FieldComponentHelper();
+
+                var historicalComponent = fieldComponentHelper.Replicate(field);
+                historicalComponent.TimePeriodCategory = TimePeriodCategory.Past;
+                historicalComponent.CurrentPeriodComponentGuid = field.Guid;
+                historicalComponent.StartYear = field.StartYear - 3;
+                historicalComponent.EndYear = field.StartYear - 1;
+                field.HistoricalComponents.Add(historicalComponent);
+
+                var projectedComponent = fieldComponentHelper.Replicate(field);
+                projectedComponent.TimePeriodCategory = TimePeriodCategory.Future;
+                projectedComponent.CurrentPeriodComponentGuid = field.Guid;
+                projectedComponent.StartYear = field.EndYear + 1;
+                projectedComponent.EndYear = field.EndYear + 3;
+                field.ProjectedComponents.Add(projectedComponent);
+
+                CollectionAssert.AreEqual(yearsWithoutATimeline, getYearsOfField());
+            });
+        }
+
+        /// <summary>
+        /// A whole number of any type is held as a number
+        /// </summary>
+        [TestMethod]
+        public void InputCells_HoldUnsignedWholeNumbersAsNumbers()
+        {
+            foreach (var value in new object[] { (ushort)3, (uint)4, (ulong)5, (sbyte)-6 })
+            {
+                var cell = InputCell.From(value);
+
+                Assert.AreEqual(value, cell.Value);
+                Assert.AreEqual(value.GetType(), cell.Value.GetType());
+            }
+        }
+
+        /// <summary>
         /// The fields table, the animal tables and the settings table hold the inputs an input file does not
         /// </summary>
         [TestMethod]

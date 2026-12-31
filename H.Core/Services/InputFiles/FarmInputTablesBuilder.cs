@@ -285,7 +285,7 @@ namespace H.Core.Services.InputFiles
 
             if (farm.EnableCarbonModelling == false)
             {
-                // A field of a farm in single year mode has one view item
+                // A field of a farm in single year mode has one view item, and one more for a cover crop of that year
                 foreach (var fieldSystemComponent in farm.FieldSystemComponents)
                 {
                     var viewItem = fieldSystemComponent.GetSingleYearViewItem();
@@ -295,9 +295,20 @@ namespace H.Core.Services.InputFiles
                         continue;
                     }
 
-                    var detailViewItem = _fieldResultsService.MapDetailsScreenViewItemFromComponentScreenViewItem(viewItem, viewItem.Year);
+                    var viewItems = new List<CropViewItem>()
+                    {
+                        _fieldResultsService.MapDetailsScreenViewItemFromComponentScreenViewItem(viewItem, viewItem.Year),
+                    };
 
-                    this.AddFieldRows(table, farm, fieldSystemComponent, new List<CropViewItem>() { detailViewItem });
+                    foreach (var coverCrop in this.GetCoverCropsOfTheYear(fieldSystemComponent, viewItem))
+                    {
+                        var coverCropViewItem = _fieldResultsService.MapDetailsScreenViewItemFromComponentScreenViewItem(coverCrop, coverCrop.Year);
+                        coverCropViewItem.IsSecondaryCrop = true;
+
+                        viewItems.Add(coverCropViewItem);
+                    }
+
+                    this.AddFieldRows(table, farm, fieldSystemComponent, viewItems);
                 }
 
                 return table;
@@ -318,7 +329,15 @@ namespace H.Core.Services.InputFiles
             {
                 foreach (var fieldSystemComponent in farm.FieldSystemComponents)
                 {
-                    var viewItems = stageState.DetailsScreenViewCropViewItems.Where(x => x.FieldSystemComponentGuid == fieldSystemComponent.Guid).ToList();
+                    // The view items of the historical and projected components of a field's timeline carry the guid
+                    // of the field too. Those components are not included, and a view item names the crop it was
+                    // created from, which tells whose it is.
+                    var cropsOfTheTimeline = this.GetGuidsOfTheCropsOfTheTimeline(fieldSystemComponent);
+
+                    var viewItems = stageState.DetailsScreenViewCropViewItems
+                        .Where(x => x.FieldSystemComponentGuid == fieldSystemComponent.Guid &&
+                                    cropsOfTheTimeline.Contains(x.DetailViewItemToComponentSelectionViewItemMap) == false)
+                        .ToList();
 
                     this.AddFieldRows(table, farm, fieldSystemComponent, viewItems);
                 }
@@ -340,6 +359,31 @@ namespace H.Core.Services.InputFiles
             }
 
             return table;
+        }
+
+        /// <summary>
+        /// The cover crops entered for the year of a field's main crop. A field holds a cover crop for every year, which
+        /// is one that was grown when it has a crop type. A perennial of the main crop's type is the same stand, not a
+        /// second crop.
+        /// </summary>
+        private List<CropViewItem> GetCoverCropsOfTheYear(FieldSystemComponent fieldSystemComponent, CropViewItem mainCrop)
+        {
+            return fieldSystemComponent.CoverCrops
+                .Where(x => x.Year == mainCrop.Year && x.CropType != CropType.None)
+                .Where(x => x.CropType.IsPerennial() == false || x.CropType != mainCrop.CropType)
+                .ToList();
+        }
+
+        /// <summary>
+        /// The guids of the crops entered on the historical and projected components of a field's timeline
+        /// </summary>
+        private HashSet<Guid> GetGuidsOfTheCropsOfTheTimeline(FieldSystemComponent fieldSystemComponent)
+        {
+            var components = fieldSystemComponent.HistoricalComponents
+                .Concat(fieldSystemComponent.ProjectedComponents)
+                .OfType<FieldSystemComponent>();
+
+            return new HashSet<Guid>(components.SelectMany(x => x.CropViewItems.Concat(x.CoverCrops)).Select(x => x.Guid));
         }
 
         /// <summary>
