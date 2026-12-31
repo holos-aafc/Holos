@@ -7814,7 +7814,7 @@ namespace H.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Fraction Of Nitrogen In Manure.
+        ///   Looks up a localized string similar to Fraction Of Nitrogen In Manure (% wet weight).
         /// </summary>
         public static string InputColumn_FractionOfNitrogenInManure {
             get {
@@ -7823,7 +7823,7 @@ namespace H.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Fraction Of Carbon In Manure.
+        ///   Looks up a localized string similar to Fraction Of Carbon In Manure (% wet weight).
         /// </summary>
         public static string InputColumn_FractionOfCarbonInManure {
             get {
@@ -7832,7 +7832,7 @@ namespace H.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Fraction Of Phosphorus In Manure.
+        ///   Looks up a localized string similar to Fraction Of Phosphorus In Manure (% wet weight).
         /// </summary>
         public static string InputColumn_FractionOfPhosphorusInManure {
             get {

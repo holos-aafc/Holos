@@ -25,6 +25,7 @@ using H.Core.Services.LandManagement;
 using H.Core.Test;
 using H.Infrastructure;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 
 #endregion
 
@@ -570,6 +571,110 @@ namespace H.CLI.Test.Handlers
                 Assert.AreEqual(value, cell.Value);
                 Assert.AreEqual(value.GetType(), cell.Value.GetType());
             }
+        }
+
+        /// <summary>
+        /// A farm that does not hold the view items of its fields' years is left without them when they cannot all be
+        /// built
+        /// </summary>
+        [DataTestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void ExportedInputs_WhenTheYearlyViewItemsCannotBeBuilt_LeaveTheFarmWithoutThem(bool farmHasAStageState)
+        {
+            this.RunInCulture("en-CA", () =>
+            {
+                var farm = new Storage().GetFarmsFromExportFile(GetFixtureFarmFilePath("Farm3.json")).Single();
+                farm.StageStates.RemoveAll(x => x is FieldSystemDetailsStageState);
+                if (farmHasAStageState)
+                {
+                    farm.StageStates.Add(new FieldSystemDetailsStageState());
+                }
+
+                // Builds the view item of one year, then fails
+                var fieldResultsService = this.BuildFieldResultsService();
+                var failingFieldResultsService = new Mock<IFieldResultsService>();
+                failingFieldResultsService.Setup(x => x.GetStageState(farm)).Returns(() => fieldResultsService.GetStageState(farm));
+                failingFieldResultsService.Setup(x => x.InitializeStageState(farm)).Callback(() =>
+                {
+                    fieldResultsService.GetStageState(farm).DetailsScreenViewCropViewItems.Add(new CropViewItem());
+
+                    throw new InvalidOperationException();
+                });
+
+                Assert.ThrowsException<InvalidOperationException>(() => new FarmInputTablesBuilder(failingFieldResultsService.Object).Build(farm));
+
+                var stageStates = farm.StageStates.OfType<FieldSystemDetailsStageState>().ToList();
+                Assert.AreEqual(farmHasAStageState ? 1 : 0, stageStates.Count);
+                Assert.IsFalse(stageStates.Any(x => x.DetailsScreenViewCropViewItems.Any()));
+                Assert.IsFalse(stageStates.Any(x => x.IsInitialized));
+            });
+        }
+
+        /// <summary>
+        /// The nitrogen, carbon and phosphorus of manure are percentages of wet weight. Every animal table names them
+        /// with that unit, also where the column is one of the animal's input file.
+        /// </summary>
+        [DataTestMethod]
+        [DataRow("en-CA")]
+        [DataRow("fr-CA")]
+        public void ExportedInputs_NameTheCompositionOfManureWithItsUnit(string cultureName)
+        {
+            this.RunInCulture(cultureName, () =>
+            {
+                var sheepComponent = BuildAnimalComponent("EwesAndLambsComponent", "Ewe");
+                var poultryComponent = BuildAnimalComponent("PoultryDucksComponent", "Duck");
+                var beefComponent = BuildAnimalComponent("CowCalfComponent", "Beef");
+
+                var farm = new Farm();
+                farm.Components.Add(sheepComponent);
+                farm.Components.Add(poultryComponent);
+                farm.Components.Add(beefComponent);
+
+                var tables = new FarmInputTablesBuilder(this.BuildFieldResultsService()).Build(farm);
+
+                var namesWithAUnit = new[]
+                {
+                    H.Core.Properties.Resources.InputColumn_FractionOfNitrogenInManure,
+                    H.Core.Properties.Resources.InputColumn_FractionOfCarbonInManure,
+                    H.Core.Properties.Resources.InputColumn_FractionOfPhosphorusInManure,
+                };
+
+                var namesOfAnInputFile = new[]
+                {
+                    H.Core.Properties.Resources.Key_FractionOfNitrogenInManure.Trim(),
+                    H.Core.Properties.Resources.Key_FractionOfCarbonInManure.Trim(),
+                };
+
+                foreach (var name in namesWithAUnit)
+                {
+                    StringAssert.EndsWith(name, "(" + H.Core.Properties.Resources.PercentageWetWeight + ")");
+                }
+
+                var components = new Dictionary<string, AnimalComponentBase>()
+                {
+                    { H.Core.Properties.Resources.InputTableName_Sheep, sheepComponent },
+                    { H.Core.Properties.Resources.InputTableName_Poultry, poultryComponent },
+                    { H.Core.Properties.Resources.InputTableName_Beef, beefComponent },
+                };
+
+                foreach (var pair in components)
+                {
+                    var table = tables.Single(x => x.Name == pair.Key);
+                    foreach (var name in namesWithAUnit)
+                    {
+                        Assert.AreEqual(1, table.ColumnNames.Count(x => x == name), $"{pair.Key}: {name}");
+                    }
+
+                    Assert.IsFalse(table.ColumnNames.Intersect(namesOfAnInputFile).Any(), pair.Key);
+
+                    var manureDetails = pair.Value.Groups.First().ManagementPeriods.First().ManureDetails;
+                    var row = table.Rows.First();
+                    Assert.AreEqual(manureDetails.FractionOfNitrogenInManure, Convert.ToDouble(GetValue(table, row, namesWithAUnit[0])), 1e-9, pair.Key);
+                    Assert.AreEqual(manureDetails.FractionOfCarbonInManure, Convert.ToDouble(GetValue(table, row, namesWithAUnit[1])), 1e-9, pair.Key);
+                    Assert.AreEqual(manureDetails.FractionOfPhosphorusInManure, Convert.ToDouble(GetValue(table, row, namesWithAUnit[2])), 1e-9, pair.Key);
+                }
+            });
         }
 
         /// <summary>

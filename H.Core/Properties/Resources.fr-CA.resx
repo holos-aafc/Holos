@@ -7530,13 +7530,13 @@ Veuillez noter que les émissions liées au dépôt ou à l’application de fum
     <value>utiliser une fraction de volatilisation personnalisée</value>
   </data>
   <data name="InputColumn_FractionOfNitrogenInManure" xml:space="preserve">
-    <value>fraction d'azote du fumier</value>
+    <value>fraction d'azote du fumier (% poids humide)</value>
   </data>
   <data name="InputColumn_FractionOfCarbonInManure" xml:space="preserve">
-    <value>fraction de carbone dans le fumier</value>
+    <value>fraction de carbone dans le fumier (% poids humide)</value>
   </data>
   <data name="InputColumn_FractionOfPhosphorusInManure" xml:space="preserve">
-    <value>fraction de phosphore dans le fumier</value>
+    <value>fraction de phosphore dans le fumier (% poids humide)</value>
   </data>
   <data name="InputColumn_DailyGain" xml:space="preserve">
     <value>gain quotidien</value>

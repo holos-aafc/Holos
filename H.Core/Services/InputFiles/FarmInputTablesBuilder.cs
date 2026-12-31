@@ -15,8 +15,9 @@ namespace H.Core.Services.InputFiles
     /// Builds the inputs of a farm as tables: the farm's settings, one table that holds every field, one table for each
     /// kind of entry made on a field, and one table for each type of animal that holds every component of that type.
     /// The fields table and the animal tables start with the columns of a component's input file and end with the
-    /// inputs an input file does not hold. Shelterbelts and anaerobic digesters are not included. A table is built only
-    /// when the farm has something to put in it.
+    /// inputs an input file does not hold. An animal table names the nitrogen and the carbon of manure with their unit,
+    /// where an input file names them without it. Shelterbelts and anaerobic digesters are not included. A table is
+    /// built only when the farm has something to put in it.
     /// </summary>
     public class FarmInputTablesBuilder
     {
@@ -319,14 +320,15 @@ namespace H.Core.Services.InputFiles
             var existingStageState = farm.StageStates.OfType<FieldSystemDetailsStageState>().SingleOrDefault();
             var wasInitialized = existingStageState != null && existingStageState.IsInitialized;
             var viewItemsWereBuilt = existingStageState == null || existingStageState.DetailsScreenViewCropViewItems.Any() == false;
-            if (viewItemsWereBuilt)
-            {
-                _fieldResultsService.InitializeStageState(farm);
-            }
-
-            var stageState = _fieldResultsService.GetStageState(farm);
             try
             {
+                if (viewItemsWereBuilt)
+                {
+                    _fieldResultsService.InitializeStageState(farm);
+                }
+
+                var stageState = _fieldResultsService.GetStageState(farm);
+
                 foreach (var fieldSystemComponent in farm.FieldSystemComponents)
                 {
                     // The view items of the historical and projected components of a field's timeline carry the guid
@@ -344,16 +346,17 @@ namespace H.Core.Services.InputFiles
             }
             finally
             {
+                // Also when the view items could not all be built, so that the ones that were do not stay on the farm
                 if (viewItemsWereBuilt)
                 {
                     if (existingStageState == null)
                     {
-                        farm.StageStates.Remove(stageState);
+                        farm.StageStates.RemoveAll(x => x is FieldSystemDetailsStageState);
                     }
                     else
                     {
-                        stageState.ClearState();
-                        stageState.IsInitialized = wasInitialized;
+                        existingStageState.ClearState();
+                        existingStageState.IsInitialized = wasInitialized;
                     }
                 }
             }
@@ -433,6 +436,22 @@ namespace H.Core.Services.InputFiles
             };
         }
 
+        /// <summary>
+        /// The column names of an animal's input file. The nitrogen and the carbon of manure are percentages of wet
+        /// weight, which an input file names as fractions. A table names them with their unit, the names these two
+        /// columns have in the table of an animal whose input file does not hold them.
+        /// </summary>
+        private List<string> GetColumnNames(AnimalInputFileWriterBase writer)
+        {
+            var namesWithAUnit = new Dictionary<string, string>()
+            {
+                { Properties.Resources.Key_FractionOfNitrogenInManure.Trim(), Properties.Resources.InputColumn_FractionOfNitrogenInManure },
+                { Properties.Resources.Key_FractionOfCarbonInManure.Trim(), Properties.Resources.InputColumn_FractionOfCarbonInManure },
+            };
+
+            return writer.GetColumnNames().Select(x => namesWithAUnit.ContainsKey(x) ? namesWithAUnit[x] : x).ToList();
+        }
+
         private void AddAnimalTable(List<InputTable> tables,
                                     AnimalInputFileWriterBase writer,
                                     IEnumerable<ComponentBase> components,
@@ -446,7 +465,7 @@ namespace H.Core.Services.InputFiles
             }
 
             var additionalColumns = columnsNotInAnInputFile.ToList();
-            var table = new InputTable(tableName, writer.GetColumnNames().Concat(additionalColumns.Select(x => x.Name)));
+            var table = new InputTable(tableName, this.GetColumnNames(writer).Concat(additionalColumns.Select(x => x.Name)));
             foreach (var animalComponent in animalComponents)
             {
                 // The rows are in the order of the groups and their management periods

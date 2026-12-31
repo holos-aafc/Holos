@@ -7652,13 +7652,13 @@ Please note: emissions related to the deposition or application of livestock man
     <value>Use Custom Volatilization Fraction</value>
   </data>
   <data name="InputColumn_FractionOfNitrogenInManure" xml:space="preserve">
-    <value>Fraction Of Nitrogen In Manure</value>
+    <value>Fraction Of Nitrogen In Manure (% wet weight)</value>
   </data>
   <data name="InputColumn_FractionOfCarbonInManure" xml:space="preserve">
-    <value>Fraction Of Carbon In Manure</value>
+    <value>Fraction Of Carbon In Manure (% wet weight)</value>
   </data>
   <data name="InputColumn_FractionOfPhosphorusInManure" xml:space="preserve">
-    <value>Fraction Of Phosphorus In Manure</value>
+    <value>Fraction Of Phosphorus In Manure (% wet weight)</value>
   </data>
   <data name="InputColumn_DailyGain" xml:space="preserve">
     <value>Daily Gain</value>
