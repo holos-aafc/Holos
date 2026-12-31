@@ -42,6 +42,8 @@ namespace H.Core.Services
                 nameof(CropViewItem.HarvestViewItems),
                 nameof(CropViewItem.GrazingViewItems),
                 nameof(CropViewItem.ManureApplicationViewItems),
+                nameof(CropViewItem.HayImportViewItems),
+                nameof(CropViewItem.DigestateApplicationViewItems),
                 nameof(CropViewItem.CropEconomicData),
                 nameof(CropViewItem.FertilizerApplicationViewItems));
 
@@ -102,24 +104,38 @@ namespace H.Core.Services
             return proposedName;
         }
 
+        /// <summary>
+        /// Copies a field as it stands on a farm: its crops and cover crops with every entry made on them, its soil
+        /// and other settings, and its historical and projected periods. The copy and each of its periods have their
+        /// own guids.
+        /// </summary>
         public FieldSystemComponent Replicate(FieldSystemComponent component)
         {
-            var fieldSystemComponent = (FieldSystemComponent)Activator.CreateInstance(typeof(FieldSystemComponent));
+            var fieldSystemComponent = this.ReplicateWithSettings(component);
 
-            this.Replicate(component, fieldSystemComponent);
+            foreach (var historicalComponent in component.HistoricalComponents.OfType<FieldSystemComponent>())
+            {
+                var copiedHistoricalComponent = this.ReplicateWithSettings(historicalComponent);
+                copiedHistoricalComponent.CurrentPeriodComponentGuid = fieldSystemComponent.Guid;
 
-            fieldSystemComponent.Name = component.Name;
+                fieldSystemComponent.HistoricalComponents.Add(copiedHistoricalComponent);
+            }
 
-            /*
-             * Must be true else Holos will reinitialize the component 
-             * causing field components in the components view to behave oddly
-             * when clicked upon.
-             */
-            fieldSystemComponent.IsInitialized = true;
+            foreach (var projectedComponent in component.ProjectedComponents.OfType<FieldSystemComponent>())
+            {
+                var copiedProjectedComponent = this.ReplicateWithSettings(projectedComponent);
+                copiedProjectedComponent.CurrentPeriodComponentGuid = fieldSystemComponent.Guid;
+
+                fieldSystemComponent.ProjectedComponents.Add(copiedProjectedComponent);
+            }
 
             return fieldSystemComponent;
         }
 
+        /// <summary>
+        /// Copies the area, start and end year, crops and cover crops of one field onto another. Every crop is copied
+        /// with the entries made on it (see <see cref="ReplicateCropViewItem"/>).
+        /// </summary>
         public void Replicate(ComponentBase copyFrom, ComponentBase copyTo)
         {
             var to = copyTo as FieldSystemComponent;
@@ -131,56 +147,82 @@ namespace H.Core.Services
 
             foreach (var cropViewItem in from.CropViewItems)
             {
-                var copiedViewItem = new CropViewItem();
-
-                _cropViewItemMapper.Map(cropViewItem, copiedViewItem);
-
-                _cropEconomicDataMapper.Map(cropViewItem.CropEconomicData, copiedViewItem.CropEconomicData);
-
-                to.CropViewItems.Add(copiedViewItem);
-
-                foreach (var manureApplicationViewItem in cropViewItem.ManureApplicationViewItems)
-                {
-                    var copiedManureApplicationViewItem = new ManureApplicationViewItem();
-
-                    _manureApplicationViewItemMapper.Map(manureApplicationViewItem, copiedManureApplicationViewItem);
-                    copiedViewItem.ManureApplicationViewItems.Add(copiedManureApplicationViewItem);
-                }
-
-                foreach (var harvestViewItem in cropViewItem.HarvestViewItems)
-                {
-                    var copiedHarvestViewItem = new HarvestViewItem();
-
-                    _harvestPeriodMapper.Map(harvestViewItem, copiedHarvestViewItem);
-                    copiedViewItem.HarvestViewItems.Add(copiedHarvestViewItem);
-                }
-
-                foreach (var hayImportViewItem in cropViewItem.HayImportViewItems)
-                {
-                    var copiedHayImportItem = new HayImportViewItem();
-                }
-
-                foreach (var grazingViewItem in cropViewItem.GrazingViewItems)
-                {
-                    var copiedGrazingViewItem = new GrazingViewItem();
-
-                    _grazingPeriodMapper.Map(grazingViewItem, copiedGrazingViewItem);
-                    copiedViewItem.GrazingViewItems.Add(copiedGrazingViewItem);
-                }
-
-                foreach (var fertilizerApplicationViewItem in cropViewItem.FertilizerApplicationViewItems)
-                {
-                    var copiedFertilizerApplicationViewItem = new FertilizerApplicationViewItem();
-
-                    _fertilizerApplicationViewItemMapper.Map(fertilizerApplicationViewItem, copiedFertilizerApplicationViewItem);
-
-                    // Reproduce the deep-copy the previous bundled mapper performed for the blend data.
-                    copiedFertilizerApplicationViewItem.FertilizerBlendData =
-                        PropertyMapper.Clone(fertilizerApplicationViewItem.FertilizerBlendData);
-
-                    copiedViewItem.FertilizerApplicationViewItems.Add(copiedFertilizerApplicationViewItem);
-                }
+                to.CropViewItems.Add(this.ReplicateCropViewItem(cropViewItem));
             }
+
+            foreach (var coverCrop in from.CoverCrops)
+            {
+                to.CoverCrops.Add(this.ReplicateCropViewItem(coverCrop));
+            }
+        }
+
+        /// <summary>
+        /// Copies a crop together with every entry made on it - manure, digestate and fertilizer applications,
+        /// harvests, hay imports and grazing periods - and its economic data. The copy has its own guid and shares no
+        /// entry with the crop it was copied from.
+        /// </summary>
+        public CropViewItem ReplicateCropViewItem(CropViewItem cropViewItem)
+        {
+            var copiedViewItem = new CropViewItem();
+
+            _cropViewItemMapper.Map(cropViewItem, copiedViewItem);
+
+            _cropEconomicDataMapper.Map(cropViewItem.CropEconomicData, copiedViewItem.CropEconomicData);
+
+            foreach (var manureApplicationViewItem in cropViewItem.ManureApplicationViewItems)
+            {
+                var copiedManureApplicationViewItem = new ManureApplicationViewItem();
+
+                _manureApplicationViewItemMapper.Map(manureApplicationViewItem, copiedManureApplicationViewItem);
+                copiedViewItem.ManureApplicationViewItems.Add(copiedManureApplicationViewItem);
+            }
+
+            foreach (var digestateApplicationViewItem in cropViewItem.DigestateApplicationViewItems)
+            {
+                var copiedDigestateApplicationViewItem = new DigestateApplicationViewItem();
+
+                _digestateViewItemMapper.Map(digestateApplicationViewItem, copiedDigestateApplicationViewItem);
+                copiedViewItem.DigestateApplicationViewItems.Add(copiedDigestateApplicationViewItem);
+            }
+
+            foreach (var harvestViewItem in cropViewItem.HarvestViewItems)
+            {
+                var copiedHarvestViewItem = new HarvestViewItem();
+
+                _harvestPeriodMapper.Map(harvestViewItem, copiedHarvestViewItem);
+                copiedViewItem.HarvestViewItems.Add(copiedHarvestViewItem);
+            }
+
+            foreach (var hayImportViewItem in cropViewItem.HayImportViewItems)
+            {
+                var copiedHayImportViewItem = new HayImportViewItem();
+
+                _hayImportViewItemMapper.Map(hayImportViewItem, copiedHayImportViewItem);
+                copiedViewItem.HayImportViewItems.Add(copiedHayImportViewItem);
+            }
+
+            foreach (var grazingViewItem in cropViewItem.GrazingViewItems)
+            {
+                var copiedGrazingViewItem = new GrazingViewItem();
+
+                _grazingPeriodMapper.Map(grazingViewItem, copiedGrazingViewItem);
+                copiedViewItem.GrazingViewItems.Add(copiedGrazingViewItem);
+            }
+
+            foreach (var fertilizerApplicationViewItem in cropViewItem.FertilizerApplicationViewItems)
+            {
+                var copiedFertilizerApplicationViewItem = new FertilizerApplicationViewItem();
+
+                _fertilizerApplicationViewItemMapper.Map(fertilizerApplicationViewItem, copiedFertilizerApplicationViewItem);
+
+                // Reproduce the deep-copy the previous bundled mapper performed for the blend data.
+                copiedFertilizerApplicationViewItem.FertilizerBlendData =
+                    PropertyMapper.Clone(fertilizerApplicationViewItem.FertilizerBlendData);
+
+                copiedViewItem.FertilizerApplicationViewItems.Add(copiedFertilizerApplicationViewItem);
+            }
+
+            return copiedViewItem;
         }
 
         /// <summary>
@@ -281,6 +323,68 @@ namespace H.Core.Services
                     NextYearViewItem = nextYearViewItem,
                 };
             }
+        }
+
+        #endregion
+
+        #region Private Methods
+
+        /// <summary>
+        /// Copies one field, or one historical or projected period of a field, without the periods that belong to it.
+        /// </summary>
+        private FieldSystemComponent ReplicateWithSettings(FieldSystemComponent component)
+        {
+            var fieldSystemComponent = new FieldSystemComponent();
+
+            this.Replicate(component, fieldSystemComponent);
+
+            fieldSystemComponent.Name = component.Name;
+            fieldSystemComponent.NameIsFromUser = component.NameIsFromUser;
+            fieldSystemComponent.Description = component.Description;
+            fieldSystemComponent.ComponentDescriptionString = component.ComponentDescriptionString;
+            fieldSystemComponent.GroupPath = component.GroupPath;
+            fieldSystemComponent.YearOfObservation = component.YearOfObservation;
+            fieldSystemComponent.TimePeriodCategory = component.TimePeriodCategory;
+            fieldSystemComponent.HideComponentInListOfMyComponents = component.HideComponentInListOfMyComponents;
+            fieldSystemComponent.IsPartOfRotationComponent = component.IsPartOfRotationComponent;
+            fieldSystemComponent.BeginOrderingAtStartYearOfRotation = component.BeginOrderingAtStartYearOfRotation;
+            fieldSystemComponent.YieldAssignmentMethod = component.YieldAssignmentMethod;
+
+            fieldSystemComponent.UseFieldLevelSoilData = component.UseFieldLevelSoilData;
+            _soilDataMapper.Map(component.SoilData, fieldSystemComponent.SoilData);
+
+            if (component.SoilDataAvailableForField != null)
+            {
+                foreach (var soilData in component.SoilDataAvailableForField)
+                {
+                    fieldSystemComponent.SoilDataAvailableForField.Add(_soilDataMapper.Map(soilData));
+                }
+            }
+
+            ReplicateTimePeriod(component, fieldSystemComponent);
+
+            /*
+             * Must be true else Holos will reinitialize the component 
+             * causing field components in the components view to behave oddly
+             * when clicked upon.
+             */
+            fieldSystemComponent.IsInitialized = true;
+
+            return fieldSystemComponent;
+        }
+
+        /// <summary>
+        /// Gives the copy the same start, end and length as the period it was copied from. Setting any one of these
+        /// recalculates others, so they are set in an order that leaves each holding the copied value: the end year
+        /// and end date last, because nothing is recalculated from the end date.
+        /// </summary>
+        private static void ReplicateTimePeriod(TimePeriodBase from, TimePeriodBase to)
+        {
+            to.StartYear = from.StartYear;
+            to.NumberOfDays = from.NumberOfDays;
+            to.Start = from.Start;
+            to.EndYear = from.EndYear;
+            to.End = from.End;
         }
 
         #endregion
