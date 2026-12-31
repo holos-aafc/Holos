@@ -11,6 +11,12 @@ namespace H.Core.Services
         void InitializeComponent(FieldSystemComponent component, Farm farm);
         void Replicate(ComponentBase copyFrom, ComponentBase copyTo);
         FieldSystemComponent Replicate(FieldSystemComponent component);
+
+        /// <summary>
+        /// Copies a crop together with every entry made on it and its economic data. The copy has its own guid and
+        /// shares no entry with the crop it was copied from.
+        /// </summary>
+        CropViewItem ReplicateCropViewItem(CropViewItem cropViewItem);
         string GetUniqueFieldName(IEnumerable<FieldSystemComponent> components);
 
         /// <summary>
