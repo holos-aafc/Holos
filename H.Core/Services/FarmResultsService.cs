@@ -178,6 +178,51 @@ namespace H.Core.Services
         }
 
         /// <summary>
+        /// A copy of the precipitation normals with a guid of its own. Changing a month recalculates the growing
+        /// season total, so the values are copied before the copy starts listening for changes, which leaves it
+        /// holding the total of the normals it was copied from.
+        /// </summary>
+        private static PrecipitationData ReplicatePrecipitationData(PrecipitationData precipitationData)
+        {
+            if (precipitationData == null)
+            {
+                return null;
+            }
+
+            var result = new PrecipitationData(false);
+            PropertyMapper.CopyTo(precipitationData, result, nameof(ModelBase.Guid));
+            result.AttachEventHandlers();
+
+            return result;
+        }
+
+        /// <summary>
+        /// A copy of the evapotranspiration normals with a guid of its own, made the same way as
+        /// <see cref="ReplicatePrecipitationData"/>.
+        /// </summary>
+        private static EvapotranspirationData ReplicateEvapotranspirationData(EvapotranspirationData evapotranspirationData)
+        {
+            if (evapotranspirationData == null)
+            {
+                return null;
+            }
+
+            var result = new EvapotranspirationData(false);
+            PropertyMapper.CopyTo(evapotranspirationData, result, nameof(ModelBase.Guid));
+            result.AttachEventHandlers();
+
+            return result;
+        }
+
+        /// <summary>
+        /// A copy of the temperature normals with a guid of its own
+        /// </summary>
+        private static TemperatureData ReplicateTemperatureData(TemperatureData temperatureData)
+        {
+            return PropertyMapper.Clone(temperatureData, nameof(ModelBase.Guid));
+        }
+
+        /// <summary>
         /// A field with its historical and projected periods, in the order they are held
         /// </summary>
         private static List<FieldSystemComponent> GetFieldAndItsPeriods(FieldSystemComponent fieldSystemComponent)
@@ -446,10 +491,13 @@ namespace H.Core.Services
             // Reproduce the deep copies the previous bundled AutoMapper configurations performed. The Farm and
             // ClimateData maps above are shallow, so without these explicit clones the replicated farm would share these
             // references (and their list elements) with the original farm.
-            replicatedFarm.ClimateData.PrecipitationData = PropertyMapper.Clone(farm.ClimateData.PrecipitationData);
-            replicatedFarm.ClimateData.TemperatureData = PropertyMapper.Clone(farm.ClimateData.TemperatureData);
-            replicatedFarm.ClimateData.EvapotranspirationData = PropertyMapper.Clone(farm.ClimateData.EvapotranspirationData);
-            replicatedFarm.ClimateData.BarnTemperatureData = PropertyMapper.Clone(farm.ClimateData.BarnTemperatureData);
+            //
+            // The climate normals are given guids of their own. These properties compare guids to decide whether they
+            // are being given a different object, so a copy carrying the same guid would leave the original in place.
+            replicatedFarm.ClimateData.PrecipitationData = ReplicatePrecipitationData(farm.ClimateData.PrecipitationData);
+            replicatedFarm.ClimateData.TemperatureData = ReplicateTemperatureData(farm.ClimateData.TemperatureData);
+            replicatedFarm.ClimateData.EvapotranspirationData = ReplicateEvapotranspirationData(farm.ClimateData.EvapotranspirationData);
+            replicatedFarm.ClimateData.BarnTemperatureData = ReplicateTemperatureData(farm.ClimateData.BarnTemperatureData);
 
             replicatedFarm.Diets.Clear();
             foreach (var diet in farm.Diets)

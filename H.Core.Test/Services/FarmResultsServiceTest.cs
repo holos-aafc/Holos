@@ -19,6 +19,7 @@ using H.Core.Models.LandManagement.Fields;
 using H.Core.Models.LandManagement.Rotation;
 using H.Core.Models.LandManagement.Shelterbelt;
 using H.Core.Providers;
+using H.Core.Providers.Animals;
 using H.Core.Providers.Climate;
 using H.Core.Providers.Feed;
 using H.Core.Providers.Soil;
@@ -437,6 +438,145 @@ namespace H.Core.Test.Services
             Assert.IsNotNull(coverCrop, "the copy holds no cover crop");
             Assert.AreEqual(1, coverCrop.FertilizerApplicationViewItems.Count, "the copy's cover crop should hold its fertilizer application");
             Assert.AreEqual(25, coverCrop.FertilizerApplicationViewItems.Single().AmountOfBlendedProductApplied);
+        }
+
+        /// <summary>
+        /// A fertilizer application recalculates the amounts applied when its blend changes, so the copy needs a
+        /// blend of its own that it listens to, holding the same values.
+        /// </summary>
+        [TestMethod]
+        public void ReplicateFarmGivesFertilizerApplicationsTheirOwnBlend()
+        {
+            var farm = CreateFarmWithFieldInputs(out _, out var pasture);
+            var original = pasture.CoverCrops.Single().FertilizerApplicationViewItems.Single();
+            original.FertilizerBlendData.PercentageNitrogen = 46;
+            original.AmountOfBlendedProductApplied = 100;
+
+            // An amount other than the blend's share of the product, as when the amount of nitrogen is entered
+            original.AmountOfNitrogenApplied = 40;
+
+            var copy = _farmResultsService.ReplicateFarm(farm);
+
+            var copied = GetField(copy, "Pasture").CoverCrops.Single().FertilizerApplicationViewItems.Single();
+            Assert.AreNotSame(original.FertilizerBlendData, copied.FertilizerBlendData, "the copy holds the original farm's fertilizer blend");
+            Assert.AreEqual(46, copied.FertilizerBlendData.PercentageNitrogen, 1e-9);
+            Assert.AreEqual(100, copied.AmountOfBlendedProductApplied, 1e-9);
+            Assert.AreEqual(40, copied.AmountOfNitrogenApplied, 1e-9, "the copy should hold the amount of nitrogen of the application it was copied from");
+
+            copied.FertilizerBlendData.PercentageNitrogen = 20;
+
+            Assert.AreEqual(46, original.FertilizerBlendData.PercentageNitrogen, 1e-9, "changing the copy's blend changed the original farm's");
+            Assert.AreEqual(40, original.AmountOfNitrogenApplied, 1e-9, "changing the copy's blend changed the original farm's application");
+            Assert.AreEqual(20, copied.AmountOfNitrogenApplied, 1e-9, "the copy's application should follow its own blend");
+        }
+
+        [TestMethod]
+        public void ReplicateFarmGivesManureAndDigestateApplicationsTheirOwnComposition()
+        {
+            var farm = CreateFarmWithFieldInputs(out _, out var pasture);
+            var crop = pasture.CropViewItems.Single();
+
+            var manureApplication = new ManureApplicationViewItem();
+            manureApplication.DefaultManureCompositionData.NitrogenContent = 0.7;
+            crop.ManureApplicationViewItems.Add(manureApplication);
+
+            var digestateApplication = crop.DigestateApplicationViewItems.Single();
+            digestateApplication.DefaultManureCompositionData = new DefaultManureCompositionData { NitrogenContent = 0.3 };
+
+            var copy = _farmResultsService.ReplicateFarm(farm);
+
+            var copiedCrop = GetField(copy, "Pasture").CropViewItems.Single();
+
+            var copiedManureComposition = copiedCrop.ManureApplicationViewItems.Single().DefaultManureCompositionData;
+            Assert.AreNotSame(manureApplication.DefaultManureCompositionData, copiedManureComposition, "the copy holds the original farm's manure composition");
+            Assert.AreEqual(0.7, copiedManureComposition.NitrogenContent, 1e-9);
+
+            var copiedDigestateComposition = copiedCrop.DigestateApplicationViewItems.Single().DefaultManureCompositionData;
+            Assert.AreNotSame(digestateApplication.DefaultManureCompositionData, copiedDigestateComposition, "the copy holds the original farm's digestate composition");
+            Assert.AreEqual(0.3, copiedDigestateComposition.NitrogenContent, 1e-9);
+        }
+
+        /// <summary>
+        /// The IPCC Tier 2 calculation writes its factors and results into the objects a crop holds, so a crop and a
+        /// details screen row of the copy each need their own.
+        /// </summary>
+        [TestMethod]
+        public void ReplicateFarmGivesCropsAndDetailsScreenRowsTheirOwnIpccTier2FactorsAndResults()
+        {
+            var farm = CreateFarmWithFieldInputs(out _, out var pasture);
+            var crop = pasture.CropViewItems.Single();
+            SetIpccTier2Values(crop);
+
+            var row = new CropViewItem { CropType = CropType.TameGrass, Year = 2024, FieldSystemComponentGuid = pasture.Guid };
+            SetIpccTier2Values(row);
+            var stageState = new FieldSystemDetailsStageState { IsInitialized = true };
+            stageState.DetailsScreenViewCropViewItems.Add(row);
+            farm.StageStates.Add(stageState);
+
+            var copy = _farmResultsService.ReplicateFarm(farm);
+
+            AssertOwnIpccTier2Values(crop, GetField(copy, "Pasture").CropViewItems.Single());
+            AssertOwnIpccTier2Values(row, copy.StageStates.OfType<FieldSystemDetailsStageState>().Single().DetailsScreenViewCropViewItems.Single());
+        }
+
+        private static void SetIpccTier2Values(CropViewItem cropViewItem)
+        {
+            cropViewItem.IpccTier2CarbonResults.ActivePool = 12;
+            cropViewItem.IpccTier2NitrogenResults.SlowPool = 3;
+            cropViewItem.MonthlyIpccTier2WaterFactors.January = 0.7;
+            cropViewItem.MonthlyIpccTier2TemperatureFactors.July = 0.9;
+        }
+
+        private static void AssertOwnIpccTier2Values(CropViewItem original, CropViewItem copied)
+        {
+            Assert.AreNotSame(original.IpccTier2CarbonResults, copied.IpccTier2CarbonResults, "the copy holds the original farm's carbon results");
+            Assert.AreNotSame(original.IpccTier2NitrogenResults, copied.IpccTier2NitrogenResults, "the copy holds the original farm's nitrogen results");
+            Assert.AreNotSame(original.MonthlyIpccTier2WaterFactors, copied.MonthlyIpccTier2WaterFactors, "the copy holds the original farm's water factors");
+            Assert.AreNotSame(original.MonthlyIpccTier2TemperatureFactors, copied.MonthlyIpccTier2TemperatureFactors, "the copy holds the original farm's temperature factors");
+
+            Assert.AreEqual(12, copied.IpccTier2CarbonResults.ActivePool, 1e-9);
+            Assert.AreEqual(3, copied.IpccTier2NitrogenResults.SlowPool, 1e-9);
+            Assert.AreEqual(0.7, copied.MonthlyIpccTier2WaterFactors.January, 1e-9);
+            Assert.AreEqual(0.9, copied.MonthlyIpccTier2TemperatureFactors.July, 1e-9);
+        }
+
+        /// <summary>
+        /// The copy holds the climate normals of the farm it was copied from, including a growing season total that
+        /// is not the sum of its months, in objects of its own that recalculate that total when a month changes.
+        /// </summary>
+        [TestMethod]
+        public void ReplicateFarmGivesTheCopyItsOwnClimateNormals()
+        {
+            var farm = CreateFarmWithFieldInputs(out _, out _);
+            var climateData = farm.ClimateData;
+            climateData.PrecipitationData.January = 10;
+            climateData.PrecipitationData.GrowingSeasonPrecipitation = 321;
+            climateData.EvapotranspirationData.June = 95;
+            climateData.EvapotranspirationData.GrowingSeasonEvapotranspiration = 432;
+            climateData.TemperatureData.July = 18;
+            climateData.BarnTemperatureData.January = 5;
+
+            var copy = _farmResultsService.ReplicateFarm(farm);
+
+            var copiedClimateData = copy.ClimateData;
+            Assert.AreNotSame(climateData.PrecipitationData, copiedClimateData.PrecipitationData, "the copy holds the original farm's precipitation normals");
+            Assert.AreNotSame(climateData.EvapotranspirationData, copiedClimateData.EvapotranspirationData, "the copy holds the original farm's evapotranspiration normals");
+            Assert.AreNotSame(climateData.TemperatureData, copiedClimateData.TemperatureData, "the copy holds the original farm's temperature normals");
+            Assert.AreNotSame(climateData.BarnTemperatureData, copiedClimateData.BarnTemperatureData, "the copy holds the original farm's barn temperature normals");
+
+            Assert.AreEqual(10, copiedClimateData.PrecipitationData.January, 1e-9);
+            Assert.AreEqual(321, copiedClimateData.PrecipitationData.GrowingSeasonPrecipitation, 1e-9);
+            Assert.AreEqual(95, copiedClimateData.EvapotranspirationData.June, 1e-9);
+            Assert.AreEqual(432, copiedClimateData.EvapotranspirationData.GrowingSeasonEvapotranspiration, 1e-9);
+            Assert.AreEqual(18, copiedClimateData.TemperatureData.July, 1e-9);
+            Assert.AreEqual(5, copiedClimateData.BarnTemperatureData.January, 1e-9);
+
+            copiedClimateData.PrecipitationData.June = 99;
+
+            Assert.AreEqual(0, climateData.PrecipitationData.June, 1e-9, "changing the copy's precipitation changed the original farm's");
+            Assert.AreEqual(321, climateData.PrecipitationData.GrowingSeasonPrecipitation, 1e-9, "changing the copy's precipitation changed the original farm's growing season total");
+            Assert.AreEqual(copiedClimateData.PrecipitationData.CalculateGrowingSeasonPrecipitation(), copiedClimateData.PrecipitationData.GrowingSeasonPrecipitation, 1e-9,
+                "the copy should recalculate its growing season total when a month changes");
         }
 
         /// <summary>
