@@ -122,11 +122,12 @@ namespace H.Core.Services.InputFiles
             {
                 var row = new List<InputCell>();
 
-                // In some old farms, the tillage factor was not calculated, do that now when reading the file (if the tillage factor was 0).
-
-                if (Math.Abs(viewItem.TillageFactor) < double.Epsilon)
+                // In some old farms the tillage factor was not calculated (it is 0). The row then holds the calculated
+                // factor, and the view item is left as it is.
+                var tillageFactor = viewItem.TillageFactor;
+                if (Math.Abs(tillageFactor) < double.Epsilon)
                 {
-                    viewItem.TillageFactor = _fieldResultsService.CalculateTillageFactor(viewItem, farm);
+                    tillageFactor = _fieldResultsService.CalculateTillageFactor(viewItem, farm);
                 }
 
                 var fertilizerApplication = viewItem.FertilizerApplicationViewItems.FirstOrDefault();
@@ -177,7 +178,7 @@ namespace H.Core.Services.InputFiles
                 row.Add(InputCell.From(viewItem.FieldSystemComponentGuid));
                 row.Add(InputCell.From(viewItem.TimePeriodCategoryString));
                 row.Add(InputCell.From(viewItem.ClimateParameter));
-                row.Add(InputCell.From(viewItem.TillageFactor));
+                row.Add(InputCell.From(tillageFactor));
                 row.Add(InputCell.From(viewItem.ManagementFactor));
                 row.Add(InputCell.From(viewItem.PlantCarbonInAgriculturalProduct));
                 row.Add(InputCell.From(viewItem.CarbonInputFromProduct));

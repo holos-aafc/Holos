@@ -678,6 +678,34 @@ namespace H.CLI.Test.Handlers
         }
 
         /// <summary>
+        /// A view item without a tillage factor has the calculated factor in its row, and is itself left without one
+        /// </summary>
+        [TestMethod]
+        public void ExportedInputs_HoldTheTillageFactorOfAViewItemWithoutOne_AndLeaveTheViewItemAsItWas()
+        {
+            this.RunInCulture("en-CA", () =>
+            {
+                var farm = new Storage().GetFarmsFromExportFile(GetFixtureFarmFilePath("Farm3.json")).Single();
+                var field = farm.FieldSystemComponents.First();
+                var stageState = farm.StageStates.OfType<FieldSystemDetailsStageState>().Single();
+
+                var viewItemsOfField = stageState.DetailsScreenViewCropViewItems.Where(x => x.FieldSystemComponentGuid == field.Guid).ToList();
+                var viewItem = viewItemsOfField.First();
+                viewItem.TillageFactor = 0;
+
+                var fieldResultsService = this.BuildFieldResultsService();
+                var calculatedTillageFactor = fieldResultsService.CalculateTillageFactor(viewItem, farm);
+                Assert.IsTrue(calculatedTillageFactor > 0);
+
+                var table = new FarmInputTablesBuilder(fieldResultsService).Build(farm).Single(x => x.Name == H.Core.Properties.Resources.InputTableName_Fields);
+
+                var row = table.Rows.Where(x => (string)GetValue(table, x, H.Core.Properties.Resources.Key_Name) == field.Name).ElementAt(viewItemsOfField.IndexOf(viewItem));
+                Assert.AreEqual(calculatedTillageFactor, Convert.ToDouble(GetValue(table, row, H.Core.Properties.Resources.Key_TillageFactor)), 1e-9);
+                Assert.AreEqual(0d, viewItem.TillageFactor);
+            });
+        }
+
+        /// <summary>
         /// The fields table, the animal tables and the settings table hold the inputs an input file does not
         /// </summary>
         [TestMethod]
