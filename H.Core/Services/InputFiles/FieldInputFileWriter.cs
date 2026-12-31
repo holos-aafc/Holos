@@ -78,111 +78,18 @@ namespace H.Core.Services.InputFiles
                                         string columnSeparator)
         {
             var stringBuilder = new StringBuilder();
-            foreach (var keyValuePair in componentKeys)
+            foreach (var columnName in this.GetColumnNames(componentKeys))
             {
-                var convertedKey = keyValuePair.Key.Trim();
-                stringBuilder.Append(convertedKey + columnSeparator);
+                stringBuilder.Append(columnName + columnSeparator);
             }
 
             stringBuilder.Append(Environment.NewLine);
 
-            foreach (var viewItem in detailsScreenViewCropViewItems)
+            foreach (var row in this.BuildCellRows(farm, fieldSystemComponent, detailsScreenViewCropViewItems))
             {
-                // In some old farms, the tillage factor was not calculated, do that now when reading the file (if the tillage factor was 0).
-
-                if (Math.Abs(viewItem.TillageFactor) < double.Epsilon)
+                foreach (var cell in row)
                 {
-                    viewItem.TillageFactor = _fieldResultsService.CalculateTillageFactor(viewItem, farm);
-                }
-
-                var fertilizerApplication = viewItem.FertilizerApplicationViewItems.FirstOrDefault();
-
-                stringBuilder.Append(viewItem.PhaseNumber + columnSeparator);
-                stringBuilder.Append(fieldSystemComponent.Name + columnSeparator);
-                stringBuilder.Append(viewItem.Area + columnSeparator);
-                stringBuilder.Append(viewItem.YearOfObservation + columnSeparator);
-                stringBuilder.Append(viewItem.Year + columnSeparator);
-                stringBuilder.Append(viewItem.CropType + columnSeparator);
-                stringBuilder.Append(viewItem.TillageType + columnSeparator);
-                stringBuilder.Append(viewItem.YearInPerennialStand + columnSeparator);
-                stringBuilder.Append(viewItem.PerennialStandGroupId + columnSeparator);
-                stringBuilder.Append(viewItem.PerennialStandLength + columnSeparator);
-                stringBuilder.Append(viewItem.BiomassCoefficientProduct + columnSeparator);
-                stringBuilder.Append(viewItem.BiomassCoefficientStraw + columnSeparator);
-                stringBuilder.Append(viewItem.BiomassCoefficientRoots + columnSeparator);
-                stringBuilder.Append(viewItem.BiomassCoefficientExtraroot + columnSeparator);
-                stringBuilder.Append(viewItem.NitrogenContentInProduct + columnSeparator);
-                stringBuilder.Append(viewItem.NitrogenContentInStraw + columnSeparator);
-                stringBuilder.Append(viewItem.NitrogenContentInRoots + columnSeparator);
-                stringBuilder.Append(viewItem.NitrogenContentInExtraroot + columnSeparator);
-                stringBuilder.Append(viewItem.NitrogenFixation + columnSeparator);
-                stringBuilder.Append(viewItem.NitrogenDepositionAmount + columnSeparator);
-                stringBuilder.Append(viewItem.CarbonConcentration + columnSeparator);
-                stringBuilder.Append(viewItem.Yield + columnSeparator);
-                stringBuilder.Append(viewItem.HarvestMethod + columnSeparator);
-                stringBuilder.Append((fertilizerApplication != null ? fertilizerApplication.AmountOfNitrogenApplied : 0.0) + columnSeparator);
-                stringBuilder.Append(viewItem.PhosphorusFertilizerRate + columnSeparator);
-                stringBuilder.Append(viewItem.IsIrrigated + columnSeparator);
-                stringBuilder.Append(viewItem.IrrigationType + columnSeparator);
-                stringBuilder.Append(viewItem.AmountOfIrrigation + columnSeparator);
-                stringBuilder.Append(viewItem.MoistureContentOfCrop + columnSeparator);
-                stringBuilder.Append(viewItem.MoistureContentOfCropPercentage + columnSeparator);
-                stringBuilder.Append(viewItem.PercentageOfStrawReturnedToSoil + columnSeparator);
-                stringBuilder.Append(viewItem.PercentageOfRootsReturnedToSoil + columnSeparator);
-                stringBuilder.Append(viewItem.PercentageOfProductYieldReturnedToSoil + columnSeparator);
-                stringBuilder.Append(viewItem.PercentageOfExtraRootsReturnedToSoil + columnSeparator);
-                stringBuilder.Append(viewItem.IsPesticideUsed + columnSeparator);
-                stringBuilder.Append(viewItem.NumberOfPesticidePasses + columnSeparator);
-
-                this.ProcessManureApplications(stringBuilder, viewItem, columnSeparator, fieldSystemComponent);
-
-                stringBuilder.Append(viewItem.UnderSownCropsUsed + columnSeparator);
-
-                this.ProcessGrazingViewItems(stringBuilder, viewItem, columnSeparator, fieldSystemComponent);
-
-                stringBuilder.Append(viewItem.FieldSystemComponentGuid + columnSeparator);
-                stringBuilder.Append(viewItem.TimePeriodCategoryString + columnSeparator);
-                stringBuilder.Append(viewItem.ClimateParameter + columnSeparator);
-                stringBuilder.Append(viewItem.TillageFactor + columnSeparator);
-                stringBuilder.Append(viewItem.ManagementFactor + columnSeparator);
-                stringBuilder.Append(viewItem.PlantCarbonInAgriculturalProduct + columnSeparator);
-                stringBuilder.Append(viewItem.CarbonInputFromProduct + columnSeparator);
-                stringBuilder.Append(viewItem.CarbonInputFromStraw + columnSeparator);
-                stringBuilder.Append(viewItem.CarbonInputFromRoots + columnSeparator);
-                stringBuilder.Append(viewItem.CarbonInputFromExtraroots + columnSeparator);
-                stringBuilder.Append(fieldSystemComponent.SizeOfFirstRotationInField() + columnSeparator);
-                stringBuilder.Append(viewItem.AboveGroundCarbonInput + columnSeparator);
-                stringBuilder.Append(viewItem.BelowGroundCarbonInput + columnSeparator);
-                stringBuilder.Append(viewItem.ManureCarbonInputsPerHectare + columnSeparator);
-                stringBuilder.Append(viewItem.DigestateCarbonInputsPerHectare + columnSeparator);
-                stringBuilder.Append(viewItem.TotalCarbonInputs + columnSeparator);
-                stringBuilder.Append(viewItem.Sand + columnSeparator);
-                stringBuilder.Append(viewItem.LigninContent + columnSeparator);
-                stringBuilder.Append(viewItem.WFac + columnSeparator);
-                stringBuilder.Append(viewItem.TFac + columnSeparator);
-                stringBuilder.Append(viewItem.TotalNitrogenInputsForIpccTier2 + columnSeparator);
-                stringBuilder.Append(viewItem.NitrogenContent + columnSeparator);
-                stringBuilder.Append(viewItem.AboveGroundResidueDryMatter + columnSeparator);
-                stringBuilder.Append(viewItem.BelowGroundResidueDryMatter + columnSeparator);
-                stringBuilder.Append(viewItem.FuelEnergy + columnSeparator);
-                stringBuilder.Append(viewItem.HerbicideEnergy + columnSeparator);
-
-                if (fertilizerApplication != null && fertilizerApplication.FertilizerBlendData != null)
-                {
-                    stringBuilder.Append(fertilizerApplication.FertilizerBlendData.FertilizerBlend + columnSeparator);
-                }
-                else
-                {
-                    stringBuilder.Append(FertilizerBlends.Custom + columnSeparator);
-                }
-
-                if (fertilizerApplication != null)
-                {
-                    stringBuilder.Append(fertilizerApplication.FertilizerApplicationMethodology + columnSeparator);
-                }
-                else
-                {
-                    stringBuilder.Append(FertilizerApplicationMethodologies.Broadcast + columnSeparator);
+                    stringBuilder.Append(cell.Text + columnSeparator);
                 }
 
                 stringBuilder.Append(Environment.NewLine);
@@ -191,30 +98,156 @@ namespace H.Core.Services.InputFiles
             return stringBuilder.ToString();
         }
 
+        /// <summary>
+        /// Returns the column names, in the order the values of a row are in
+        /// </summary>
+        public List<string> GetColumnNames(Dictionary<string, ImperialUnitsOfMeasurement?> componentKeys)
+        {
+            return componentKeys.Select(x => x.Key.Trim()).ToList();
+        }
+
+        /// <summary>
+        /// Returns the column values of a field for each of the view items given, in the order of the column names
+        /// </summary>
+        /// <param name="farm">The farm the field belongs to</param>
+        /// <param name="fieldSystemComponent">The field</param>
+        /// <param name="detailsScreenViewCropViewItems">The view items of the field, one for each year</param>
+        public List<List<InputCell>> BuildCellRows(Farm farm,
+                                                   FieldSystemComponent fieldSystemComponent,
+                                                   List<CropViewItem> detailsScreenViewCropViewItems)
+        {
+            var result = new List<List<InputCell>>();
+
+            foreach (var viewItem in detailsScreenViewCropViewItems)
+            {
+                var row = new List<InputCell>();
+
+                // In some old farms the tillage factor was not calculated (it is 0). The row then holds the calculated
+                // factor, and the view item is left as it is.
+                var tillageFactor = viewItem.TillageFactor;
+                if (Math.Abs(tillageFactor) < double.Epsilon)
+                {
+                    tillageFactor = _fieldResultsService.CalculateTillageFactor(viewItem, farm);
+                }
+
+                var fertilizerApplication = viewItem.FertilizerApplicationViewItems.FirstOrDefault();
+
+                row.Add(InputCell.From(viewItem.PhaseNumber));
+                row.Add(InputCell.From(fieldSystemComponent.Name));
+                row.Add(InputCell.From(viewItem.Area));
+                row.Add(InputCell.From(viewItem.YearOfObservation));
+                row.Add(InputCell.From(viewItem.Year));
+                row.Add(InputCell.From(viewItem.CropType));
+                row.Add(InputCell.From(viewItem.TillageType));
+                row.Add(InputCell.From(viewItem.YearInPerennialStand));
+                row.Add(InputCell.From(viewItem.PerennialStandGroupId));
+                row.Add(InputCell.From(viewItem.PerennialStandLength));
+                row.Add(InputCell.From(viewItem.BiomassCoefficientProduct));
+                row.Add(InputCell.From(viewItem.BiomassCoefficientStraw));
+                row.Add(InputCell.From(viewItem.BiomassCoefficientRoots));
+                row.Add(InputCell.From(viewItem.BiomassCoefficientExtraroot));
+                row.Add(InputCell.From(viewItem.NitrogenContentInProduct));
+                row.Add(InputCell.From(viewItem.NitrogenContentInStraw));
+                row.Add(InputCell.From(viewItem.NitrogenContentInRoots));
+                row.Add(InputCell.From(viewItem.NitrogenContentInExtraroot));
+                row.Add(InputCell.From(viewItem.NitrogenFixation));
+                row.Add(InputCell.From(viewItem.NitrogenDepositionAmount));
+                row.Add(InputCell.From(viewItem.CarbonConcentration));
+                row.Add(InputCell.From(viewItem.Yield));
+                row.Add(InputCell.From(viewItem.HarvestMethod));
+                row.Add(InputCell.From((fertilizerApplication != null ? fertilizerApplication.AmountOfNitrogenApplied : 0.0)));
+                row.Add(InputCell.From(viewItem.PhosphorusFertilizerRate));
+                row.Add(InputCell.From(viewItem.IsIrrigated));
+                row.Add(InputCell.From(viewItem.IrrigationType));
+                row.Add(InputCell.From(viewItem.AmountOfIrrigation));
+                row.Add(InputCell.From(viewItem.MoistureContentOfCrop));
+                row.Add(InputCell.From(viewItem.MoistureContentOfCropPercentage));
+                row.Add(InputCell.From(viewItem.PercentageOfStrawReturnedToSoil));
+                row.Add(InputCell.From(viewItem.PercentageOfRootsReturnedToSoil));
+                row.Add(InputCell.From(viewItem.PercentageOfProductYieldReturnedToSoil));
+                row.Add(InputCell.From(viewItem.PercentageOfExtraRootsReturnedToSoil));
+                row.Add(InputCell.From(viewItem.IsPesticideUsed));
+                row.Add(InputCell.From(viewItem.NumberOfPesticidePasses));
+
+                this.ProcessManureApplications(row, viewItem, fieldSystemComponent);
+
+                row.Add(InputCell.From(viewItem.UnderSownCropsUsed));
+
+                this.ProcessGrazingViewItems(row, viewItem, fieldSystemComponent);
+
+                row.Add(InputCell.From(viewItem.FieldSystemComponentGuid));
+                row.Add(InputCell.From(viewItem.TimePeriodCategoryString));
+                row.Add(InputCell.From(viewItem.ClimateParameter));
+                row.Add(InputCell.From(tillageFactor));
+                row.Add(InputCell.From(viewItem.ManagementFactor));
+                row.Add(InputCell.From(viewItem.PlantCarbonInAgriculturalProduct));
+                row.Add(InputCell.From(viewItem.CarbonInputFromProduct));
+                row.Add(InputCell.From(viewItem.CarbonInputFromStraw));
+                row.Add(InputCell.From(viewItem.CarbonInputFromRoots));
+                row.Add(InputCell.From(viewItem.CarbonInputFromExtraroots));
+                row.Add(InputCell.From(fieldSystemComponent.SizeOfFirstRotationInField()));
+                row.Add(InputCell.From(viewItem.AboveGroundCarbonInput));
+                row.Add(InputCell.From(viewItem.BelowGroundCarbonInput));
+                row.Add(InputCell.From(viewItem.ManureCarbonInputsPerHectare));
+                row.Add(InputCell.From(viewItem.DigestateCarbonInputsPerHectare));
+                row.Add(InputCell.From(viewItem.TotalCarbonInputs));
+                row.Add(InputCell.From(viewItem.Sand));
+                row.Add(InputCell.From(viewItem.LigninContent));
+                row.Add(InputCell.From(viewItem.WFac));
+                row.Add(InputCell.From(viewItem.TFac));
+                row.Add(InputCell.From(viewItem.TotalNitrogenInputsForIpccTier2));
+                row.Add(InputCell.From(viewItem.NitrogenContent));
+                row.Add(InputCell.From(viewItem.AboveGroundResidueDryMatter));
+                row.Add(InputCell.From(viewItem.BelowGroundResidueDryMatter));
+                row.Add(InputCell.From(viewItem.FuelEnergy));
+                row.Add(InputCell.From(viewItem.HerbicideEnergy));
+
+                if (fertilizerApplication != null && fertilizerApplication.FertilizerBlendData != null)
+                {
+                    row.Add(InputCell.From(fertilizerApplication.FertilizerBlendData.FertilizerBlend));
+                }
+                else
+                {
+                    row.Add(InputCell.From(FertilizerBlends.Custom));
+                }
+
+                if (fertilizerApplication != null)
+                {
+                    row.Add(InputCell.From(fertilizerApplication.FertilizerApplicationMethodology));
+                }
+                else
+                {
+                    row.Add(InputCell.From(FertilizerApplicationMethodologies.Broadcast));
+                }
+
+                result.Add(row);
+            }
+
+            return result;
+        }
+
+
+
         #endregion
 
         #region Private Methods
 
-
-
         private void ProcessGrazingViewItems(
-            StringBuilder stringBuilder,
+            List<InputCell> row,
             CropViewItem viewItem,
-            string columnSeparator,
             FieldSystemComponent fieldComponent)
         {
             var grazingViewItemsInYear = fieldComponent.GetGrazingViewItemsInYear(viewItem.Year);
             var cropIsGrazed = grazingViewItemsInYear.Any();
-            stringBuilder.Append(cropIsGrazed.ToString().ToUpperInvariant() + columnSeparator);
+            row.Add(new InputCell(cropIsGrazed, cropIsGrazed.ToString().ToUpperInvariant()));
         }
 
         /// <summary>
         /// Convert the farm's manure applications to the field into a string representation that can be read by the CLI input system
         /// </summary>
         private void ProcessManureApplications(
-            StringBuilder stringBuilder, 
+            List<InputCell> row,
             CropViewItem viewItem,
-            string columnSeparator, 
             FieldSystemComponent fieldComponent)
         {
             // Get both livestock and import source manure applications
@@ -236,12 +269,12 @@ namespace H.Core.Services.InputFiles
 
                     var sourceType = singleApplication.AnimalType.GetManureAnimalSource();
 
-                    stringBuilder.Append(true.ToString().ToUpperInvariant() + columnSeparator); // ManureApplied (bool)
-                    stringBuilder.Append(singleApplication.AmountOfManureAppliedPerHectare + columnSeparator);
-                    stringBuilder.Append(singleApplication.ManureApplicationMethod + columnSeparator);
-                    stringBuilder.Append(sourceType + columnSeparator);
-                    stringBuilder.Append(singleApplication.ManureStateType + columnSeparator);
-                    stringBuilder.Append(singleApplication.ManureLocationSourceType + columnSeparator);
+                    row.Add(new InputCell(true, true.ToString().ToUpperInvariant())); // ManureApplied (bool)
+                    row.Add(InputCell.From(singleApplication.AmountOfManureAppliedPerHectare));
+                    row.Add(InputCell.From(singleApplication.ManureApplicationMethod));
+                    row.Add(InputCell.From(sourceType));
+                    row.Add(InputCell.From(singleApplication.ManureStateType));
+                    row.Add(InputCell.From(singleApplication.ManureLocationSourceType));
                 }
                 else
                 {
@@ -259,22 +292,22 @@ namespace H.Core.Services.InputFiles
 
                     var sourceType = firstLargestApplication.AnimalType.GetManureAnimalSource();
 
-                    stringBuilder.Append(true.ToString().ToUpperInvariant() + columnSeparator); // ManureApplied (bool)
-                    stringBuilder.Append(firstLargestApplication.AmountOfManureAppliedPerHectare + columnSeparator);
-                    stringBuilder.Append(firstLargestApplication.ManureApplicationMethod + columnSeparator);
-                    stringBuilder.Append(sourceType + columnSeparator);
-                    stringBuilder.Append(firstLargestApplication.ManureStateType + columnSeparator);
-                    stringBuilder.Append(firstLargestApplication.ManureLocationSourceType + columnSeparator);
+                    row.Add(new InputCell(true, true.ToString().ToUpperInvariant())); // ManureApplied (bool)
+                    row.Add(InputCell.From(firstLargestApplication.AmountOfManureAppliedPerHectare));
+                    row.Add(InputCell.From(firstLargestApplication.ManureApplicationMethod));
+                    row.Add(InputCell.From(sourceType));
+                    row.Add(InputCell.From(firstLargestApplication.ManureStateType));
+                    row.Add(InputCell.From(firstLargestApplication.ManureLocationSourceType));
                 }
             }
             else
             {
-                stringBuilder.Append(viewItem.ManureApplied + columnSeparator);
-                stringBuilder.Append(viewItem.AmountOfManureApplied + columnSeparator);
-                stringBuilder.Append(viewItem.ManureApplicationType + columnSeparator);
-                stringBuilder.Append(viewItem.ManureAnimalSourceType + columnSeparator);
-                stringBuilder.Append(viewItem.ManureStateType + columnSeparator);
-                stringBuilder.Append(viewItem.ManureLocationSourceType + columnSeparator);
+                row.Add(InputCell.From(viewItem.ManureApplied));
+                row.Add(InputCell.From(viewItem.AmountOfManureApplied));
+                row.Add(InputCell.From(viewItem.ManureApplicationType));
+                row.Add(InputCell.From(viewItem.ManureAnimalSourceType));
+                row.Add(InputCell.From(viewItem.ManureStateType));
+                row.Add(InputCell.From(viewItem.ManureLocationSourceType));
             }
         }
 

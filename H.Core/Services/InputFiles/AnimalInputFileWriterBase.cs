@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using H.Core.Models.Animals;
 
@@ -20,24 +21,32 @@ namespace H.Core.Services.InputFiles
         #region Abstract Methods
 
         public abstract AnimalKeyBase GetHeaders();
-        protected abstract void PopulateRowData(AnimalComponentBase component, AnimalGroup animalGroup, ManagementPeriod managementPeriod, List<string> row);
+        protected abstract void PopulateRowData(AnimalComponentBase component, AnimalGroup animalGroup, ManagementPeriod managementPeriod, List<InputCell> row);
 
         #endregion
 
         #region Public Methods
 
         /// <summary>
+        /// Returns the column names, in the order the values of a row are in
+        /// </summary>
+        public List<string> GetColumnNames()
+        {
+            return this.GetHeaders().Keys.Select(x => x.Key.Trim()).ToList();
+        }
+
+        /// <summary>
         /// Returns the column values of each management period of each animal group, in the order of the column names
         /// </summary>
-        public List<List<string>> BuildRows(AnimalComponentBase component)
+        public List<List<InputCell>> BuildCellRows(AnimalComponentBase component)
         {
-            var result = new List<List<string>>();
+            var result = new List<List<InputCell>>();
 
             foreach (var animalGroup in component.Groups)
             {
                 foreach (var managementPeriod in animalGroup.ManagementPeriods)
                 {
-                    var row = new List<string>();
+                    var row = new List<InputCell>();
 
                     this.PopulateRowData(component, animalGroup, managementPeriod, row);
 
@@ -46,6 +55,15 @@ namespace H.Core.Services.InputFiles
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Returns the column values of each management period of each animal group as an input file shows them, in the
+        /// order of the column names
+        /// </summary>
+        public List<List<string>> BuildRows(AnimalComponentBase component)
+        {
+            return this.BuildCellRows(component).Select(row => row.Select(cell => cell.Text).ToList()).ToList();
         }
 
         /// <summary>
@@ -58,10 +76,9 @@ namespace H.Core.Services.InputFiles
             var rows = this.BuildRows(component);
 
             var stringBuilder = new StringBuilder();
-            foreach (var keyValuePair in this.GetHeaders().Keys)
+            foreach (var columnName in this.GetColumnNames())
             {
-                var convertedKey = keyValuePair.Key.Trim();
-                stringBuilder.Append(convertedKey + columnSeparator);
+                stringBuilder.Append(columnName + columnSeparator);
             }
 
             stringBuilder.Append(Environment.NewLine);

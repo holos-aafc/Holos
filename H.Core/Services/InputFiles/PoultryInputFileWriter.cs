@@ -20,46 +20,46 @@ namespace H.Core.Services.InputFiles
 
         #region Private Methods
 
-        protected override void PopulateRowData(AnimalComponentBase component, AnimalGroup animalGroup, ManagementPeriod managementPeriod, List<string> row)
+        protected override void PopulateRowData(AnimalComponentBase component, AnimalGroup animalGroup, ManagementPeriod managementPeriod, List<InputCell> row)
         {
-            row.Add(component.Name);
-            row.Add(component.GetType().ToString());
-            row.Add(animalGroup.Name);
-            row.Add(animalGroup.GroupType.ToString());
+            row.Add(InputCell.From(component.Name));
+            row.Add(InputCell.From(component.GetType()));
+            row.Add(InputCell.From(animalGroup.Name));
+            row.Add(InputCell.From(animalGroup.GroupType));
 
-            row.Add(managementPeriod.Name);
-            row.Add(managementPeriod.Start.ToString("d"));
-            row.Add(managementPeriod.Duration.Days.ToString());
-            row.Add(managementPeriod.NumberOfAnimals.ToString());
-            row.Add(managementPeriod.ProductionStage.ToString());
+            row.Add(InputCell.From(managementPeriod.Name));
+            row.Add(InputCell.From(managementPeriod.Start, "d"));
+            row.Add(InputCell.From(managementPeriod.Duration.Days));
+            row.Add(InputCell.From(managementPeriod.NumberOfAnimals));
+            row.Add(InputCell.From(managementPeriod.ProductionStage));
 
-            row.Add(managementPeriod.HousingDetails.HousingType.ToString());
+            row.Add(InputCell.From(managementPeriod.HousingDetails.HousingType));
             if (managementPeriod.HousingDetails.PastureLocation != null)
             {
-                row.Add(managementPeriod.HousingDetails.PastureLocation.Guid.ToString());
+                row.Add(InputCell.From(managementPeriod.HousingDetails.PastureLocation.Guid));
             }
             else
             {
-                row.Add(InputFileConstants.NotApplicable);
+                row.Add(InputCell.From(InputFileConstants.NotApplicable));
             }
-            row.Add(managementPeriod.ManureDetails.StateType.ToString());
-            row.Add(managementPeriod.ManureDetails.YearlyManureMethaneRate.ToString(CultureInfo.InvariantCulture));
-            row.Add(managementPeriod.ManureDetails.NitrogenExretionRate.ToString(CultureInfo.InvariantCulture));
-            row.Add(managementPeriod.ManureDetails.YearlyEntericMethaneRate.ToString(CultureInfo.InvariantCulture));
-            row.Add(managementPeriod.ManureDetails.N2ODirectEmissionFactor.ToString(CultureInfo.InvariantCulture));
-            row.Add(managementPeriod.ManureDetails.VolatilizationFraction.ToString(CultureInfo.InvariantCulture));
-            row.Add(managementPeriod.ManureDetails.MethaneProducingCapacityOfManure.ToString(CultureInfo.InvariantCulture));
-            row.Add(managementPeriod.ManureDetails.VolatileSolids.ToString(CultureInfo.InvariantCulture));
-            row.Add(managementPeriod.ManureDetails.ManureExcretionRate.ToString(CultureInfo.InvariantCulture));
-            row.Add(managementPeriod.ManureDetails.FractionOfCarbonInManure.ToString(CultureInfo.InvariantCulture));
-            row.Add(managementPeriod.ManureDetails.FractionOfNitrogenInManure.ToString(CultureInfo.InvariantCulture));
-            row.Add(managementPeriod.ManureDetails.MethaneConversionFactor.ToString(CultureInfo.InvariantCulture));
-            row.Add(managementPeriod.ManureDetails.DailyTanExcretion.ToString(CultureInfo.InvariantCulture));
-            row.Add(managementPeriod.ManureDetails.AmmoniaEmissionFactorForManureStorage.ToString(CultureInfo.InvariantCulture));
-            row.Add(managementPeriod.ManureDetails.EmissionFactorVolatilization.ToString(CultureInfo.InvariantCulture));
-            row.Add(managementPeriod.ManureDetails.LeachingFraction.ToString(CultureInfo.InvariantCulture));
-            row.Add(managementPeriod.ManureDetails.EmissionFactorLeaching.ToString(CultureInfo.InvariantCulture));
-            row.Add(managementPeriod.ManureDetails.DailyManureMethaneEmissionRate.ToString(CultureInfo.InvariantCulture));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.StateType));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.YearlyManureMethaneRate, CultureInfo.InvariantCulture));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.NitrogenExretionRate, CultureInfo.InvariantCulture));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.YearlyEntericMethaneRate, CultureInfo.InvariantCulture));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.N2ODirectEmissionFactor, CultureInfo.InvariantCulture));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.VolatilizationFraction, CultureInfo.InvariantCulture));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.MethaneProducingCapacityOfManure, CultureInfo.InvariantCulture));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.VolatileSolids, CultureInfo.InvariantCulture));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.ManureExcretionRate, CultureInfo.InvariantCulture));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.FractionOfCarbonInManure, CultureInfo.InvariantCulture));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.FractionOfNitrogenInManure, CultureInfo.InvariantCulture));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.MethaneConversionFactor, CultureInfo.InvariantCulture));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.DailyTanExcretion, CultureInfo.InvariantCulture));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.AmmoniaEmissionFactorForManureStorage, CultureInfo.InvariantCulture));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.EmissionFactorVolatilization, CultureInfo.InvariantCulture));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.LeachingFraction, CultureInfo.InvariantCulture));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.EmissionFactorLeaching, CultureInfo.InvariantCulture));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.DailyManureMethaneEmissionRate, CultureInfo.InvariantCulture));
         }
 
         #endregion

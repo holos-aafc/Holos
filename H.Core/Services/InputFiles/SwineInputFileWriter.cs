@@ -19,53 +19,53 @@ namespace H.Core.Services.InputFiles
 
         #region Private Methods
 
-        protected override void PopulateRowData(AnimalComponentBase component, AnimalGroup animalGroup, ManagementPeriod managementPeriod, List<string> row)
+        protected override void PopulateRowData(AnimalComponentBase component, AnimalGroup animalGroup, ManagementPeriod managementPeriod, List<InputCell> row)
         {
-            row.Add(component.Name);
-            row.Add(component.GetType().ToString());
-            row.Add(animalGroup.Name);
-            row.Add(animalGroup.GroupType.ToString());
+            row.Add(InputCell.From(component.Name));
+            row.Add(InputCell.From(component.GetType()));
+            row.Add(InputCell.From(animalGroup.Name));
+            row.Add(InputCell.From(animalGroup.GroupType));
 
-            row.Add(managementPeriod.Name);
-            row.Add(managementPeriod.Start.ToString("d"));
-            row.Add(managementPeriod.Duration.Days.ToString());
-            row.Add(managementPeriod.NumberOfAnimals.ToString());
-            row.Add(managementPeriod.ProductionStage.ToString());
-            row.Add(managementPeriod.StartWeight.ToString(DoubleFormat));
-            row.Add(managementPeriod.EndWeight.ToString(DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.Name));
+            row.Add(InputCell.From(managementPeriod.Start, "d"));
+            row.Add(InputCell.From(managementPeriod.Duration.Days));
+            row.Add(InputCell.From(managementPeriod.NumberOfAnimals));
+            row.Add(InputCell.From(managementPeriod.ProductionStage));
+            row.Add(InputCell.From(managementPeriod.StartWeight, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.EndWeight, DoubleFormat));
 
-            row.Add(managementPeriod.DietAdditive.ToString());
-            row.Add(managementPeriod.SelectedDiet.DailyDryMatterFeedIntakeOfFeed.ToString(DoubleFormat));
-            row.Add(managementPeriod.SelectedDiet.CrudeProtein.ToString(DoubleFormat));
-            row.Add(managementPeriod.SelectedDiet.Ash.ToString(DoubleFormat));
-            row.Add(managementPeriod.SelectedDiet.Forage.ToString(DoubleFormat));
-            row.Add(managementPeriod.SelectedDiet.TotalDigestibleNutrient.ToString(DoubleFormat));
-            row.Add(managementPeriod.SelectedDiet.Starch.ToString(DoubleFormat));
-            row.Add(managementPeriod.SelectedDiet.Fat.ToString(DoubleFormat));
-            row.Add(managementPeriod.SelectedDiet.MetabolizableEnergy.ToString(DoubleFormat));
-            row.Add(managementPeriod.SelectedDiet.Ndf.ToString(DoubleFormat));
-            row.Add(managementPeriod.SelectedDiet.VolatileSolidsAdjustmentFactorForDiet.ToString(DoubleFormat));
-            row.Add(managementPeriod.SelectedDiet.NitrogenExcretionAdjustFactorForDiet.ToString(DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.DietAdditive));
+            row.Add(InputCell.From(managementPeriod.SelectedDiet.DailyDryMatterFeedIntakeOfFeed, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.SelectedDiet.CrudeProtein, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.SelectedDiet.Ash, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.SelectedDiet.Forage, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.SelectedDiet.TotalDigestibleNutrient, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.SelectedDiet.Starch, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.SelectedDiet.Fat, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.SelectedDiet.MetabolizableEnergy, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.SelectedDiet.Ndf, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.SelectedDiet.VolatileSolidsAdjustmentFactorForDiet, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.SelectedDiet.NitrogenExcretionAdjustFactorForDiet, DoubleFormat));
 
-            row.Add(managementPeriod.HousingDetails.HousingType.ToString());
-            row.Add(managementPeriod.HousingDetails.ActivityCeofficientOfFeedingSituation.ToString(DoubleFormat));
-            row.Add(managementPeriod.HousingDetails.MaintenanceCoefficientModifiedByTemperature.ToString(DoubleFormat));
-            row.Add(managementPeriod.HousingDetails.UserDefinedBeddingRate.ToString(DoubleFormat));
-            row.Add(managementPeriod.HousingDetails.TotalCarbonKilogramsDryMatterForBedding.ToString(DoubleFormat));
-            row.Add(managementPeriod.HousingDetails.TotalNitrogenKilogramsDryMatterForBedding.ToString(DoubleFormat));
-            row.Add(managementPeriod.HousingDetails.MoistureContentOfBeddingMaterial.ToString(DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.HousingDetails.HousingType));
+            row.Add(InputCell.From(managementPeriod.HousingDetails.ActivityCeofficientOfFeedingSituation, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.HousingDetails.MaintenanceCoefficientModifiedByTemperature, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.HousingDetails.UserDefinedBeddingRate, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.HousingDetails.TotalCarbonKilogramsDryMatterForBedding, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.HousingDetails.TotalNitrogenKilogramsDryMatterForBedding, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.HousingDetails.MoistureContentOfBeddingMaterial, DoubleFormat));
 
-            row.Add(managementPeriod.ManureDetails.MethaneConversionFactor.ToString(DoubleFormat));
-            row.Add(managementPeriod.ManureDetails.MethaneProducingCapacityOfManure.ToString(DoubleFormat));
-            row.Add(managementPeriod.ManureDetails.N2ODirectEmissionFactor.ToString(DoubleFormat));
-            row.Add(managementPeriod.ManureDetails.EmissionFactorVolatilization.ToString(DoubleFormat));
-            row.Add(managementPeriod.ManureDetails.VolatilizationFraction.ToString(DoubleFormat));
-            row.Add(managementPeriod.ManureDetails.EmissionFactorLeaching.ToString(DoubleFormat));
-            row.Add(managementPeriod.ManureDetails.LeachingFraction.ToString(DoubleFormat));
-            row.Add(managementPeriod.ManureDetails.AshContentOfManure.ToString(DoubleFormat));
-            row.Add(managementPeriod.ManureDetails.VolatileSolidExcretion.ToString(DoubleFormat));
-            row.Add(managementPeriod.ManureDetails.YearlyEntericMethaneRate.ToString(DoubleFormat));
-            row.Add(managementPeriod.ManureDetails.StateType.ToString());
+            row.Add(InputCell.From(managementPeriod.ManureDetails.MethaneConversionFactor, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.MethaneProducingCapacityOfManure, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.N2ODirectEmissionFactor, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.EmissionFactorVolatilization, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.VolatilizationFraction, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.EmissionFactorLeaching, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.LeachingFraction, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.AshContentOfManure, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.VolatileSolidExcretion, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.YearlyEntericMethaneRate, DoubleFormat));
+            row.Add(InputCell.From(managementPeriod.ManureDetails.StateType));
         }
 
         #endregion

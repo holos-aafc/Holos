@@ -463,6 +463,25 @@ Vous pouvez exporter les données climatiques de vos fermes vers un fichier CSV,
 7. Vous pouvez **modifier le nom de** votre fichier en **cliquant dans la section portant la mention "Nom du fichier"**, au bas de votre écran.
 
 8. Une fois que vous avez sélectionné un emplacement, cliquez sur **"Sauvegarder"** pour terminer l’opération.
+
+#### Exportation des données d’entrée de la ferme
+
+Vous pouvez exporter les données d’entrée de la ferme ouverte vers un classeur Excel, afin de les consulter sans ouvrir chaque composante.
+
+1. Cliquez sur « **Fichier** », puis sur « **Exporter les données d'entrée de la ferme** ».
+2. Choisissez l’emplacement du classeur, donnez-lui un nom et cliquez sur « **Enregistrer** ».
+3. Holos écrit le classeur et indique son emplacement.
+
+Le classeur contient une feuille de calcul pour chaque type de données d’entrée. Une feuille n’est écrite que si la ferme a quelque chose à y inscrire.
+
+- **paramètres de la ferme** – le nom de la ferme, son emplacement, son sol, ses normales climatiques, les températures de l’étable et ses valeurs par défaut, y compris les choix faits dans les paramètres de l’utilisateur.
+- **champs** – tous les champs, à raison d’une ligne par année de l’historique du champ. Une culture de couverture a sa propre ligne.
+- **applications d'engrais**, **épandages de fumier**, **périodes de pâturage**, **récoltes de foin** et **importations de foin** – une ligne pour chaque entrée faite dans un champ, avec le champ, l’année et la culture auxquels elle appartient.
+- Une feuille pour chaque type d’animal présent à la ferme (**bœuf**, **bovins laitiers**, **porc**, **mouton**, **volaille**, **autre bétail**) – toutes les composantes de ce type, à raison d’une ligne par période de gestion de chaque groupe d’animaux.
+
+La première ligne d’une feuille contient les noms des colonnes, dans la langue d’affichage de Holos. Chaque ligne nomme le champ ou la composante à laquelle elle appartient. Les valeurs sont en unités métriques, et les nombres et les dates sont enregistrés comme des nombres et des dates.
+
+> *Remarque : L’exportation n’inclut pas les brise-vent, les digesteurs anaérobies et les applications de digestat, les ingrédients des rations personnalisées, le sol propre à un champ, les données économiques des cultures, le fumier exporté hors de la ferme, les tableaux de composition par défaut de la litière et du fumier, les paramètres d’énergie, ni les composantes historiques et projetées de la chronologie.*
 <br>
 <br>
 Veuillez noter que ces instructions sont semblables à celles concernant [l’exportation](#exportation-de-fermes) d’une ferme. En effet, l’interface et la fonctionnalité associées à ces options d’exportation sont presque identiques.

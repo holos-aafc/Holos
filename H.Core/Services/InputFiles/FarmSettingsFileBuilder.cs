@@ -46,6 +46,7 @@ namespace H.Core.Services.InputFiles
             if (farm != null)
             {
                 this.Keys.Add(string.Format(Properties.Resources.SettingsSection_SettingsFileHeader, farm.PolygonId));
+                this.SectionsWithoutAHeading.Add(this.Keys.Count, Properties.Resources.InputSection_Farm);
                 this.Keys.Add(Properties.Resources.Settings_YieldAssignmentMethod + KeyValuePairSeparator + farm.YieldAssignmentMethod.ToString());
                 this.Keys.Add(Properties.Resources.Settings_PathToCustomYieldFile + KeyValuePairSeparator + farm.PathToYieldInputFile);
                 this.Keys.Add(Properties.Resources.Settings_PolygonNumber + KeyValuePairSeparator + farm.PolygonId.ToString(culture));
@@ -62,6 +63,7 @@ namespace H.Core.Services.InputFiles
             // Defaults
             if (defaults != null)
             {
+                this.SectionsWithoutAHeading.Add(this.Keys.Count, Properties.Resources.InputSection_Defaults);
                 this.Keys.Add(Properties.Resources.Settings_ResidueInputCalculationMethod + KeyValuePairSeparator + defaults.ResidueInputCalculationMethod);
                 this.Keys.Add(Properties.Resources.Settings_SoilDataAcquisitionMethod + KeyValuePairSeparator + defaults.SoilDataAcquisitionMethod);
                 this.Keys.Add(Properties.Resources.Settings_CarbonConcentration + UnitsAndKeySeparator +
@@ -109,6 +111,7 @@ namespace H.Core.Services.InputFiles
                 this.Keys.Add(Properties.Resources.SettingsSection_FodderCorn);
                 this.Keys.Add(Properties.Resources.Settings_PercentageOfProductReturnedToSoilForFodderCorn + KeyValuePairSeparator + defaults.PercentageOfProductReturnedToSoilForFodderCorn.ToString(culture));
                 this.Keys.Add(Properties.Resources.Settings_PercentageOfRootsReturnedToSoilForFodderCorn + KeyValuePairSeparator + defaults.PercentageOfRootsReturnedToSoilForFodderCorn.ToString(culture));
+                this.SectionsWithoutAHeading.Add(this.Keys.Count, Properties.Resources.InputSection_CarbonAndNitrogenModelling);
                 this.Keys.Add(Properties.Resources.Settings_DecompositionRateConstantYoungPool + KeyValuePairSeparator + defaults.DecompositionRateConstantYoungPool.ToString(culture));
                 this.Keys.Add(Properties.Resources.Settings_DecompositionRateConstantOldPool + KeyValuePairSeparator + defaults.DecompositionRateConstantOldPool.ToString(culture));
                 this.Keys.Add(Properties.Resources.Settings_OldPoolCarbonN + KeyValuePairSeparator + defaults.OldPoolCarbonN.ToString(culture));
@@ -251,6 +254,12 @@ namespace H.Core.Services.InputFiles
         /// The lines of the settings file. A line that starts with # is a heading, any other line is a setting and its value.
         /// </summary>
         public List<string> Keys { get; } = new List<string>();
+
+        /// <summary>
+        /// The groups of settings that the settings file gives no heading: the place in <see cref="Keys"/> of the first
+        /// setting of each group, and the name of the group
+        /// </summary>
+        public Dictionary<int, string> SectionsWithoutAHeading { get; } = new Dictionary<int, string>();
 
         /// <summary>
         /// What could not be written because the farm does not have it. Each is also a heading in <see cref="Keys"/>.
